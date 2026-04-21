@@ -1,0 +1,12 @@
+flask
+flask-mail
+flask-sqlalchemy
+flask-jwt-extended
+flask-cors
+python-dotenv
+pyotp
+bcrypt
+alembic
+openpyxl
+reportlab
+requests
