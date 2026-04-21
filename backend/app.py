@@ -39,15 +39,15 @@ def create_app():
 
     # Register blueprints
     from backend.routes.auth import auth_bp
-    #from backend.routes.candidate import candidate_bp
-    #from backend.routes.admin import admin_bp
-    #from backend.routes.superadmin import superadmin_bp
-    #from backend.routes.webhook import webhook_bp
+    from backend.routes.candidate import candidate_bp
+    from backend.routes.admin import admin_bp
+    from backend.routes.superadmin import superadmin_bp
+    from backend.routes.webhook import webhook_bp
 
     app.register_blueprint(auth_bp, url_prefix='/api/auth')
-    #app.register_blueprint(candidate_bp, url_prefix='/api/candidate')
-    #app.register_blueprint(admin_bp, url_prefix='/api/admin')
-    #app.register_blueprint(superadmin_bp, url_prefix='/api/superadmin')
-    #app.register_blueprint(webhook_bp, url_prefix='/api/webhook')
+    app.register_blueprint(candidate_bp, url_prefix='/api/candidate')
+    app.register_blueprint(admin_bp, url_prefix='/api/admin')
+    app.register_blueprint(superadmin_bp, url_prefix='/api/superadmin')
+    app.register_blueprint(webhook_bp, url_prefix='/api/webhook')
 
     return app
