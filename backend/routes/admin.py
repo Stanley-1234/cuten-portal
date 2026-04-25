@@ -223,7 +223,9 @@ def download_results():
 
         if all(isinstance(s, float) for s in [uesa, niee, engd]):
             average = round((uesa + niee + engd) / 3, 2)
-            status = 'PASS' if average >= 50 else 'FAIL'
+            status = 'PASS' if all(
+                s >= 50 for s in [uesa, niee, engd]
+        ) else 'FAIL'
         else:
             average = 'N/A'
             status = 'PENDING'

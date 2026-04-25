@@ -1,0 +1,989 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Exam Timetable — CUTEN TEPEN 2026</title>
+  <link rel="stylesheet" href="../css/global.css">
+  <style>
+    .timetable-hero {
+      background: var(--dark);
+      padding: 60px 0 0;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .countdown-strip {
+      background: var(--primary);
+      padding: 16px 0;
+      text-align: center;
+    }
+
+    .countdown-boxes {
+      display: inline-flex;
+      gap: 12px;
+      align-items: center;
+    }
+
+    .countdown-box {
+      background: rgba(255,255,255,0.2);
+      border-radius: var(--radius);
+      padding: 8px 16px;
+      text-align: center;
+      min-width: 64px;
+    }
+
+    .countdown-box-num {
+      font-size: 28px;
+      font-weight: 700;
+      color: white;
+      font-family: 'Courier New', monospace;
+      line-height: 1;
+    }
+
+    .countdown-box-label {
+      font-size: 10px;
+      color: rgba(255,255,255,0.8);
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+
+    .countdown-sep {
+      font-size: 24px;
+      font-weight: 700;
+      color: rgba(255,255,255,0.7);
+    }
+
+    .paper-block {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      margin-bottom: 32px;
+      box-shadow: var(--shadow-md);
+    }
+
+    .paper-header {
+      padding: 24px 32px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    .paper-body {
+      border-top: 1px solid var(--border);
+    }
+
+    .paper-row {
+      display: grid;
+      grid-template-columns: 200px 1fr;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .paper-row:last-child { border-bottom: none; }
+
+    .paper-row-label {
+      padding: 16px 24px;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      background: var(--lighter-bg);
+      border-right: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+    }
+
+    .paper-row-value {
+      padding: 16px 24px;
+      font-size: 14px;
+      color: var(--text-dark);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .mode-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 14px;
+      border-radius: 20px;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .mode-cbt {
+      background: #eff6ff;
+      color: var(--primary);
+      border: 1px solid #bfdbfe;
+    }
+
+    .mode-theory {
+      background: #f5f3ff;
+      color: #7c3aed;
+      border: 1px solid #ddd6fe;
+    }
+
+    .mode-defense {
+      background: #fff7ed;
+      color: #e67e22;
+      border: 1px solid #fed7aa;
+    }
+
+    .section-divider {
+      padding: 16px 24px;
+      background: var(--lighter-bg);
+      border-bottom: 1px solid var(--border);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+
+    .marks-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0;
+    }
+
+    .marks-item {
+      padding: 16px 20px;
+      border-right: 1px solid var(--border);
+      text-align: center;
+    }
+
+    .marks-item:last-child { border-right: none; }
+
+    .marks-num {
+      font-size: 28px;
+      font-weight: 700;
+      color: var(--dark);
+      font-family: var(--font-display);
+    }
+
+    .marks-label {
+      font-size: 11px;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .timeline-strip {
+      background: var(--lighter-bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 32px;
+      margin-bottom: 40px;
+    }
+
+    .timeline-row {
+      display: grid;
+      grid-template-columns: 140px 1fr;
+      gap: 0;
+      position: relative;
+    }
+
+    .timeline-date {
+      text-align: center;
+      padding: 16px;
+      position: relative;
+    }
+
+    .timeline-dot {
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background: var(--primary);
+      border: 3px solid white;
+      box-shadow: 0 0 0 2px var(--primary);
+      position: absolute;
+      right: -8px;
+      top: 50%;
+      transform: translateY(-50%);
+      z-index: 1;
+    }
+
+    .timeline-line {
+      position: absolute;
+      right: 0;
+      top: 0;
+      bottom: 0;
+      width: 2px;
+      background: var(--border);
+    }
+
+    .timeline-content {
+      padding: 16px 16px 16px 32px;
+      border-left: 2px solid var(--border);
+    }
+
+    @media (max-width: 768px) {
+      .paper-row { grid-template-columns: 1fr; }
+      .paper-row-label { border-right: none; border-bottom: 1px solid var(--border); }
+      .marks-grid { grid-template-columns: 1fr; }
+      .marks-item { border-right: none; border-bottom: 1px solid var(--border); }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ── UTILITY BAR ──────────────────────────── -->
+<div class="utility-bar">
+  <div class="container">
+    <a href="../updates.html">CUTEN Updates &amp; Research</a>
+    <a href="../about.html">About CUTEN</a>
+    <a href="../updates.html">Announcements</a>
+    <a href="../contact.html">Contact Us</a>
+    <a href="login.html">Candidate Login</a>
+  </div>
+</div>
+
+<!-- ── MAIN NAV ──────────────────────────────── -->
+<nav class="main-nav">
+  <div class="nav-inner">
+    <a href="../index.html" class="nav-logo">
+      <img src="../images/cutenlogo.jpg" alt="CUTEN Logo"
+           style="height:44px;width:auto;object-fit:contain;">
+      <div class="nav-logo-text">
+        <span class="nav-logo-sub">Countries Universities Technical<br>
+        Examination of Nations</span>
+      </div>
+    </a>
+    <div class="nav-links">
+      <div class="nav-item">
+        <a href="../index.html" class="nav-link active">Step Exams</a>
+      </div>
+      <div class="nav-item">
+        <a href="../about.html" class="nav-link">About</a>
+      </div>
+      <div class="nav-item">
+        <a href="../updates.html" class="nav-link">Updates</a>
+      </div>
+      <div class="nav-item">
+        <a href="../contact.html" class="nav-link">Contact</a>
+      </div>
+    </div>
+    <div class="nav-right">
+      <a href="login.html" class="btn btn-outline btn-sm">Login</a>
+      <a href="register.html" class="nav-apply-btn">Apply for Exams</a>
+    </div>
+  </div>
+</nav>
+
+<!-- ── TIMETABLE HERO ─────────────────────────── -->
+<section class="timetable-hero">
+  <div class="container" style="padding-bottom:48px;">
+    <div style="max-width:700px;">
+      <div style="font-size:11px;font-weight:700;letter-spacing:2px;
+                  text-transform:uppercase;color:rgba(54,152,246,0.8);
+                  margin-bottom:12px;">OFFICIAL SCHEDULE</div>
+      <h1 style="font-family:var(--font-display);font-size:clamp(28px,4vw,44px);
+                 color:white;margin-bottom:12px;">
+        TEPEN Stage IV — 2026 Timetable
+      </h1>
+      <p style="color:rgba(255,255,255,0.7);font-size:17px;
+                line-height:1.7;max-width:580px;">
+        Three papers across three examination days in May 2026.
+        All examinations begin at 9:00 AM. CUTEN-certified examiners
+        posted at all 37 TUNI centres nationwide.
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- ── COUNTDOWN STRIP ────────────────────────── -->
+<div class="countdown-strip">
+  <div style="color:rgba(255,255,255,0.9);font-size:13px;
+              font-weight:700;letter-spacing:1px;margin-bottom:12px;">
+    COUNTDOWN TO UESA 601 — 10 MAY 2026, 9:00 AM
+  </div>
+  <div class="countdown-boxes">
+    <div class="countdown-box">
+      <div class="countdown-box-num" id="cdDays">--</div>
+      <div class="countdown-box-label">Days</div>
+    </div>
+    <div class="countdown-sep">:</div>
+    <div class="countdown-box">
+      <div class="countdown-box-num" id="cdHours">--</div>
+      <div class="countdown-box-label">Hours</div>
+    </div>
+    <div class="countdown-sep">:</div>
+    <div class="countdown-box">
+      <div class="countdown-box-num" id="cdMins">--</div>
+      <div class="countdown-box-label">Minutes</div>
+    </div>
+    <div class="countdown-sep">:</div>
+    <div class="countdown-box">
+      <div class="countdown-box-num" id="cdSecs">--</div>
+      <div class="countdown-box-label">Seconds</div>
+    </div>
+  </div>
+</div>
+
+<!-- ── QUICK CALENDAR ─────────────────────────── -->
+<section style="background:var(--lighter-bg);padding:40px 0;
+                border-bottom:1px solid var(--border);">
+  <div class="container">
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);
+                gap:16px;">
+      <div style="background:var(--white);border-radius:var(--radius-lg);
+                  border:2px solid var(--primary);padding:24px;
+                  text-align:center;box-shadow:var(--shadow-sm);">
+        <div style="font-size:11px;font-weight:700;letter-spacing:2px;
+                    color:var(--primary);margin-bottom:8px;">PAPER 1</div>
+        <div style="font-family:var(--font-display);font-size:40px;
+                    font-weight:700;color:var(--dark);line-height:1;">10</div>
+        <div style="font-size:16px;color:var(--dark);font-weight:700;">
+          MAY 2026
+        </div>
+        <div style="font-size:13px;color:var(--text-muted);margin-top:6px;">
+          UESA 601 — 9:00 AM
+        </div>
+        <div style="font-size:12px;color:var(--text-muted);">
+          3 hours | Sunday
+        </div>
+      </div>
+
+      <div style="background:var(--white);border-radius:var(--radius-lg);
+                  border:2px solid #7c3aed;padding:24px;text-align:center;
+                  box-shadow:var(--shadow-sm);">
+        <div style="font-size:11px;font-weight:700;letter-spacing:2px;
+                    color:#7c3aed;margin-bottom:8px;">PAPER 2</div>
+        <div style="font-family:var(--font-display);font-size:40px;
+                    font-weight:700;color:var(--dark);line-height:1;">13</div>
+        <div style="font-size:16px;color:var(--dark);font-weight:700;">
+          MAY 2026
+        </div>
+        <div style="font-size:13px;color:var(--text-muted);margin-top:6px;">
+          NIEE 602 — 9:00 AM
+        </div>
+        <div style="font-size:12px;color:var(--text-muted);">
+          3.5 hours | Wednesday
+        </div>
+      </div>
+
+      <div style="background:var(--white);border-radius:var(--radius-lg);
+                  border:2px solid #e67e22;padding:24px;text-align:center;
+                  box-shadow:var(--shadow-sm);">
+        <div style="font-size:11px;font-weight:700;letter-spacing:2px;
+                    color:#e67e22;margin-bottom:8px;">PAPER 3</div>
+        <div style="font-family:var(--font-display);font-size:40px;
+                    font-weight:700;color:var(--dark);line-height:1;">16</div>
+        <div style="font-size:16px;color:var(--dark);font-weight:700;">
+          MAY 2026
+        </div>
+        <div style="font-size:13px;color:var(--text-muted);margin-top:6px;">
+          ENGD 603 — 9:00 AM
+        </div>
+        <div style="font-size:12px;color:var(--text-muted);">
+          4 hours | Saturday
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── DETAILED TIMETABLE ─────────────────────── -->
+<section class="section" style="background:var(--white);">
+  <div class="container">
+
+    <!-- Key Dates Timeline -->
+    <div class="timeline-strip" style="margin-bottom:48px;">
+      <h3 style="font-family:var(--font-display);color:var(--dark);
+                 margin-bottom:24px;font-size:20px;">
+        Key Dates — TEPEN 2026
+      </h3>
+      <div style="display:flex;flex-direction:column;gap:0;">
+
+        <div style="display:grid;grid-template-columns:160px 1fr;
+                    border-bottom:1px solid var(--border);padding:14px 0;">
+          <div style="font-size:13px;font-weight:700;color:var(--primary);">
+            Now — 5 May
+          </div>
+          <div style="font-size:14px;color:var(--text-body);">
+            Registration open — Token activation via TUNI Administrator
+          </div>
+        </div>
+
+        <div style="display:grid;grid-template-columns:160px 1fr;
+                    border-bottom:1px solid var(--border);padding:14px 0;">
+          <div style="font-size:13px;font-weight:700;color:#e67e22;">
+            5 May 2026
+          </div>
+          <div style="font-size:14px;color:var(--text-body);">
+            Registration closes — No new registrations after this date
+          </div>
+        </div>
+
+        <div style="display:grid;grid-template-columns:160px 1fr;
+                    border-bottom:1px solid var(--border);padding:14px 0;">
+          <div style="font-size:13px;font-weight:700;color:#7c3aed;">
+            7 May 2026
+          </div>
+          <div style="font-size:14px;color:var(--text-body);">
+            ENGD 603 capstone project submission deadline (virtual)
+          </div>
+        </div>
+
+        <div style="display:grid;grid-template-columns:160px 1fr;
+                    border-bottom:1px solid var(--border);padding:14px 0;">
+          <div style="font-size:13px;font-weight:700;color:var(--dark);">
+            10 May 2026
+          </div>
+          <div style="font-size:14px;color:var(--text-body);">
+            <strong>UESA 601</strong> — 9:00 AM to 12:00 PM
+            (3 hours) at all 37 TUNI centres
+          </div>
+        </div>
+
+        <div style="display:grid;grid-template-columns:160px 1fr;
+                    border-bottom:1px solid var(--border);padding:14px 0;">
+          <div style="font-size:13px;font-weight:700;color:var(--dark);">
+            13 May 2026
+          </div>
+          <div style="font-size:14px;color:var(--text-body);">
+            <strong>NIEE 602</strong> — 9:00 AM to 12:30 PM
+            (3.5 hours) at all 37 TUNI centres
+          </div>
+        </div>
+
+        <div style="display:grid;grid-template-columns:160px 1fr;
+                    border-bottom:1px solid var(--border);padding:14px 0;">
+          <div style="font-size:13px;font-weight:700;color:var(--dark);">
+            16 May 2026
+          </div>
+          <div style="font-size:14px;color:var(--text-body);">
+            <strong>ENGD 603</strong> — 9:00 AM to 1:00 PM
+            (4 hours) + Virtual Defense at all 37 TUNI centres
+          </div>
+        </div>
+
+        <div style="display:grid;grid-template-columns:160px 1fr;
+                    border-bottom:1px solid var(--border);padding:14px 0;">
+          <div style="font-size:13px;font-weight:700;color:#16a34a;">
+            ~20 May 2026
+          </div>
+          <div style="font-size:14px;color:var(--text-body);">
+            Stage 1 result release — PASS/FAIL status (Super Admin triggers)
+          </div>
+        </div>
+
+        <div style="display:grid;grid-template-columns:160px 1fr;
+                    padding:14px 0;">
+          <div style="font-size:13px;font-weight:700;color:#16a34a;">
+            ~24 May 2026
+          </div>
+          <div style="font-size:14px;color:var(--text-body);">
+            Stage 2 result release — Full score breakdown + certificate
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Paper 1: UESA 601 -->
+    <div class="paper-block">
+      <div class="paper-header"
+           style="background:linear-gradient(135deg,#f0f7ff,#e8f0fe);">
+        <div>
+          <div style="font-size:11px;font-weight:700;letter-spacing:2px;
+                      color:var(--primary);margin-bottom:6px;">PAPER 1</div>
+          <h2 style="font-family:var(--font-display);font-size:24px;
+                     color:var(--dark);margin-bottom:4px;">
+            UESA 601 — Unified Engineering Systems Architecture
+          </h2>
+          <div style="font-size:14px;color:var(--text-muted);">
+            📅 Sunday, 10 May 2026 &nbsp;|&nbsp;
+            ⏰ 9:00 AM — 12:00 PM &nbsp;|&nbsp;
+            ⏱ 3 hours &nbsp;|&nbsp;
+            📊 100 marks
+          </div>
+        </div>
+        <div style="text-align:right;">
+          <span class="badge badge-active"
+                style="padding:8px 16px;font-size:13px;">
+            SCHEDULED
+          </span>
+        </div>
+      </div>
+
+      <div class="paper-body">
+        <div class="section-divider">EXAMINATION SECTIONS</div>
+
+        <div class="paper-row">
+          <div class="paper-row-label">Section A — MCQ</div>
+          <div class="paper-row-value">
+            <span class="mode-pill mode-cbt">💻 CBT</span>
+            <div>
+              <strong>40 Multiple Choice Questions — 40 marks</strong><br>
+              <span style="font-size:13px;color:var(--text-muted);">
+                Questions randomized per candidate. Auto-submitted at
+                time expiry. No penalty for wrong answers.
+                Topics: Smart infrastructure, IoT, AI systems,
+                cybersecurity integration, cross-domain design.
+              </span>
+            </div>
+          </div>
+        </div>
+
+        <div class="paper-row">
+          <div class="paper-row-label">Section B — Theory</div>
+          <div class="paper-row-value">
+            <span class="mode-pill mode-theory">✍️ Digital Pen</span>
+            <div>
+              <strong>4 Structured Engineering Problems — 40 marks</strong>
+              (10 marks each)<br>
+              <span style="font-size:13px;color:var(--text-muted);">
+                Written on CUTEN digital pad. Appears live on monitor.
+                Transmitted in real time to grading system.
+                Problems drawn from: Systems integration,
+                multi-domain analysis, engineering design challenges.
+              </span>
+            </div>
+          </div>
+        </div>
+
+        <div class="paper-row">
+          <div class="paper-row-label">Section C — Design</div>
+          <div class="paper-row-value">
+            <span class="mode-pill mode-theory">✍️ Digital Pen</span>
+            <div>
+              <strong>1 System Design Challenge — 20 marks</strong><br>
+              <span style="font-size:13px;color:var(--text-muted);">
+                Candidates design a complete multi-domain engineering
+                system. Must integrate minimum 3 disciplines.
+                Assessed on innovation, feasibility and technical depth.
+              </span>
+            </div>
+          </div>
+        </div>
+
+        <div class="section-divider">MARKS BREAKDOWN</div>
+        <div class="marks-grid">
+          <div class="marks-item">
+            <div class="marks-num">40</div>
+            <div class="marks-label">Section A — MCQ (CBT)</div>
+          </div>
+          <div class="marks-item">
+            <div class="marks-num">40</div>
+            <div class="marks-label">Section B — Theory (Digital Pen)</div>
+          </div>
+          <div class="marks-item">
+            <div class="marks-num">20</div>
+            <div class="marks-label">Section C — Design Challenge</div>
+          </div>
+        </div>
+
+        <div class="section-divider">GRADING</div>
+        <div class="paper-row">
+          <div class="paper-row-label">Grading Method</div>
+          <div class="paper-row-value">
+            <span class="tag tag-blue">🤖 AI — Section A (instant)</span>
+            <span class="tag tag-purple">🤖👨‍⚖️ AI + Human — Sections B & C</span>
+            <span class="tag tag-green">Results locked until all 3 papers done</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Paper 2: NIEE 602 -->
+    <div class="paper-block">
+      <div class="paper-header"
+           style="background:linear-gradient(135deg,#faf5ff,#ede9fe);">
+        <div>
+          <div style="font-size:11px;font-weight:700;letter-spacing:2px;
+                      color:#7c3aed;margin-bottom:6px;">PAPER 2</div>
+          <h2 style="font-family:var(--font-display);font-size:24px;
+                     color:var(--dark);margin-bottom:4px;">
+            NIEE 602 — National Infrastructure &amp; Enterprise Engineering
+          </h2>
+          <div style="font-size:14px;color:var(--text-muted);">
+            📅 Wednesday, 13 May 2026 &nbsp;|&nbsp;
+            ⏰ 9:00 AM — 12:30 PM &nbsp;|&nbsp;
+            ⏱ 3.5 hours &nbsp;|&nbsp;
+            📊 100 marks
+          </div>
+        </div>
+        <div style="text-align:right;">
+          <span class="badge badge-active"
+                style="padding:8px 16px;font-size:13px;">
+            SCHEDULED
+          </span>
+        </div>
+      </div>
+
+      <div class="paper-body">
+        <div class="section-divider">EXAMINATION SECTIONS</div>
+
+        <div class="paper-row">
+          <div class="paper-row-label">Section A — MCQ</div>
+          <div class="paper-row-value">
+            <span class="mode-pill mode-cbt">💻 CBT</span>
+            <div>
+              <strong>30 Multiple Choice Questions — 30 marks</strong><br>
+              <span style="font-size:13px;color:var(--text-muted);">
+                Topics: Cloud architecture, DevSecOps, distributed systems,
+                national infrastructure design, database scaling,
+                enterprise security frameworks, critical infrastructure.
+              </span>
+            </div>
+          </div>
+        </div>
+
+        <div class="paper-row">
+          <div class="paper-row-label">Section B — Case Studies</div>
+          <div class="paper-row-value">
+            <span class="mode-pill mode-theory">✍️ Digital Pen</span>
+            <div>
+              <strong>3 Enterprise Case Studies — 45 marks</strong>
+              (15 marks each)<br>
+              <span style="font-size:13px;color:var(--text-muted);">
+                Real-world national enterprise engineering scenarios.
+                Candidates must analyze, diagnose and propose solutions.
+                Case studies drawn from Nigerian/African infrastructure
+                challenges — energy, telecoms, banking, government.
+              </span>
+            </div>
+          </div>
+        </div>
+
+        <div class="paper-row">
+          <div class="paper-row-label">Section C — Audit Report</div>
+          <div class="paper-row-value">
+            <span class="mode-pill mode-theory">✍️ Digital Pen</span>
+            <div>
+              <strong>National Infrastructure Audit Report — 25 marks</strong>
+              <br>
+              <span style="font-size:13px;color:var(--text-muted);">
+                Candidates write a structured audit report on a given
+                national infrastructure system. Must identify
+                vulnerabilities, propose improvements and estimate
+                implementation cost and timeline.
+              </span>
+            </div>
+          </div>
+        </div>
+
+        <div class="section-divider">MARKS BREAKDOWN</div>
+        <div class="marks-grid">
+          <div class="marks-item">
+            <div class="marks-num">30</div>
+            <div class="marks-label">Section A — MCQ (CBT)</div>
+          </div>
+          <div class="marks-item">
+            <div class="marks-num">45</div>
+            <div class="marks-label">Section B — Case Studies</div>
+          </div>
+          <div class="marks-item">
+            <div class="marks-num">25</div>
+            <div class="marks-label">Section C — Audit Report</div>
+          </div>
+        </div>
+
+        <div class="section-divider">GRADING</div>
+        <div class="paper-row">
+          <div class="paper-row-label">Grading Method</div>
+          <div class="paper-row-value">
+            <span class="tag tag-blue">🤖 AI — Section A (instant)</span>
+            <span class="tag tag-purple">🤖👨‍⚖️ AI + Human — Sections B & C</span>
+            <span class="tag tag-green">Results locked until all 3 papers done</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Paper 3: ENGD 603 -->
+    <div class="paper-block"
+         style="border: 2px solid #e67e22;">
+      <div class="paper-header"
+           style="background:linear-gradient(135deg,#fff7ed,#ffedd5);">
+        <div>
+          <div style="font-size:11px;font-weight:700;letter-spacing:2px;
+                      color:#e67e22;margin-bottom:6px;">
+            PAPER 3 — CAPSTONE
+          </div>
+          <h2 style="font-family:var(--font-display);font-size:24px;
+                     color:var(--dark);margin-bottom:4px;">
+            ENGD 603 — Engineering for National &amp; Global Development
+          </h2>
+          <div style="font-size:14px;color:var(--text-muted);">
+            📅 Saturday, 16 May 2026 &nbsp;|&nbsp;
+            ⏰ 9:00 AM — 1:00 PM &nbsp;|&nbsp;
+            ⏱ 4 hours &nbsp;|&nbsp;
+            📊 100 marks &nbsp;|&nbsp;
+            <strong style="color:#e67e22;">Highest Weight</strong>
+          </div>
+        </div>
+        <div style="text-align:right;">
+          <span class="badge badge-active"
+                style="padding:8px 16px;font-size:13px;">
+            SCHEDULED
+          </span>
+        </div>
+      </div>
+
+      <div class="paper-body">
+        <div style="background:#fff7ed;border-bottom:1px solid #fed7aa;
+                    padding:14px 24px;font-size:13px;color:#92400e;">
+          ⚠️ Capstone project must be submitted by <strong>7 May 2026</strong>
+          via the virtual CUTEN platform. Late submissions are not accepted.
+        </div>
+
+        <div class="section-divider">EXAMINATION SECTIONS</div>
+
+        <div class="paper-row">
+          <div class="paper-row-label">Section A — MCQ</div>
+          <div class="paper-row-value">
+            <span class="mode-pill mode-cbt">💻 CBT</span>
+            <div>
+              <strong>20 Multiple Choice Questions — 20 marks</strong><br>
+              <span style="font-size:13px;color:var(--text-muted);">
+                Topics: Development engineering, smart cities, energy
+                systems, fintech infrastructure, sustainability,
+                policy-aware engineering, global development frameworks.
+              </span>
+            </div>
+          </div>
+        </div>
+
+        <div class="paper-row">
+          <div class="paper-row-label">Section B — Essays</div>
+          <div class="paper-row-value">
+            <span class="mode-pill mode-theory">✍️ Digital Pen</span>
+            <div>
+              <strong>2 Policy-Aware Engineering Essays — 30 marks</strong>
+              (15 marks each)<br>
+              <span style="font-size:13px;color:var(--text-muted);">
+                Candidates write detailed engineering essays addressing
+                real national development challenges. Must integrate
+                minimum 3 disciplines and consider policy, sustainability
+                and implementation constraints.
+              </span>
+            </div>
+          </div>
+        </div>
+
+        <div class="paper-row">
+          <div class="paper-row-label">Section C — Defense</div>
+          <div class="paper-row-value">
+            <span class="mode-pill mode-defense">🌐 Virtual Defense</span>
+            <div>
+              <strong>Capstone Project Defense — 50 marks</strong><br>
+              <span style="font-size:13px;color:var(--text-muted);">
+                Live virtual defense of pre-submitted capstone project
+                before CUTEN examiner panel and UN observers.
+                Defense duration: 30–45 minutes per candidate.
+                Must integrate minimum 3 engineering disciplines.
+                Assessed on innovation, feasibility, scalability
+                and national impact potential.
+              </span>
+            </div>
+          </div>
+        </div>
+
+        <div class="section-divider">MARKS BREAKDOWN</div>
+        <div class="marks-grid">
+          <div class="marks-item">
+            <div class="marks-num">20</div>
+            <div class="marks-label">Section A — MCQ (CBT)</div>
+          </div>
+          <div class="marks-item">
+            <div class="marks-num">30</div>
+            <div class="marks-label">Section B — Essays (Digital Pen)</div>
+          </div>
+          <div class="marks-item">
+            <div class="marks-num" style="color:#e67e22;">50</div>
+            <div class="marks-label">Section C — Virtual Defense</div>
+          </div>
+        </div>
+
+        <div class="section-divider">GRADING</div>
+        <div class="paper-row">
+          <div class="paper-row-label">Grading Method</div>
+          <div class="paper-row-value">
+            <span class="tag tag-blue">🤖 AI — Section A (instant)</span>
+            <span class="tag tag-purple">🤖👨‍⚖️ AI + Human — Section B</span>
+            <span class="tag tag-orange">👨‍⚖️ UN Panel + AI — Section C Defense</span>
+            <span class="tag tag-red">50 marks defense — Highest stakes component</span>
+          </div>
+        </div>
+
+        <div class="section-divider">CAPSTONE PROJECT REQUIREMENTS</div>
+        <div class="paper-row">
+          <div class="paper-row-label">Project Scope</div>
+          <div class="paper-row-value">
+            <div>
+              Must address a real Nigerian or global development challenge.
+              Must integrate minimum 3 of the 5 CUTEN disciplines.
+              Must include: Problem statement, engineering solution,
+              implementation plan, cost estimate, impact assessment,
+              sustainability analysis and security considerations.
+            </div>
+          </div>
+        </div>
+        <div class="paper-row">
+          <div class="paper-row-label">Submission Format</div>
+          <div class="paper-row-value">
+            PDF report (max 50 pages) + presentation slides (max 20 slides)
+            + optional demo/prototype video (max 10 minutes).
+            Submitted via CUTEN virtual platform.
+          </div>
+        </div>
+        <div class="paper-row">
+          <div class="paper-row-label">Defense Format</div>
+          <div class="paper-row-value">
+            10-minute presentation + 20–35 minutes Q&amp;A with panel.
+            Conducted via secure CUTEN virtual conferencing platform.
+            Panel consists of 3 CUTEN examiners + 1 UN observer.
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Important Notes -->
+    <div style="display:grid;grid-template-columns:1fr 1fr;
+                gap:24px;margin-top:8px;">
+      <div class="alert alert-info" style="align-items:flex-start;">
+        <div>
+          <strong style="display:block;margin-bottom:8px;">
+            ℹ️ For All Papers
+          </strong>
+          Candidates must arrive at examination centre by 8:30 AM.
+          Exam begins strictly at 9:00 AM. Late entry not permitted
+          after 9:30 AM. Bring valid national ID and examination number.
+          CUTEN digital pad and stylus provided at centre.
+        </div>
+      </div>
+      <div class="alert alert-warning" style="align-items:flex-start;">
+        <div>
+          <strong style="display:block;margin-bottom:8px;">
+            ⚠️ Results Release
+          </strong>
+          Results are not released immediately after each paper.
+          All 3 papers must be completed before scores are generated.
+          Stage 1 (PASS/FAIL) released approximately 4 days after
+          ENGD 603. Stage 2 (full breakdown) released shortly after.
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ── CTA ───────────────────────────────────── -->
+<section style="background:var(--dark);padding:60px 0;">
+  <div class="container" style="text-align:center;">
+    <h2 style="font-family:var(--font-display);font-size:32px;
+               color:white;margin-bottom:12px;">
+      Prepared for TEPEN?
+    </h2>
+    <p style="color:rgba(255,255,255,0.7);margin-bottom:28px;">
+      Register now and receive your examination number and full
+      timetable details via email.
+    </p>
+    <div style="display:flex;gap:16px;justify-content:center;flex-wrap:wrap;">
+      <a href="register.html"
+         class="btn btn-primary btn-lg">
+        Register with Token
+      </a>
+      <a href="exam-format.html"
+         class="btn btn-lg btn-outline"
+         style="border-color:rgba(255,255,255,0.3);color:white;">
+        Exam Format Details
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ── FOOTER ─────────────────────────────────── -->
+<footer>
+  <div class="footer-main">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-logo-col">
+          <div class="footer-logo-name">CUTEN®</div>
+          <div class="footer-logo-sub">Countries Universities Technical
+          Examination of Nations</div>
+        </div>
+        <div class="footer-col">
+          <div class="footer-col-title">Exams</div>
+          <a href="timetable.html">Timetable</a>
+          <a href="exam-format.html">Exam Format</a>
+          <a href="bulletin.html">Bulletin</a>
+        </div>
+        <div class="footer-col">
+          <div class="footer-col-title">Scores</div>
+          <a href="scoring.html">How Scoring Works</a>
+          <a href="login.html">Results Portal</a>
+        </div>
+        <div class="footer-col">
+          <div class="footer-col-title">Resources</div>
+          <a href="faq.html">Common Questions</a>
+          <a href="../contact.html">Contact</a>
+        </div>
+        <div class="footer-col">
+          <div class="footer-col-title">Partners</div>
+          <a href="#">United Nations</a>
+          <a href="#">UN-TE Registry</a>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="container">
+    <div class="footer-bottom">
+      <div class="footer-bottom-links">
+        <a href="#">Privacy</a>
+        <a href="#">Terms</a>
+      </div>
+      <div class="footer-bottom-text">
+        Copyright &copy; 2026 CUTEN. All rights reserved.
+        A United Nations Special Engineering Program Initiative.
+      </div>
+      <div class="footer-social">
+        <a href="#">f</a><a href="#">𝕏</a><a href="#">in</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // ── LIVE COUNTDOWN TO UESA 601 ─────────────────
+  function updateCountdown() {
+    const target = new Date('2026-05-10T09:00:00');
+    const now = new Date();
+    const diff = target - now;
+
+    if (diff <= 0) {
+      document.getElementById('cdDays').textContent = '00';
+      document.getElementById('cdHours').textContent = '00';
+      document.getElementById('cdMins').textContent = '00';
+      document.getElementById('cdSecs').textContent = '00';
+      return;
+    }
+
+    const days  = Math.floor(diff / (1000 * 60 * 60 * 24));
+    const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+    const mins  = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+    const secs  = Math.floor((diff % (1000 * 60)) / 1000);
+
+    document.getElementById('cdDays').textContent =
+      String(days).padStart(2, '0');
+    document.getElementById('cdHours').textContent =
+      String(hours).padStart(2, '0');
+    document.getElementById('cdMins').textContent =
+      String(mins).padStart(2, '0');
+    document.getElementById('cdSecs').textContent =
+      String(secs).padStart(2, '0');
+  }
+
+  updateCountdown();
+  setInterval(updateCountdown, 1000);
+</script>
+
+</body>
+</html>

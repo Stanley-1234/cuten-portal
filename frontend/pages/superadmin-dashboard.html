@@ -1,0 +1,958 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Super Admin — CUTEN Portal</title>
+  <link rel="stylesheet" href="../css/global.css">
+  <style>
+    .release-card {
+      border: 2px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 32px;
+      background: var(--white);
+      text-align: center;
+      transition: var(--transition);
+    }
+    .release-card.stage1 { border-color: #f59e0b; }
+    .release-card.stage2 { border-color: var(--primary); }
+    .release-card.done   { border-color: #16a34a; }
+
+    .nation-table-wrap {
+      overflow-x: auto;
+    }
+
+    .rank-badge {
+      width: 32px; height: 32px;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 13px;
+    }
+    .rank-1 { background: #fef3c7; color: #92400e; }
+    .rank-2 { background: #f1f5f9; color: #475569; }
+    .rank-3 { background: #fef2f2; color: #991b1b; }
+    .rank-other { background: var(--light-bg); color: var(--text-muted); }
+  </style>
+</head>
+<body>
+
+<!-- ── LOADER ───────────────────────────────── -->
+<div class="loader-overlay" id="loader">
+  <div class="loader"></div>
+</div>
+
+<!-- ── CONFIRM MODAL ─────────────────────────── -->
+<div id="confirmModal" style="display:none;position:fixed;inset:0;
+     background:rgba(0,0,0,0.5);z-index:9999;
+     display:none;align-items:center;justify-content:center;">
+  <div style="background:var(--white);border-radius:var(--radius-lg);
+              padding:40px;max-width:440px;width:90%;
+              box-shadow:var(--shadow-lg);">
+    <h3 style="font-family:var(--font-display);color:var(--dark);
+               margin-bottom:12px;" id="modalTitle">Confirm Action</h3>
+    <p style="color:var(--text-muted);margin-bottom:24px;
+              line-height:1.6;" id="modalBody">
+      Are you sure?
+    </p>
+    <div style="display:flex;gap:12px;">
+      <button onclick="closeModal()"
+              class="btn btn-outline" style="flex:1;">Cancel</button>
+      <button onclick="confirmAction()"
+              class="btn btn-primary" style="flex:1;"
+              id="modalConfirmBtn">Confirm</button>
+    </div>
+  </div>
+</div>
+
+<!-- ── UTILITY BAR ──────────────────────────── -->
+<div class="utility-bar">
+  <div class="container">
+    <a href="../updates.html">CUTEN Updates &amp; Research</a>
+    <a href="../about.html">About CUTEN</a>
+    <a href="../updates.html">Announcements</a>
+    <a href="../contact.html">Contact Us</a>
+    <a href="#" onclick="logout()">Logout</a>
+  </div>
+</div>
+
+<!-- ── MAIN NAV ──────────────────────────────── -->
+<nav class="main-nav">
+  <div class="nav-inner">
+    <a href="../index.html" class="nav-logo">
+      <svg width="42" height="42" viewBox="0 0 42 42" fill="none">
+        <rect width="42" height="42" rx="8" fill="#003d73"/>
+        <path d="M21 8 L34 15 L34 27 L21 34 L8 27 L8 15 Z"
+              fill="none" stroke="#3698f6" stroke-width="2"/>
+        <circle cx="21" cy="21" r="5" fill="#3698f6"/>
+        <path d="M21 13 L21 17 M21 25 L21 29 M13 21 L17 21 M25 21 L29 21"
+              stroke="#ffffff" stroke-width="1.5" stroke-linecap="round"/>
+      </svg>
+      <div class="nav-logo-text">
+        <span class="nav-logo-name">CUTEN®</span>
+        <span class="nav-logo-sub">Super Admin — Global Control</span>
+      </div>
+    </a>
+    <div class="nav-right">
+      <span style="font-size:13px;color:var(--text-muted);">
+        🌍 Super Admin Portal
+      </span>
+      <button onclick="logout()" class="btn btn-outline btn-sm">
+        Logout
+      </button>
+    </div>
+  </div>
+</nav>
+
+<!-- ── DASHBOARD LAYOUT ───────────────────────── -->
+<div class="dashboard-layout">
+
+  <!-- ── SIDEBAR ──────────────────────────────── -->
+  <div class="dashboard-sidebar">
+    <div class="sidebar-user">
+      <div class="sidebar-avatar">SA</div>
+      <div class="sidebar-name">Super Admin</div>
+      <div class="sidebar-role">CUTEN Global — Full Access</div>
+    </div>
+
+    <nav class="sidebar-nav">
+      <div class="sidebar-nav-item active"
+           onclick="showSection('overview')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+             stroke-width="2">
+          <rect x="3" y="3" width="7" height="7"/>
+          <rect x="14" y="3" width="7" height="7"/>
+          <rect x="3" y="14" width="7" height="7"/>
+          <rect x="14" y="14" width="7" height="7"/>
+        </svg>
+        National Overview
+      </div>
+      <div class="sidebar-nav-item"
+           onclick="showSection('timetable')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+             stroke-width="2">
+          <rect x="3" y="4" width="18" height="18" rx="2"/>
+          <line x1="16" y1="2" x2="16" y2="6"/>
+          <line x1="8" y1="2" x2="8" y2="6"/>
+          <line x1="3" y1="10" x2="21" y2="10"/>
+        </svg>
+        Timetable
+      </div>
+      <div class="sidebar-nav-item"
+           onclick="showSection('schools')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+             stroke-width="2">
+          <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>
+          <polyline points="9,22 9,12 15,12 15,22"/>
+        </svg>
+        All Schools
+      </div>
+      <div class="sidebar-nav-item"
+           onclick="showSection('results')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+             stroke-width="2">
+          <polyline points="22,12 18,12 15,21 9,3 6,12 2,12"/>
+        </svg>
+        Result Release
+      </div>
+      <div class="sidebar-nav-item"
+           onclick="showSection('leaderboard')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+             stroke-width="2">
+          <polyline points="18,20 18,10"/>
+          <polyline points="12,20 12,4"/>
+          <polyline points="6,20 6,14"/>
+        </svg>
+        Leaderboard
+      </div>
+      <div class="sidebar-nav-item"
+           onclick="showSection('download')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+             stroke-width="2">
+          <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+          <polyline points="7,10 12,15 17,10"/>
+          <line x1="12" y1="15" x2="12" y2="3"/>
+        </svg>
+        Downloads
+      </div>
+    </nav>
+
+    <div style="padding:24px;position:absolute;bottom:0;width:100%;">
+      <button onclick="logout()"
+              style="width:100%;padding:10px;
+                     background:rgba(255,255,255,0.1);
+                     border:1px solid rgba(255,255,255,0.2);
+                     border-radius:6px;color:rgba(255,255,255,0.7);
+                     font-size:14px;cursor:pointer;">
+        ← Logout
+      </button>
+    </div>
+  </div>
+
+  <!-- ── MAIN CONTENT ──────────────────────────── -->
+  <div class="dashboard-main">
+
+    <!-- ══ OVERVIEW ══════════════════════════════ -->
+    <div id="section-overview">
+      <div class="dashboard-header">
+        <h1 class="dashboard-title">National Overview</h1>
+        <p class="dashboard-subtitle">
+          CUTEN TEPEN Stage IV — 2026 National Examination Cycle
+        </p>
+      </div>
+
+      <!-- National Stats -->
+      <div class="stats-grid" style="margin-bottom:24px;">
+        <div class="stat-card">
+          <div class="stat-label">Total Universities</div>
+          <div class="stat-value">37</div>
+          <div class="stat-sub">Across 36 States + FCT</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Total Candidates</div>
+          <div class="stat-value" id="totalCandidates">740</div>
+          <div class="stat-sub">Seeded + Registered</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Exam Stage</div>
+          <div class="stat-value" style="font-size:18px;">TEPEN IV</div>
+          <div class="stat-sub">600 Level — Final Licensing</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Result Status</div>
+          <div class="stat-value" id="overallReleaseStatus"
+               style="font-size:16px;">NOT RELEASED</div>
+          <div class="stat-sub" id="overallReleaseStatusSub">
+            Awaiting release
+          </div>
+        </div>
+      </div>
+
+      <!-- Quick Release Panel -->
+      <div class="card" style="margin-bottom:24px;
+                               border-left:4px solid var(--primary);">
+        <h3 style="font-family:var(--font-display);color:var(--dark);
+                   margin-bottom:16px;">
+          🚨 Result Release Control
+        </h3>
+        <p style="color:var(--text-muted);margin-bottom:20px;font-size:14px;">
+          Use these controls to release results nationally.
+          Stage 1 must be released before Stage 2.
+        </p>
+        <div style="display:flex;gap:12px;flex-wrap:wrap;">
+          <button onclick="openModal('stage1')"
+                  class="btn btn-primary">
+            📢 Release Stage 1 (PASS/FAIL)
+          </button>
+          <button onclick="openModal('stage2')"
+                  class="btn btn-blue">
+            📊 Release Stage 2 (Full Scores)
+          </button>
+        </div>
+      </div>
+
+      <!-- Timetable Quick View -->
+      <div class="card">
+        <div style="display:flex;justify-content:space-between;
+                    align-items:center;margin-bottom:16px;">
+          <h3 style="font-family:var(--font-display);color:var(--dark);">
+            Exam Timetable
+          </h3>
+          <a href="#" onclick="showSection('timetable')"
+             class="read-more">MANAGE →</a>
+        </div>
+        <div id="overviewTimetable">
+          <div style="text-align:center;padding:20px;
+                      color:var(--text-muted);">
+            Loading...
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ══ TIMETABLE ══════════════════════════════ -->
+    <div id="section-timetable" style="display:none;">
+      <div class="dashboard-header">
+        <h1 class="dashboard-title">Exam Timetable Management</h1>
+        <p class="dashboard-subtitle">
+          Mark exams as complete to trigger automatic score generation
+        </p>
+      </div>
+
+      <div class="alert alert-warning" style="margin-bottom:24px;">
+        ⚠️ Marking an exam as complete will automatically trigger the
+        Python score engine for ALL 740 candidates. This action
+        cannot be undone.
+      </div>
+
+      <div id="timetableManage">
+        <div style="text-align:center;padding:40px;color:var(--text-muted);">
+          Loading timetable...
+        </div>
+      </div>
+    </div>
+
+    <!-- ══ ALL SCHOOLS ════════════════════════════ -->
+    <div id="section-schools" style="display:none;">
+      <div class="dashboard-header">
+        <h1 class="dashboard-title">All 37 TUNI Universities</h1>
+        <p class="dashboard-subtitle">
+          Complete national university registry
+        </p>
+      </div>
+
+      <!-- Search -->
+      <div style="margin-bottom:16px;">
+        <input type="text"
+               class="form-input"
+               id="schoolSearch"
+               placeholder="Search by state or university name..."
+               oninput="filterSchools(this.value)"
+               style="max-width:400px;">
+      </div>
+
+      <div class="card">
+        <div id="schoolsList">
+          <div style="text-align:center;padding:40px;
+                      color:var(--text-muted);">
+            Loading schools...
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ══ RESULT RELEASE ═════════════════════════ -->
+    <div id="section-results" style="display:none;">
+      <div class="dashboard-header">
+        <h1 class="dashboard-title">Result Release Control</h1>
+        <p class="dashboard-subtitle">
+          Manage national result release in two stages
+        </p>
+      </div>
+
+      <div style="display:grid;grid-template-columns:1fr 1fr;
+                  gap:24px;margin-bottom:24px;">
+
+        <!-- Stage 1 -->
+        <div class="release-card stage1" id="stage1Card">
+          <div style="font-size:48px;margin-bottom:16px;">📢</div>
+          <h3 style="font-family:var(--font-display);font-size:22px;
+                     color:var(--dark);margin-bottom:8px;">
+            Stage 1 Release
+          </h3>
+          <p style="color:var(--text-muted);font-size:14px;
+                    margin-bottom:8px;line-height:1.6;">
+            Releases <strong>PASS / FAIL</strong> status only.
+            Candidates see their overall result but not individual scores.
+          </p>
+          <div style="background:var(--lighter-bg);border-radius:8px;
+                      padding:12px;margin-bottom:20px;font-size:13px;
+                      color:var(--text-muted);">
+            Candidate sees: <strong style="color:var(--dark);">
+              PASS ✓ or FAIL ✗
+            </strong>
+          </div>
+          <button onclick="openModal('stage1')"
+                  class="btn btn-primary" style="width:100%;"
+                  id="stage1Btn">
+            📢 Release Stage 1
+          </button>
+          <div id="stage1Status" style="margin-top:12px;
+                                        font-size:13px;"></div>
+        </div>
+
+        <!-- Stage 2 -->
+        <div class="release-card stage2" id="stage2Card">
+          <div style="font-size:48px;margin-bottom:16px;">📊</div>
+          <h3 style="font-family:var(--font-display);font-size:22px;
+                     color:var(--dark);margin-bottom:8px;">
+            Stage 2 Release
+          </h3>
+          <p style="color:var(--text-muted);font-size:14px;
+                    margin-bottom:8px;line-height:1.6;">
+            Releases <strong>full score breakdown</strong> per course.
+            Candidates see individual scores, grades and overall average.
+          </p>
+          <div style="background:var(--lighter-bg);border-radius:8px;
+                      padding:12px;margin-bottom:20px;font-size:13px;
+                      color:var(--text-muted);">
+            Candidate sees:
+            <strong style="color:var(--dark);">
+              UESA: 74 B | NIEE: 81 A | ENGD: 63 C | Avg: 72.7
+            </strong>
+          </div>
+          <button onclick="openModal('stage2')"
+                  class="btn btn-blue" style="width:100%;"
+                  id="stage2Btn">
+            📊 Release Stage 2
+          </button>
+          <div id="stage2Status" style="margin-top:12px;
+                                        font-size:13px;"></div>
+        </div>
+      </div>
+
+      <!-- Release Rules -->
+      <div class="card">
+        <h3 style="font-family:var(--font-display);color:var(--dark);
+                   margin-bottom:16px;">Release Rules</h3>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;">
+          <div class="alert alert-info">
+            ✅ Stage 1 must be released before Stage 2.<br>
+            ✅ Both releases affect all 37 TUNIs simultaneously.<br>
+            ✅ Releases cannot be reversed once triggered.
+          </div>
+          <div class="alert alert-warning">
+            ⚠️ Ensure all 3 exams are completed before releasing.<br>
+            ⚠️ Score generation must be complete for all candidates.<br>
+            ⚠️ Notify candidates via announcement before releasing.
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ══ LEADERBOARD ════════════════════════════ -->
+    <div id="section-leaderboard" style="display:none;">
+      <div class="dashboard-header">
+        <h1 class="dashboard-title">National Leaderboard</h1>
+        <p class="dashboard-subtitle">
+          Schools ranked by average TEPEN score — 2026
+        </p>
+      </div>
+
+      <div class="alert alert-info" style="margin-bottom:24px;">
+        ℹ️ Leaderboard is populated after Stage 2 results are released.
+      </div>
+
+      <div class="card">
+        <div id="leaderboardList">
+          <div style="text-align:center;padding:40px;
+                      color:var(--text-muted);">
+            Loading leaderboard...
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ══ DOWNLOADS ══════════════════════════════ -->
+    <div id="section-download" style="display:none;">
+      <div class="dashboard-header">
+        <h1 class="dashboard-title">Downloads</h1>
+        <p class="dashboard-subtitle">
+          Download national and school-level result reports
+        </p>
+      </div>
+
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:24px;">
+
+        <div class="card" style="text-align:center;">
+          <div style="font-size:48px;margin-bottom:16px;">🌍</div>
+          <h3 style="font-family:var(--font-display);color:var(--dark);
+                     margin-bottom:8px;">National Results</h3>
+          <p style="color:var(--text-muted);font-size:14px;
+                    margin-bottom:24px;line-height:1.6;">
+            Complete results for all 37 TUNIs and 740 candidates
+            in a single Excel spreadsheet.
+          </p>
+          <div style="background:var(--lighter-bg);border-radius:8px;
+                      padding:12px;margin-bottom:20px;font-size:13px;
+                      color:var(--text-muted);">
+            Format: Excel (.xlsx) &nbsp;|&nbsp;
+            Rows: ~740 candidates &nbsp;|&nbsp;
+            Columns: State, School, Exam No, Name, Scores, Status
+          </div>
+          <button onclick="downloadNational()"
+                  class="btn btn-primary" style="width:100%;">
+            📊 Download National Results
+          </button>
+        </div>
+
+        <div class="card" style="text-align:center;">
+          <div style="font-size:48px;margin-bottom:16px;">🏫</div>
+          <h3 style="font-family:var(--font-display);color:var(--dark);
+                     margin-bottom:8px;">School Report</h3>
+          <p style="color:var(--text-muted);font-size:14px;
+                    margin-bottom:24px;line-height:1.6;">
+            Generate a detailed report for any specific TUNI school.
+            Select a school from the dropdown below.
+          </p>
+          <div style="margin-bottom:16px;">
+            <select class="form-select" id="schoolSelect">
+              <option value="">Select a school...</option>
+            </select>
+          </div>
+          <button onclick="downloadSchoolReport()"
+                  class="btn btn-outline" style="width:100%;">
+            📄 Download School Report
+          </button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<script>
+  const API = 'http://127.0.0.1:5000/api';
+  let token = '';
+  let admin = {};
+  let schoolsData = [];
+  let timetableData = [];
+  let pendingAction = null;
+
+  // ── INIT ──────────────────────────────────────
+  window.addEventListener('load', async () => {
+    token = localStorage.getItem('cuten_admin_token');
+    admin = JSON.parse(localStorage.getItem('cuten_admin') || '{}');
+
+    if (!token || admin.role !== 'super_admin') {
+      window.location.href = 'admin-login.html';
+      return;
+    }
+
+    await loadSchools();
+    await loadTimetable();
+    await loadLeaderboard();
+  });
+
+  // ── LOAD SCHOOLS ──────────────────────────────
+  async function loadSchools() {
+    try {
+      showLoader(true);
+      const res = await fetch(`${API}/superadmin/schools`, {
+        headers: {'Authorization': `Bearer ${token}`}
+      });
+      showLoader(false);
+
+      if (res.status === 401) { logout(); return; }
+      const data = await res.json();
+      schoolsData = data.schools || [];
+
+      document.getElementById('totalCandidates').textContent =
+        schoolsData.reduce((a, s) => a + s.candidate_count, 0);
+
+      renderSchoolsTable(schoolsData);
+      populateSchoolSelect(schoolsData);
+
+    } catch (err) {
+      showLoader(false);
+      console.error('Schools load error:', err);
+    }
+  }
+
+  function renderSchoolsTable(schools) {
+    document.getElementById('schoolsList').innerHTML = `
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>University</th>
+            <th>State</th>
+            <th>Code</th>
+            <th style="text-align:center;">Candidates</th>
+            <th style="text-align:center;">Type</th>
+          </tr>
+        </thead>
+        <tbody>
+          ${schools.map((s, i) => `
+            <tr>
+              <td style="color:var(--text-muted);">${i + 1}</td>
+              <td>
+                <strong>${s.short_name}</strong><br>
+                <span style="font-size:12px;color:var(--text-muted);">
+                  ${s.name}
+                </span>
+              </td>
+              <td>${s.state}</td>
+              <td>
+                <span style="font-family:'Courier New',monospace;
+                             font-weight:700;color:var(--primary);">
+                  ${s.code}
+                </span>
+              </td>
+              <td style="text-align:center;">
+                <strong>${s.candidate_count}</strong>/20
+              </td>
+              <td style="text-align:center;">
+                <span class="badge ${s.is_live
+                  ? 'badge-active' : 'badge-pending'}">
+                  ${s.is_live ? 'LIVE' : 'SEEDED'}
+                </span>
+              </td>
+            </tr>`).join('')}
+        </tbody>
+      </table>`;
+  }
+
+  function filterSchools(query) {
+    const filtered = schoolsData.filter(s =>
+      s.name.toLowerCase().includes(query.toLowerCase()) ||
+      s.state.toLowerCase().includes(query.toLowerCase()) ||
+      s.short_name.toLowerCase().includes(query.toLowerCase())
+    );
+    renderSchoolsTable(filtered);
+  }
+
+  function populateSchoolSelect(schools) {
+    const select = document.getElementById('schoolSelect');
+    schools.forEach(s => {
+      const opt = document.createElement('option');
+      opt.value = s.id;
+      opt.textContent = `${s.short_name} — ${s.state}`;
+      select.appendChild(opt);
+    });
+  }
+
+  // ── LOAD TIMETABLE ────────────────────────────
+  async function loadTimetable() {
+    try {
+      const res = await fetch(`${API}/superadmin/timetable`, {
+        headers: {'Authorization': `Bearer ${token}`}
+      });
+      const data = await res.json();
+      timetableData = data.timetable || [];
+
+      renderTimetableOverview(timetableData);
+      renderTimetableManage(timetableData);
+    } catch (err) {
+      console.error('Timetable error:', err);
+    }
+  }
+
+  function renderTimetableOverview(items) {
+    document.getElementById('overviewTimetable').innerHTML =
+      items.map(item => `
+        <div class="timetable-card">
+          <div class="timetable-date">
+            <div class="timetable-date-day">
+              ${new Date(item.exam_date).getDate()}
+            </div>
+            <div class="timetable-date-month">
+              ${new Date(item.exam_date)
+                .toLocaleString('default',{month:'short'})
+                .toUpperCase()}
+            </div>
+          </div>
+          <div class="timetable-info">
+            <div class="timetable-course">
+              ${item.course_code} — ${item.course_name}
+            </div>
+            <div class="timetable-time">
+              ${item.start_time} — ${item.end_time} &nbsp;|&nbsp;
+              Difficulty: ${item.difficulty_factor}
+            </div>
+          </div>
+          <span class="countdown-badge ${item.is_completed
+            ? 'completed' : ''}">
+            ${item.is_completed ? '✅ Complete' : '⏳ Scheduled'}
+          </span>
+        </div>`).join('');
+  }
+
+  function renderTimetableManage(items) {
+    document.getElementById('timetableManage').innerHTML =
+      items.map(item => `
+        <div class="card" style="margin-bottom:16px;">
+          <div style="display:flex;align-items:center;
+                      justify-content:space-between;flex-wrap:wrap;gap:16px;">
+            <div>
+              <div style="font-size:12px;color:var(--text-muted);
+                          font-weight:700;letter-spacing:1px;
+                          margin-bottom:4px;">
+                ${item.course_code}
+              </div>
+              <div style="font-size:18px;font-weight:700;
+                          color:var(--dark);margin-bottom:4px;">
+                ${item.course_name}
+              </div>
+              <div style="font-size:14px;color:var(--text-muted);">
+                📅 ${item.exam_date} &nbsp;|&nbsp;
+                ⏰ ${item.start_time} — ${item.end_time} &nbsp;|&nbsp;
+                📊 Difficulty: ${item.difficulty_factor}
+              </div>
+            </div>
+            <div>
+              ${item.is_completed
+                ? `<span class="badge badge-pass"
+                         style="padding:8px 16px;font-size:13px;">
+                     ✅ COMPLETED — Scores Generated
+                   </span>`
+                : `<button onclick="markComplete(${item.id},
+                                    '${item.course_code}')"
+                           class="btn btn-primary">
+                     Mark as Complete →
+                   </button>`}
+            </div>
+          </div>
+        </div>`).join('');
+  }
+
+  // ── MARK EXAM COMPLETE ────────────────────────
+  async function markComplete(id, courseCode) {
+    if (!confirm(`Mark ${courseCode} as complete? This will trigger ` +
+                 `score generation for all 740 candidates.`)) return;
+
+    showLoader(true);
+    try {
+      const res = await fetch(
+        `${API}/superadmin/timetable/complete/${id}`,
+        {
+          method: 'POST',
+          headers: {'Authorization': `Bearer ${token}`}
+        }
+      );
+      const data = await res.json();
+      showLoader(false);
+
+      if (res.ok) {
+        alert(`✅ ${data.message}`);
+        await loadTimetable();
+      } else {
+        alert(data.error || 'Failed to mark complete.');
+      }
+    } catch (err) {
+      showLoader(false);
+      alert('Server error. Please try again.');
+    }
+  }
+
+  // ── LOAD LEADERBOARD ──────────────────────────
+  async function loadLeaderboard() {
+    try {
+      const res = await fetch(`${API}/superadmin/leaderboard`, {
+        headers: {'Authorization': `Bearer ${token}`}
+      });
+      const data = await res.json();
+      const lb = data.leaderboard || [];
+
+      if (lb.length === 0) {
+        document.getElementById('leaderboardList').innerHTML = `
+          <div style="text-align:center;padding:40px;
+                      color:var(--text-muted);">
+            <p>Leaderboard will be available after Stage 2 release.</p>
+          </div>`;
+        return;
+      }
+
+      document.getElementById('leaderboardList').innerHTML = `
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Rank</th>
+              <th>University</th>
+              <th>State</th>
+              <th style="text-align:center;">Avg Score</th>
+              <th style="text-align:center;">Pass</th>
+              <th style="text-align:center;">Fail</th>
+              <th style="text-align:center;">Pass Rate</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${lb.map(entry => {
+              const rankClass = entry.rank <= 3
+                ? `rank-${entry.rank}` : 'rank-other';
+              return `
+                <tr>
+                  <td>
+                    <span class="rank-badge ${rankClass}">
+                      ${entry.rank}
+                    </span>
+                  </td>
+                  <td>
+                    <strong>${entry.school.short_name}</strong><br>
+                    <span style="font-size:12px;color:var(--text-muted);">
+                      ${entry.school.name}
+                    </span>
+                  </td>
+                  <td>${entry.school.state}</td>
+                  <td style="text-align:center;">
+                    <strong style="font-size:18px;color:var(--dark);">
+                      ${entry.average_score}%
+                    </strong>
+                  </td>
+                  <td style="text-align:center;">
+                    <span class="badge badge-pass">
+                      ${entry.pass_count}
+                    </span>
+                  </td>
+                  <td style="text-align:center;">
+                    <span class="badge badge-fail">
+                      ${entry.fail_count}
+                    </span>
+                  </td>
+                  <td style="text-align:center;">
+                    <strong style="color:${entry.pass_rate >= 50
+                      ? '#16a34a' : '#dc2626'};">
+                      ${entry.pass_rate}%
+                    </strong>
+                  </td>
+                </tr>`;
+            }).join('')}
+          </tbody>
+        </table>`;
+    } catch (err) {
+      console.error('Leaderboard error:', err);
+    }
+  }
+
+  // ── RESULT RELEASE ────────────────────────────
+  function openModal(action) {
+    pendingAction = action;
+    const modal = document.getElementById('confirmModal');
+    modal.style.display = 'flex';
+
+    if (action === 'stage1') {
+      document.getElementById('modalTitle').textContent =
+        '📢 Release Stage 1 Results';
+      document.getElementById('modalBody').textContent =
+        'This will release PASS/FAIL status to ALL 740 candidates ' +
+        'across all 37 TUNIs simultaneously. ' +
+        'This action cannot be reversed. Are you sure?';
+      document.getElementById('modalConfirmBtn').textContent =
+        'Yes, Release Stage 1';
+    } else {
+      document.getElementById('modalTitle').textContent =
+        '📊 Release Stage 2 Results';
+      document.getElementById('modalBody').textContent =
+        'This will release the FULL score breakdown ' +
+        '(individual course scores, grades and averages) ' +
+        'to ALL candidates. Stage 1 must already be released. ' +
+        'This action cannot be reversed. Are you sure?';
+      document.getElementById('modalConfirmBtn').textContent =
+        'Yes, Release Stage 2';
+    }
+  }
+
+  function closeModal() {
+    document.getElementById('confirmModal').style.display = 'none';
+    pendingAction = null;
+  }
+
+  async function confirmAction() {
+    closeModal();
+    const endpoint = pendingAction === 'stage1'
+      ? '/superadmin/results/release/stage1'
+      : '/superadmin/results/release/stage2';
+
+    showLoader(true);
+    try {
+      const res = await fetch(`${API}${endpoint}`, {
+        method: 'POST',
+        headers: {'Authorization': `Bearer ${token}`}
+      });
+      const data = await res.json();
+      showLoader(false);
+
+      if (res.ok) {
+        alert(`✅ ${data.message}`);
+
+        if (pendingAction === 'stage1') {
+          document.getElementById('stage1Status').innerHTML =
+            `<span style="color:#16a34a;font-weight:600;">
+               ✅ Stage 1 Released
+             </span>`;
+          document.getElementById('stage1Btn').textContent =
+            '✅ Stage 1 Released';
+          document.getElementById('stage1Btn').disabled = true;
+          document.getElementById('stage1Card').classList.add('done');
+          document.getElementById('overallReleaseStatus').textContent =
+            'STAGE 1 RELEASED';
+          document.getElementById('overallReleaseStatus').style.color =
+            '#f59e0b';
+          document.getElementById('overallReleaseStatusSub').textContent =
+            'PASS/FAIL visible to candidates';
+        } else {
+          document.getElementById('stage2Status').innerHTML =
+            `<span style="color:#16a34a;font-weight:600;">
+               ✅ Stage 2 Released
+             </span>`;
+          document.getElementById('stage2Btn').textContent =
+            '✅ Stage 2 Released';
+          document.getElementById('stage2Btn').disabled = true;
+          document.getElementById('stage2Card').classList.add('done');
+          document.getElementById('overallReleaseStatus').textContent =
+            'FULLY RELEASED';
+          document.getElementById('overallReleaseStatus').style.color =
+            '#16a34a';
+          document.getElementById('overallReleaseStatusSub').textContent =
+            'Full scores visible to all candidates';
+          await loadLeaderboard();
+        }
+      } else {
+        alert(data.error || 'Release failed. Please try again.');
+      }
+    } catch (err) {
+      showLoader(false);
+      alert('Server error. Please try again.');
+    }
+  }
+
+  // ── DOWNLOADS ─────────────────────────────────
+  async function downloadNational() {
+    showLoader(true);
+    try {
+      const res = await fetch(
+        `${API}/superadmin/results/download`,
+        {headers: {'Authorization': `Bearer ${token}`}}
+      );
+      showLoader(false);
+      if (res.ok) {
+        const blob = await res.blob();
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'CUTEN_National_Results_2026.xlsx';
+        a.click();
+        URL.revokeObjectURL(url);
+      } else {
+        alert('National results not yet available.');
+      }
+    } catch (err) {
+      showLoader(false);
+      alert('Download failed.');
+    }
+  }
+
+  async function downloadSchoolReport() {
+    const schoolId = document.getElementById('schoolSelect').value;
+    if (!schoolId) {
+      alert('Please select a school first.');
+      return;
+    }
+    alert('School-specific download coming in next update.');
+  }
+
+  // ── SECTION NAV ───────────────────────────────
+  function showSection(name) {
+    ['overview','timetable','schools','results',
+     'leaderboard','download'].forEach(s => {
+      document.getElementById(`section-${s}`).style.display =
+        s === name ? 'block' : 'none';
+    });
+
+    document.querySelectorAll('.sidebar-nav-item').forEach(el => {
+      el.classList.remove('active');
+    });
+
+    const map = {
+      overview:0, timetable:1, schools:2,
+      results:3, leaderboard:4, download:5
+    };
+    const items = document.querySelectorAll('.sidebar-nav-item');
+    if (items[map[name]]) items[map[name]].classList.add('active');
+  }
+
+  function showLoader(show) {
+    document.getElementById('loader').classList.toggle('show', show);
+  }
+
+  function logout() {
+    localStorage.removeItem('cuten_admin_token');
+    localStorage.removeItem('cuten_admin');
+    window.location.href = 'admin-login.html';
+  }
+</script>
+
+</body>
+</html>

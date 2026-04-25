@@ -1,0 +1,826 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Dashboard — CUTEN Portal</title>
+  <link rel="stylesheet" href="../css/global.css">
+</head>
+<body>
+
+<!-- ── LOADER ───────────────────────────────── -->
+<div class="loader-overlay" id="loader">
+  <div class="loader"></div>
+</div>
+
+<!-- ── UTILITY BAR ──────────────────────────── -->
+<div class="utility-bar">
+  <div class="container">
+    <a href="../updates.html">CUTEN Updates &amp; Research</a>
+    <a href="../about.html">About CUTEN</a>
+    <a href="../updates.html">Announcements</a>
+    <a href="../contact.html">Contact Us</a>
+    <a href="#" onclick="logout()">Logout</a>
+  </div>
+</div>
+
+<!-- ── MAIN NAV ──────────────────────────────── -->
+<nav class="main-nav">
+  <div class="nav-inner">
+    <a href="../index.html" class="nav-logo">
+      <svg width="42" height="42" viewBox="0 0 42 42" fill="none">
+        <rect width="42" height="42" rx="8" fill="#003d73"/>
+        <path d="M21 8 L34 15 L34 27 L21 34 L8 27 L8 15 Z"
+              fill="none" stroke="#3698f6" stroke-width="2"/>
+        <circle cx="21" cy="21" r="5" fill="#3698f6"/>
+        <path d="M21 13 L21 17 M21 25 L21 29 M13 21 L17 21 M25 21 L29 21"
+              stroke="#ffffff" stroke-width="1.5" stroke-linecap="round"/>
+      </svg>
+      <div class="nav-logo-text">
+        <span class="nav-logo-name">CUTEN®</span>
+        <span class="nav-logo-sub">Countries Universities Technical<br>
+        Examination of Nations</span>
+      </div>
+    </a>
+    <div class="nav-right">
+      <span style="font-size:14px;color:var(--text-muted);"
+            id="navName">Loading...</span>
+      <button onclick="logout()" class="btn btn-outline btn-sm">Logout</button>
+    </div>
+  </div>
+</nav>
+
+<!-- ── DASHBOARD LAYOUT ───────────────────────── -->
+<div class="dashboard-layout">
+
+  <!-- ── SIDEBAR ──────────────────────────────── -->
+  <div class="dashboard-sidebar">
+
+    <div class="sidebar-user">
+      <div class="sidebar-avatar" id="sidebarAvatar">—</div>
+      <div class="sidebar-name" id="sidebarName">Loading...</div>
+      <div class="sidebar-role">TEPEN Candidate — 600L</div>
+    </div>
+
+    <nav class="sidebar-nav">
+      <div class="sidebar-nav-item active" onclick="showSection('overview')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+             stroke-width="2">
+          <rect x="3" y="3" width="7" height="7"/>
+          <rect x="14" y="3" width="7" height="7"/>
+          <rect x="3" y="14" width="7" height="7"/>
+          <rect x="14" y="14" width="7" height="7"/>
+        </svg>
+        Overview
+      </div>
+      <div class="sidebar-nav-item" onclick="showSection('timetable')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+             stroke-width="2">
+          <rect x="3" y="4" width="18" height="18" rx="2"/>
+          <line x1="16" y1="2" x2="16" y2="6"/>
+          <line x1="8" y1="2" x2="8" y2="6"/>
+          <line x1="3" y1="10" x2="21" y2="10"/>
+        </svg>
+        Exam Timetable
+      </div>
+      <div class="sidebar-nav-item" onclick="showSection('results')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+             stroke-width="2">
+          <polyline points="22,12 18,12 15,21 9,3 6,12 2,12"/>
+        </svg>
+        My Results
+      </div>
+      <div class="sidebar-nav-item" onclick="showSection('profile')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+             stroke-width="2">
+          <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+          <circle cx="12" cy="7" r="4"/>
+        </svg>
+        My Profile
+      </div>
+      <div class="sidebar-nav-item" onclick="showSection('certificate')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+             stroke-width="2">
+          <circle cx="12" cy="8" r="6"/>
+          <path d="M15.477 12.89L17 22l-5-3-5 3 1.523-9.11"/>
+        </svg>
+        Certificate
+      </div>
+    </nav>
+
+    <!-- Logout -->
+    <div style="padding:24px;position:absolute;bottom:0;width:100%;">
+      <button onclick="logout()"
+              style="width:100%;padding:10px;background:rgba(255,255,255,0.1);
+                     border:1px solid rgba(255,255,255,0.2);border-radius:6px;
+                     color:rgba(255,255,255,0.7);font-size:14px;cursor:pointer;
+                     transition:all 0.2s;">
+        ← Logout
+      </button>
+    </div>
+  </div>
+
+  <!-- ── MAIN CONTENT ──────────────────────────── -->
+  <div class="dashboard-main">
+
+    <!-- ══ OVERVIEW ══════════════════════════════ -->
+    <div id="section-overview">
+      <div class="dashboard-header">
+        <h1 class="dashboard-title" id="welcomeTitle">
+          Welcome back, —
+        </h1>
+        <p class="dashboard-subtitle">
+          TEPEN Stage IV — 600 Level | 2026 Examination Cycle
+        </p>
+      </div>
+
+      <!-- Exam Number Card -->
+      <div class="card" style="margin-bottom:24px;
+                               border-left:4px solid var(--primary);">
+        <div style="display:flex;align-items:center;
+                    justify-content:space-between;flex-wrap:wrap;gap:16px;">
+          <div>
+            <div style="font-size:12px;font-weight:700;letter-spacing:1.5px;
+                        color:var(--text-muted);text-transform:uppercase;
+                        margin-bottom:8px;">
+              Your Examination Number
+            </div>
+            <div class="exam-number-display" id="examNumberCard">
+              Loading...
+            </div>
+            <div style="font-size:13px;color:var(--text-muted);margin-top:8px;">
+              Keep this number safe and confidential at all times.
+            </div>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:8px;">
+            <button onclick="copyExamNumber()"
+                    class="btn btn-outline btn-sm">
+              📋 Copy Number
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Stats -->
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-label">Exam Stage</div>
+          <div class="stat-value" style="font-size:20px;">TEPEN</div>
+          <div class="stat-sub">Step IV — 600 Level</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Courses</div>
+          <div class="stat-value">3</div>
+          <div class="stat-sub">UESA 601, NIEE 602, ENGD 603</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Pass Mark</div>
+          <div class="stat-value">50%</div>
+          <div class="stat-sub">Average across all 3 courses</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Result Status</div>
+          <div class="stat-value" id="overviewStatus"
+               style="font-size:16px;">—</div>
+          <div class="stat-sub" id="overviewStatusSub">Not yet released</div>
+        </div>
+      </div>
+
+      <!-- Quick Timetable Preview -->
+      <div class="card" style="margin-top:24px;">
+        <div style="display:flex;justify-content:space-between;
+                    align-items:center;margin-bottom:20px;">
+          <h3 style="font-family:var(--font-display);font-size:20px;
+                     color:var(--dark);">
+            Upcoming Exams
+          </h3>
+          <a href="#" onclick="showSection('timetable')"
+             class="read-more">VIEW ALL →</a>
+        </div>
+        <div id="overviewTimetable">
+          <div style="text-align:center;padding:20px;color:var(--text-muted);">
+            Loading timetable...
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ══ TIMETABLE ══════════════════════════════ -->
+    <div id="section-timetable" style="display:none;">
+      <div class="dashboard-header">
+        <h1 class="dashboard-title">Exam Timetable</h1>
+        <p class="dashboard-subtitle">
+          TEPEN Stage IV — Official Examination Schedule 2026
+        </p>
+      </div>
+
+      <div class="alert alert-info" style="margin-bottom:24px;">
+        ℹ️ All exams begin at 9:00 AM. Candidates must be present
+        30 minutes before commencement. Bring your examination number
+        and valid ID.
+      </div>
+
+      <div id="timetableList">
+        <div style="text-align:center;padding:40px;color:var(--text-muted);">
+          Loading timetable...
+        </div>
+      </div>
+
+      <!-- Timetable info cards -->
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);
+                  gap:16px;margin-top:24px;">
+        <div class="card" style="text-align:center;">
+          <div style="font-size:28px;margin-bottom:8px;">📋</div>
+          <h4 style="color:var(--dark);margin-bottom:4px;">UESA 601</h4>
+          <p style="font-size:13px;color:var(--text-muted);">
+            Unified Engineering Systems Architecture<br>
+            <strong>3 hours</strong>
+          </p>
+        </div>
+        <div class="card" style="text-align:center;">
+          <div style="font-size:28px;margin-bottom:8px;">🏗️</div>
+          <h4 style="color:var(--dark);margin-bottom:4px;">NIEE 602</h4>
+          <p style="font-size:13px;color:var(--text-muted);">
+            National Infrastructure & Enterprise Engineering<br>
+            <strong>3.5 hours</strong>
+          </p>
+        </div>
+        <div class="card" style="text-align:center;">
+          <div style="font-size:28px;margin-bottom:8px;">🌍</div>
+          <h4 style="color:var(--dark);margin-bottom:4px;">ENGD 603</h4>
+          <p style="font-size:13px;color:var(--text-muted);">
+            Engineering for National & Global Development<br>
+            <strong>4 hours</strong>
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- ══ RESULTS ════════════════════════════════ -->
+    <div id="section-results" style="display:none;">
+      <div class="dashboard-header">
+        <h1 class="dashboard-title">My Results</h1>
+        <p class="dashboard-subtitle">
+          TEPEN Stage IV — 2026 Examination Results
+        </p>
+      </div>
+
+      <div id="resultsContent">
+        <div style="text-align:center;padding:60px 20px;">
+          <div style="font-size:48px;margin-bottom:16px;">⏳</div>
+          <h3 style="color:var(--dark);margin-bottom:8px;">
+            Loading Results...
+          </h3>
+        </div>
+      </div>
+    </div>
+
+    <!-- ══ PROFILE ════════════════════════════════ -->
+    <div id="section-profile" style="display:none;">
+      <div class="dashboard-header">
+        <h1 class="dashboard-title">My Profile</h1>
+        <p class="dashboard-subtitle">Your CUTEN examination profile</p>
+      </div>
+
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:24px;">
+        <div class="card">
+          <h3 style="font-family:var(--font-display);color:var(--dark);
+                     margin-bottom:20px;font-size:18px;">
+            Personal Information
+          </h3>
+          <div id="profileInfo">
+            <div style="text-align:center;color:var(--text-muted);
+                        padding:20px;">
+              Loading...
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3 style="font-family:var(--font-display);color:var(--dark);
+                     margin-bottom:20px;font-size:18px;">
+            Examination Details
+          </h3>
+          <div id="examInfo">
+            <div style="text-align:center;color:var(--text-muted);
+                        padding:20px;">
+              Loading...
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ══ CERTIFICATE ════════════════════════════ -->
+    <div id="section-certificate" style="display:none;">
+      <div class="dashboard-header">
+        <h1 class="dashboard-title">UN-TE Certificate</h1>
+        <p class="dashboard-subtitle">
+          UN Certified Technological Engineer — Digital Certificate
+        </p>
+      </div>
+      <div id="certificateContent">
+        <div style="text-align:center;padding:60px 20px;">
+          <div style="font-size:48px;margin-bottom:16px;">🏅</div>
+          <h3 style="color:var(--dark);margin-bottom:8px;">Loading...</h3>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<script>
+  const API = 'http://127.0.0.1:5000/api';
+  let token = '';
+  let candidate = {};
+  let timetableData = [];
+  let resultsData = null;
+
+  // ── INIT ──────────────────────────────────────
+  window.addEventListener('load', async () => {
+    token = localStorage.getItem('cuten_token');
+    candidate = JSON.parse(
+      localStorage.getItem('cuten_candidate') || '{}'
+    );
+
+    if (!token) {
+      window.location.href = 'login.html';
+      return;
+    }
+
+    // Set basic info from localStorage immediately
+    const firstName = candidate.full_name
+      ? candidate.full_name.split(' ')[0] : '—';
+    document.getElementById('navName').textContent =
+      candidate.full_name || '—';
+    document.getElementById('welcomeTitle').textContent =
+      `Welcome back, ${firstName}`;
+    document.getElementById('sidebarName').textContent =
+      candidate.full_name || '—';
+    document.getElementById('sidebarAvatar').textContent =
+      firstName.charAt(0).toUpperCase();
+    document.getElementById('examNumberCard').textContent =
+      candidate.exam_number || '—';
+
+    // Load data from API
+    await loadDashboard();
+    await loadTimetable();
+    await loadResults();
+  });
+
+  // ── LOAD DASHBOARD ────────────────────────────
+  async function loadDashboard() {
+    try {
+      const res = await fetch(`${API}/candidate/dashboard`, {
+        headers: {'Authorization': `Bearer ${token}`}
+      });
+      if (res.status === 401) { logout(); return; }
+      const data = await res.json();
+
+      candidate = data.candidate;
+      const school = data.school;
+
+      // Update exam number
+      document.getElementById('examNumberCard').textContent =
+        candidate.exam_number || '—';
+
+      // Update profile section
+      document.getElementById('profileInfo').innerHTML = `
+        <div style="display:flex;flex-direction:column;gap:12px;">
+          ${profileRow('Full Name', candidate.full_name)}
+          ${profileRow('Username', candidate.username)}
+          ${profileRow('Email', candidate.email)}
+          ${profileRow('Phone', candidate.phone || 'Not provided')}
+        </div>`;
+
+      document.getElementById('examInfo').innerHTML = `
+        <div style="display:flex;flex-direction:column;gap:12px;">
+          ${profileRow('Exam Number', candidate.exam_number)}
+          ${profileRow('University', school.name)}
+          ${profileRow('State', school.state)}
+          ${profileRow('School Code', school.code)}
+          ${profileRow('Exam Stage', 'TEPEN — Step IV')}
+          ${profileRow('Level', '600 Level')}
+          ${profileRow('Year', '2026')}
+        </div>`;
+
+    } catch (err) {
+      console.error('Dashboard load error:', err);
+    }
+  }
+
+  function profileRow(label, value) {
+    return `
+      <div style="display:flex;justify-content:space-between;
+                  padding:10px 0;border-bottom:1px solid var(--border);">
+        <span style="font-size:13px;color:var(--text-muted);
+                     font-weight:600;">${label}</span>
+        <span style="font-size:13px;color:var(--text-dark);
+                     font-weight:600;text-align:right;
+                     max-width:200px;">${value || '—'}</span>
+      </div>`;
+  }
+
+  // ── LOAD TIMETABLE ────────────────────────────
+  async function loadTimetable() {
+    try {
+      const res = await fetch(`${API}/candidate/timetable`, {
+        headers: {'Authorization': `Bearer ${token}`}
+      });
+      const data = await res.json();
+      timetableData = data.timetable || [];
+
+      renderTimetable('timetableList', timetableData);
+      renderTimetable('overviewTimetable', timetableData.slice(0, 2));
+    } catch (err) {
+      console.error('Timetable error:', err);
+    }
+  }
+
+  function renderTimetable(containerId, items) {
+    const container = document.getElementById(containerId);
+    if (!items || items.length === 0) {
+      container.innerHTML = `<p style="color:var(--text-muted);
+        text-align:center;padding:20px;">No timetable available.</p>`;
+      return;
+    }
+
+    container.innerHTML = items.map(item => {
+      const date = new Date(item.exam_date);
+      const day = date.getDate();
+      const month = date.toLocaleString('default',{month:'short'}).toUpperCase();
+      const isCompleted = item.is_completed;
+      const countdown = item.countdown;
+
+      let countdownHtml = '';
+      if (isCompleted) {
+        countdownHtml = `<span class="countdown-badge completed">
+          ✅ Completed</span>`;
+      } else if (countdown.status === 'upcoming') {
+        countdownHtml = `<span class="countdown-badge">
+          ⏱ ${countdown.message}</span>`;
+      } else {
+        countdownHtml = `<span class="countdown-badge"
+          style="background:#fff3cd;border-color:#ffc107;color:#856404;">
+          🔴 Ongoing</span>`;
+      }
+
+      return `
+        <div class="timetable-card">
+          <div class="timetable-date">
+            <div class="timetable-date-day">${day}</div>
+            <div class="timetable-date-month">${month}</div>
+          </div>
+          <div class="timetable-info">
+            <div class="timetable-course">${item.course_code} —
+              ${item.course_name}</div>
+            <div class="timetable-time">
+              ${item.start_time} — ${item.end_time} &nbsp;|&nbsp;
+              <span style="color:var(--primary);font-weight:600;">
+                ${getDuration(item.start_time, item.end_time)}
+              </span>
+            </div>
+          </div>
+          ${countdownHtml}
+        </div>`;
+    }).join('');
+  }
+
+  function getDuration(start, end) {
+    const [sh, sm] = start.split(':').map(Number);
+    const [eh, em] = end.split(':').map(Number);
+    const mins = (eh * 60 + em) - (sh * 60 + sm);
+    const h = Math.floor(mins / 60);
+    const m = mins % 60;
+    return m > 0 ? `${h}h ${m}m` : `${h} hours`;
+  }
+
+  // ── LOAD RESULTS ──────────────────────────────
+  async function loadResults() {
+    try {
+      const res = await fetch(`${API}/candidate/results`, {
+        headers: {'Authorization': `Bearer ${token}`}
+      });
+      const data = await res.json();
+      resultsData = data;
+
+      renderResults(data);
+      updateOverviewStatus(data);
+    } catch (err) {
+      console.error('Results error:', err);
+    }
+  }
+
+  function renderResults(data) {
+    const container = document.getElementById('resultsContent');
+    const certContainer = document.getElementById('certificateContent');
+
+    if (data.stage === 0) {
+      container.innerHTML = `
+        <div class="result-status-pending" style="margin-bottom:24px;">
+          <div style="font-size:48px;margin-bottom:12px;">⏳</div>
+          <div class="result-status-text pending">RESULTS PENDING</div>
+          <p style="color:var(--text-muted);margin-top:8px;font-size:15px;">
+            ${data.message}
+          </p>
+        </div>
+        <div class="alert alert-info">
+          ℹ️ Results will be released by the CUTEN Super Admin after
+          all examinations are completed. You will be notified via email.
+        </div>`;
+
+      certContainer.innerHTML = `
+        <div style="text-align:center;padding:60px 20px;">
+          <div style="font-size:48px;margin-bottom:16px;">🔒</div>
+          <h3 style="color:var(--dark);margin-bottom:8px;">
+            Certificate Not Yet Available
+          </h3>
+          <p style="color:var(--text-muted);">
+            Your certificate will be available after results are fully
+            released and you have achieved a passing grade.
+          </p>
+        </div>`;
+
+    } else if (data.stage === 1) {
+      const isPass = data.overall_status === 'PASS';
+      container.innerHTML = `
+        <div class="${isPass
+          ? 'result-status-pass' : 'result-status-fail'}"
+             style="margin-bottom:24px;">
+          <div style="font-size:48px;margin-bottom:12px;">
+            ${isPass ? '🎉' : '😔'}
+          </div>
+          <div class="result-status-text ${isPass ? 'pass' : 'fail'}">
+            ${data.overall_status}
+          </div>
+          <p style="color:var(--text-muted);margin-top:8px;font-size:15px;">
+            ${data.message}
+          </p>
+        </div>
+        <div class="alert alert-info">
+          📊 Full score breakdown will be released shortly.
+          Check back in a few days.
+        </div>`;
+
+    } else if (data.stage === 2) {
+      const isPass = data.overall_status === 'PASS';
+      const resultsRows = data.results.map(r => `
+        <tr>
+          <td><strong>${r.course_code}</strong></td>
+          <td style="color:var(--text-muted);font-size:13px;">
+            ${r.course_name}
+          </td>
+          <td style="text-align:center;font-weight:700;
+                     color:var(--dark);font-size:18px;">
+            ${r.final_score.toFixed(1)}
+          </td>
+          <td style="text-align:center;">
+            <span class="badge badge-${r.status === 'PASS'
+              ? 'pass' : 'fail'}">${r.grade}</span>
+          </td>
+          <td style="text-align:center;">
+            <span class="badge badge-${r.status === 'PASS'
+              ? 'pass' : 'fail'}">${r.status}</span>
+          </td>
+        </tr>`).join('');
+
+      container.innerHTML = `
+        <div class="${isPass
+          ? 'result-status-pass' : 'result-status-fail'}"
+             style="margin-bottom:24px;">
+          <div style="font-size:48px;margin-bottom:12px;">
+            ${isPass ? '🎉' : '😔'}
+          </div>
+          <div class="result-status-text ${isPass ? 'pass' : 'fail'}">
+            ${data.overall_status}
+          </div>
+          <div style="font-size:24px;font-weight:700;color:var(--dark);
+                      margin-top:8px;">
+            Overall Average: ${data.overall_average}%
+          </div>
+        </div>
+
+        <div class="card" style="margin-bottom:24px;">
+          <h3 style="font-family:var(--font-display);color:var(--dark);
+                     margin-bottom:16px;">Score Breakdown</h3>
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Code</th>
+                <th>Course</th>
+                <th style="text-align:center;">Score</th>
+                <th style="text-align:center;">Grade</th>
+                <th style="text-align:center;">Status</th>
+              </tr>
+            </thead>
+            <tbody>${resultsRows}</tbody>
+            <tfoot>
+              <tr style="background:var(--lighter-bg);">
+                <td colspan="2"
+                    style="font-weight:700;color:var(--dark);padding:14px 16px;">
+                  OVERALL AVERAGE
+                </td>
+                <td style="text-align:center;font-weight:700;
+                           font-size:18px;color:var(--dark);padding:14px 16px;">
+                  ${data.overall_average}%
+                </td>
+                <td></td>
+                <td style="text-align:center;padding:14px 16px;">
+                  <span class="badge badge-${isPass ? 'pass' : 'fail'}"
+                        style="font-size:13px;padding:6px 14px;">
+                    ${data.overall_status}
+                  </span>
+                </td>
+              </tr>
+            </tfoot>
+          </table>
+        </div>
+
+        <div style="display:flex;gap:12px;">
+          <button onclick="downloadResult()"
+                  class="btn btn-primary">
+            📄 Download Result PDF
+          </button>
+          ${isPass ? `<button onclick="showSection('certificate')"
+                      class="btn btn-outline">
+            🏅 View Certificate
+          </button>` : ''}
+        </div>`;
+
+      // Certificate section
+      if (isPass) {
+        certContainer.innerHTML = `
+          <div class="card" style="text-align:center;padding:48px;">
+            <div style="width:100px;height:100px;background:linear-gradient(
+                        135deg,#003d73,#3698f6);border-radius:50%;
+                        display:flex;align-items:center;justify-content:center;
+                        margin:0 auto 24px;font-size:48px;">
+              🏅
+            </div>
+            <h2 style="font-family:var(--font-display);font-size:28px;
+                       color:var(--dark);margin-bottom:8px;">
+              Congratulations!
+            </h2>
+            <p style="font-size:18px;color:var(--primary);font-weight:600;
+                      margin-bottom:4px;">
+              UN Certified Technological Engineer (UN-TE)
+            </p>
+            <p style="color:var(--text-muted);margin-bottom:32px;">
+              You have successfully passed the CUTEN TEPEN Stage IV
+              examination and earned your UN-TE certification.
+            </p>
+
+            <div style="background:var(--lighter-bg);border:2px solid var(--border);
+                        border-radius:12px;padding:24px;margin:0 auto 32px;
+                        max-width:400px;">
+              <div style="font-size:12px;color:var(--text-muted);
+                          letter-spacing:1px;margin-bottom:8px;">
+                EXAMINATION NUMBER
+              </div>
+              <div style="font-family:'Courier New',monospace;font-size:16px;
+                          font-weight:700;color:var(--dark);letter-spacing:2px;">
+                ${candidate.exam_number}
+              </div>
+              <div style="margin-top:12px;font-size:13px;color:var(--text-muted);">
+                Overall Average: <strong>${data.overall_average}%</strong>
+              </div>
+            </div>
+
+            <button onclick="downloadCertificate()"
+                    class="btn btn-primary btn-lg">
+              🏅 Download UN-TE Certificate
+            </button>
+          </div>`;
+      } else {
+        certContainer.innerHTML = `
+          <div style="text-align:center;padding:60px 20px;">
+            <div style="font-size:48px;margin-bottom:16px;">📋</div>
+            <h3 style="color:var(--dark);margin-bottom:8px;">
+              Certificate Not Available
+            </h3>
+            <p style="color:var(--text-muted);">
+              A minimum average of 50% across all 3 courses is required
+              for UN-TE certification. Your overall average was
+              ${data.overall_average}%.
+            </p>
+          </div>`;
+      }
+    }
+  }
+
+  function updateOverviewStatus(data) {
+    const el = document.getElementById('overviewStatus');
+    const sub = document.getElementById('overviewStatusSub');
+    if (data.stage === 0) {
+      el.textContent = 'PENDING';
+      el.style.color = 'var(--text-muted)';
+      sub.textContent = 'Awaiting release';
+    } else if (data.stage === 1) {
+      el.textContent = data.overall_status;
+      el.style.color = data.overall_status === 'PASS'
+        ? '#16a34a' : '#dc2626';
+      sub.textContent = 'Stage 1 released';
+    } else if (data.stage === 2) {
+      el.textContent = `${data.overall_status} — ${data.overall_average}%`;
+      el.style.color = data.overall_status === 'PASS'
+        ? '#16a34a' : '#dc2626';
+      sub.textContent = 'Full breakdown released';
+    }
+  }
+
+  // ── DOWNLOADS ─────────────────────────────────
+  async function downloadResult() {
+    try {
+      showLoader(true);
+      const res = await fetch(`${API}/candidate/results/download`, {
+        headers: {'Authorization': `Bearer ${token}`}
+      });
+      showLoader(false);
+      if (res.ok) {
+        const blob = await res.blob();
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `CUTEN_Result_${candidate.exam_number
+          .replace(/\//g,'_')}.pdf`;
+        a.click();
+        URL.revokeObjectURL(url);
+      } else {
+        alert('Results not yet available for download.');
+      }
+    } catch (err) {
+      showLoader(false);
+      alert('Download failed. Please try again.');
+    }
+  }
+
+  async function downloadCertificate() {
+    try {
+      showLoader(true);
+      const res = await fetch(`${API}/candidate/certificate/download`, {
+        headers: {'Authorization': `Bearer ${token}`}
+      });
+      showLoader(false);
+      if (res.ok) {
+        const blob = await res.blob();
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `CUTEN_Certificate_${candidate.exam_number
+          .replace(/\//g,'_')}.pdf`;
+        a.click();
+        URL.revokeObjectURL(url);
+      } else {
+        alert('Certificate not yet available.');
+      }
+    } catch (err) {
+      showLoader(false);
+      alert('Download failed. Please try again.');
+    }
+  }
+
+  // ── SECTION NAVIGATION ────────────────────────
+  function showSection(name) {
+    ['overview','timetable','results','profile','certificate']
+      .forEach(s => {
+        document.getElementById(`section-${s}`).style.display =
+          s === name ? 'block' : 'none';
+      });
+
+    document.querySelectorAll('.sidebar-nav-item').forEach(el => {
+      el.classList.remove('active');
+    });
+
+    const sectionMap = {
+      overview: 0, timetable: 1, results: 2,
+      profile: 3, certificate: 4
+    };
+    const items = document.querySelectorAll('.sidebar-nav-item');
+    if (items[sectionMap[name]]) {
+      items[sectionMap[name]].classList.add('active');
+    }
+  }
+
+  // ── HELPERS ───────────────────────────────────
+  function copyExamNumber() {
+    const num = candidate.exam_number;
+    if (num) {
+      navigator.clipboard.writeText(num);
+      alert(`Copied: ${num}`);
+    }
+  }
+
+  function showLoader(show) {
+    document.getElementById('loader').classList.toggle('show', show);
+  }
+
+  function logout() {
+    localStorage.removeItem('cuten_token');
+    localStorage.removeItem('cuten_candidate');
+    window.location.href = 'login.html';
+  }
+</script>
+
+</body>
+</html>

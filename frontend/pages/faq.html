@@ -1,0 +1,654 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Common Questions — CUTEN Portal</title>
+  <link rel="stylesheet" href="../css/global.css">
+  <style>
+    .faq-item {
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      margin-bottom: 12px;
+      overflow: hidden;
+      transition: var(--transition);
+    }
+    .faq-item.open {
+      border-color: var(--primary);
+      box-shadow: var(--shadow-sm);
+    }
+    .faq-question {
+      padding: 18px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      cursor: pointer;
+      font-weight: 600;
+      color: var(--text-dark);
+      font-size: 15px;
+      background: var(--white);
+      transition: var(--transition);
+      gap: 16px;
+    }
+    .faq-question:hover { background: var(--lighter-bg); }
+    .faq-item.open .faq-question {
+      background: #eff6ff;
+      color: var(--dark);
+    }
+    .faq-icon {
+      width: 24px; height: 24px;
+      border-radius: 50%;
+      background: var(--light-bg);
+      display: flex; align-items: center;
+      justify-content: center;
+      font-size: 16px;
+      flex-shrink: 0;
+      transition: transform 0.3s ease;
+      color: var(--primary);
+      font-weight: 700;
+    }
+    .faq-item.open .faq-icon {
+      transform: rotate(45deg);
+      background: var(--primary);
+      color: white;
+    }
+    .faq-answer {
+      display: none;
+      padding: 0 24px 20px;
+      font-size: 14px;
+      color: var(--text-body);
+      line-height: 1.8;
+      border-top: 1px solid var(--border);
+      background: var(--white);
+    }
+    .faq-item.open .faq-answer { display: block; }
+    .faq-category {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin: 32px 0 16px;
+    }
+    .faq-category:first-child { margin-top: 0; }
+  </style>
+</head>
+<body>
+
+<!-- ── UTILITY BAR ──────────────────────────── -->
+<div class="utility-bar">
+  <div class="container">
+    <a href="../updates.html">CUTEN Updates &amp; Research</a>
+    <a href="../about.html">About CUTEN</a>
+    <a href="../updates.html">Announcements</a>
+    <a href="../contact.html">Contact Us</a>
+    <a href="login.html">Candidate Login</a>
+  </div>
+</div>
+
+<!-- ── MAIN NAV ──────────────────────────────── -->
+<nav class="main-nav">
+  <div class="nav-inner">
+    <a href="../index.html" class="nav-logo">
+      <img src="../images/cutenlogo.jpg" alt="CUTEN Logo"
+           style="height:44px;width:auto;object-fit:contain;">
+      <div class="nav-logo-text">
+        <span class="nav-logo-sub">Countries Universities Technical<br>
+        Examination of Nations</span>
+      </div>
+    </a>
+    <div class="nav-links">
+      <div class="nav-item">
+        <a href="../index.html" class="nav-link">Step Exams</a>
+      </div>
+      <div class="nav-item">
+        <a href="../about.html" class="nav-link">About</a>
+      </div>
+      <div class="nav-item">
+        <a href="../updates.html" class="nav-link">Updates</a>
+      </div>
+      <div class="nav-item">
+        <a href="../contact.html" class="nav-link">Contact</a>
+      </div>
+    </div>
+    <div class="nav-right">
+      <a href="login.html" class="btn btn-outline btn-sm">Login</a>
+      <a href="register.html" class="nav-apply-btn">Apply for Exams</a>
+    </div>
+  </div>
+</nav>
+
+<!-- ── PAGE HERO ──────────────────────────────── -->
+<section class="page-hero">
+  <div class="container">
+    <div style="max-width:600px;">
+      <div style="font-size:11px;font-weight:700;letter-spacing:2px;
+                  text-transform:uppercase;color:rgba(54,152,246,0.8);
+                  margin-bottom:12px;">RESOURCES</div>
+      <h1 class="page-hero-title">Common Questions</h1>
+      <p class="page-hero-sub">
+        Everything you need to know about the CUTEN TEPEN examination —
+        registration, exam format, results and certification.
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- ── SEARCH ─────────────────────────────────── -->
+<section style="background:var(--lighter-bg);padding:32px 0;
+                border-bottom:1px solid var(--border);">
+  <div class="container">
+    <div style="max-width:500px;margin:0 auto;position:relative;">
+      <input type="text"
+             class="form-input"
+             id="faqSearch"
+             placeholder="Search questions..."
+             oninput="searchFAQ(this.value)"
+             style="padding-left:44px;">
+      <span style="position:absolute;left:14px;top:50%;
+                   transform:translateY(-50%);font-size:18px;">🔍</span>
+    </div>
+  </div>
+</section>
+
+<!-- ── FAQ CONTENT ────────────────────────────── -->
+<section class="section" style="background:var(--white);">
+  <div class="container">
+    <div style="display:grid;grid-template-columns:240px 1fr;
+                gap:48px;align-items:start;">
+
+      <!-- Category Nav -->
+      <div style="position:sticky;top:80px;">
+        <div style="font-size:12px;font-weight:700;letter-spacing:1px;
+                    color:var(--text-muted);text-transform:uppercase;
+                    margin-bottom:12px;">Categories</div>
+        <nav style="display:flex;flex-direction:column;gap:4px;">
+          <a href="#registration" onclick="scrollTo('registration')"
+             style="padding:10px 14px;border-radius:var(--radius);
+                    color:var(--text-body);font-size:14px;font-weight:500;
+                    border-left:3px solid transparent;transition:all 0.2s;"
+             class="faq-nav-link">
+            📝 Registration
+          </a>
+          <a href="#exam-format" onclick="scrollTo('exam-format')"
+             style="padding:10px 14px;border-radius:var(--radius);
+                    color:var(--text-body);font-size:14px;font-weight:500;
+                    border-left:3px solid transparent;transition:all 0.2s;"
+             class="faq-nav-link">
+            💻 Exam Format
+          </a>
+          <a href="#results" onclick="scrollTo('results')"
+             style="padding:10px 14px;border-radius:var(--radius);
+                    color:var(--text-body);font-size:14px;font-weight:500;
+                    border-left:3px solid transparent;transition:all 0.2s;"
+             class="faq-nav-link">
+            📊 Results
+          </a>
+          <a href="#certification" onclick="scrollTo('certification')"
+             style="padding:10px 14px;border-radius:var(--radius);
+                    color:var(--text-body);font-size:14px;font-weight:500;
+                    border-left:3px solid transparent;transition:all 0.2s;"
+             class="faq-nav-link">
+            🏅 Certification
+          </a>
+          <a href="#technical" onclick="scrollTo('technical')"
+             style="padding:10px 14px;border-radius:var(--radius);
+                    color:var(--text-body);font-size:14px;font-weight:500;
+                    border-left:3px solid transparent;transition:all 0.2s;"
+             class="faq-nav-link">
+            🔧 Technical
+          </a>
+        </nav>
+
+        <div style="margin-top:32px;padding:20px;background:var(--lighter-bg);
+                    border-radius:var(--radius-lg);border:1px solid var(--border);">
+          <div style="font-size:14px;font-weight:700;color:var(--dark);
+                      margin-bottom:8px;">Still have questions?</div>
+          <p style="font-size:13px;color:var(--text-muted);
+                    margin-bottom:12px;line-height:1.6;">
+            Contact our support team for direct assistance.
+          </p>
+          <a href="../contact.html"
+             class="btn btn-primary btn-sm" style="width:100%;">
+            Contact Us
+          </a>
+        </div>
+      </div>
+
+      <!-- FAQ Items -->
+      <div id="faqContent">
+
+        <!-- Registration -->
+        <div class="faq-category" id="registration">
+          📝 Registration
+        </div>
+
+        <div class="faq-item" onclick="toggleFAQ(this)">
+          <div class="faq-question">
+            How do I get my registration token?
+            <span class="faq-icon">+</span>
+          </div>
+          <div class="faq-answer">
+            Registration tokens are distributed by your TUNI Administrator.
+            Your university's TUNI Admin pays the $4,000 bulk registration fee
+            for all 20 candidates via Paystack. Once payment is confirmed,
+            20 unique 20-digit tokens are automatically generated and emailed
+            to the TUNI Admin. The admin then distributes one token per candidate.
+            Contact your TUNI Admin to receive your token.
+          </div>
+        </div>
+
+        <div class="faq-item" onclick="toggleFAQ(this)">
+          <div class="faq-question">
+            What is the registration fee?
+            <span class="faq-icon">+</span>
+          </div>
+          <div class="faq-answer">
+            Individual candidates do not pay directly. The registration fee
+            of $4,000 is paid in bulk by your TUNI University Administrator,
+            covering all 20 candidates at your institution. This is a
+            one-time fee for the 2026 TEPEN examination cycle.
+          </div>
+        </div>
+
+        <div class="faq-item" onclick="toggleFAQ(this)">
+          <div class="faq-question">
+            Can multiple candidates share the same email address?
+            <span class="faq-icon">+</span>
+          </div>
+          <div class="faq-answer">
+            Yes. The CUTEN system does not enforce unique email addresses.
+            Multiple candidates may use the same email — for example, a
+            shared school contact email. However, each candidate must have
+            a unique username. Your OTP verification code will be sent to
+            whatever email you provide during registration.
+          </div>
+        </div>
+
+        <div class="faq-item" onclick="toggleFAQ(this)">
+          <div class="faq-question">
+            What is an examination number and how is it assigned?
+            <span class="faq-icon">+</span>
+          </div>
+          <div class="faq-answer">
+            Your examination number is a unique identifier in the format
+            CUTEN/STEP4/26/[school code]/[candidate number] —
+            for example, CUTEN/STEP4/26/9261/017. It is automatically
+            generated when you complete OTP verification during registration.
+            The 3-digit candidate number is randomly assigned from the
+            pool of 001–020 — it does not indicate order of registration.
+            Your exam number is emailed to you immediately on activation.
+          </div>
+        </div>
+
+        <div class="faq-item" onclick="toggleFAQ(this)">
+          <div class="faq-question">
+            What happens if my registration token doesn't work?
+            <span class="faq-icon">+</span>
+          </div>
+          <div class="faq-answer">
+            A token may fail for two reasons: it has already been used by
+            another candidate, or it was entered incorrectly. Tokens are
+            exactly 20 characters — uppercase letters and numbers only.
+            Check carefully and try again. If the problem persists,
+            contact your TUNI Admin immediately. Tokens cannot be
+            regenerated by candidates — only the TUNI Admin can request
+            a replacement through CUTEN support.
+          </div>
+        </div>
+
+        <!-- Exam Format -->
+        <div class="faq-category" id="exam-format">
+          💻 Exam Format
+        </div>
+
+        <div class="faq-item" onclick="toggleFAQ(this)">
+          <div class="faq-question">
+            What does CBT mean and how does it work?
+            <span class="faq-icon">+</span>
+          </div>
+          <div class="faq-answer">
+            CBT stands for Computer Based Testing. The MCQ section of each
+            TEPEN paper is delivered via secure computer terminals at your
+            examination centre. You select your answers on screen. Questions
+            are randomized — no two candidates see the same sequence.
+            Answers are auto-submitted when time expires. No paper is
+            allowed. You cannot go back to a question once the timer
+            for that section ends.
+          </div>
+        </div>
+
+        <div class="faq-item" onclick="toggleFAQ(this)">
+          <div class="faq-question">
+            What is the digital pen and how do I use it?
+            <span class="faq-icon">+</span>
+          </div>
+          <div class="faq-answer">
+            CUTEN provides every candidate with a digital writing pad and
+            stylus at the examination centre. You write on the pad exactly
+            as you would on paper. Everything you write appears live on your
+            monitor in real time. Your writing is simultaneously transmitted
+            to the CUTEN grading system. You do not need to scan or submit
+            separately — the system captures everything as you write.
+            The digital pad and stylus are CUTEN property and must not be
+            taken from the examination hall.
+          </div>
+        </div>
+
+        <div class="faq-item" onclick="toggleFAQ(this)">
+          <div class="faq-question">
+            What is the virtual defense for ENGD 603?
+            <span class="faq-icon">+</span>
+          </div>
+          <div class="faq-answer">
+            The ENGD 603 capstone defense is a live virtual presentation
+            before a panel of 3 CUTEN examiners and 1 UN observer.
+            You present your pre-submitted capstone project for 10 minutes,
+            followed by 20–35 minutes of Q&A. The defense is conducted
+            via the secure CUTEN virtual conferencing platform on exam day
+            (16 May 2026). You must submit your capstone project by
+            7 May 2026. The defense carries 50 marks — the highest weight
+            component in all of TEPEN.
+          </div>
+        </div>
+
+        <div class="faq-item" onclick="toggleFAQ(this)">
+          <div class="faq-question">
+            Can I bring my own pen or paper to the exam?
+            <span class="faq-icon">+</span>
+          </div>
+          <div class="faq-answer">
+            No. Personal writing materials are strictly prohibited.
+            All writing must be done on the CUTEN-provided digital pad
+            using the CUTEN-provided stylus. Paper, personal pens,
+            correction fluid and any other writing materials are banned
+            from the examination hall. Any violation may result in
+            immediate disqualification.
+          </div>
+        </div>
+
+        <div class="faq-item" onclick="toggleFAQ(this)">
+          <div class="faq-question">
+            Who are the CUTEN examiners and why are they posted?
+            <span class="faq-icon">+</span>
+          </div>
+          <div class="faq-answer">
+            CUTEN-certified examiners are national-level engineering
+            professionals trained and authorized by the CUTEN board
+            to administer and supervise examinations. At least 3 examiners
+            are posted to each of the 37 TUNI centres for every paper.
+            Examiners are deliberately rotated — they are never posted
+            to their own state university to prevent bias. Their role
+            is to administer the exam, supervise conduct, review
+            AI-generated scores for theory components and report
+            any irregularities to the national CUTEN board.
+          </div>
+        </div>
+
+        <!-- Results -->
+        <div class="faq-category" id="results">
+          📊 Results
+        </div>
+
+        <div class="faq-item" onclick="toggleFAQ(this)">
+          <div class="faq-question">
+            When will my results be released?
+            <span class="faq-icon">+</span>
+          </div>
+          <div class="faq-answer">
+            Results are released in two stages after all three papers are
+            completed. Stage 1 (PASS/FAIL status only) is expected
+            approximately 4 days after ENGD 603 on 16 May — around
+            20 May 2026. Stage 2 (full score breakdown per course) is
+            released a few days after Stage 1 — approximately 24 May 2026.
+            These dates are indicative. The CUTEN Super Admin triggers
+            both releases. You will be notified via email.
+          </div>
+        </div>
+
+        <div class="faq-item" onclick="toggleFAQ(this)">
+          <div class="faq-question">
+            Why are results released in two stages?
+            <span class="faq-icon">+</span>
+          </div>
+          <div class="faq-answer">
+            This mirrors the practice of major international licensing
+            examinations like USMLE. Stage 1 gives candidates their
+            overall outcome quickly while full verification of scores
+            continues. Stage 2 is the official comprehensive result.
+            The two-stage approach also allows CUTEN to flag and
+            resolve any scoring anomalies before full breakdown is published.
+          </div>
+        </div>
+
+        <div class="faq-item" onclick="toggleFAQ(this)">
+          <div class="faq-question">
+            Will I see my MCQ score separately from my essay score?
+            <span class="faq-icon">+</span>
+          </div>
+          <div class="faq-answer">
+            No. CUTEN does not release component-level scores.
+            You will only see your final score per course
+            (e.g. UESA 601: 74). The internal breakdown — MCQ score,
+            theory score, design score, iterations — is never shown
+            to candidates, administrators or the public. Only one
+            number per course is released. This is intentional and
+            consistent with how all major professional licensing
+            examinations operate globally.
+          </div>
+        </div>
+
+        <div class="faq-item" onclick="toggleFAQ(this)">
+          <div class="faq-question">
+            What is the pass mark for TEPEN?
+            <span class="faq-icon">+</span>
+          </div>
+          <div class="faq-answer">
+            You must score a minimum of 50% in every individual paper —
+            UESA 601, NIEE 602 and ENGD 603 — to pass TEPEN.
+            There is no averaging across papers. If you score 100 in two
+            papers but 49 in one, you have failed TEPEN for that cycle.
+            Every paper must be passed independently.
+            Individual paper grades: A (80–100 — Distinction),
+            B (65–79 — Merit), C (50–64 — Pass),
+            D (35–49 — Near Miss, Fail), F (0–34 — Fail).
+            The minimum passing grade in any paper is C (50 and above).
+          </div>
+        </div>
+
+        <!-- Certification -->
+        <div class="faq-category" id="certification">
+          🏅 Certification
+        </div>
+
+        <div class="faq-item" onclick="toggleFAQ(this)">
+          <div class="faq-question">
+            What is the UN-TE certification?
+            <span class="faq-icon">+</span>
+          </div>
+          <div class="faq-answer">
+            The UN Certified Technological Engineer (UN-TE) is the
+            professional designation awarded to candidates who pass
+            the CUTEN TEPEN examination. It is recognized across
+            all UN member nations as a mark of multi-disciplinary
+            engineering excellence. UN-TE holders are qualified to
+            practice as engineers in Chemical, Civil, AI/ML, Data
+            and Cybersecurity domains simultaneously — the only
+            certification of its kind globally.
+          </div>
+        </div>
+
+        <div class="faq-item" onclick="toggleFAQ(this)">
+          <div class="faq-question">
+            How do I download my certificate?
+            <span class="faq-icon">+</span>
+          </div>
+          <div class="faq-answer">
+            After Stage 2 results are released and your overall average
+            is 50% or above, a certificate download button appears
+            on your candidate dashboard. Login with your username and
+            password, go to the Certificate section, and click
+            Download UN-TE Certificate. The certificate is a
+            professionally designed PDF with your name, examination
+            number, scores and official CUTEN seal.
+          </div>
+        </div>
+
+        <div class="faq-item" onclick="toggleFAQ(this)">
+          <div class="faq-question">
+            What happens if I fail TEPEN?
+            <span class="faq-icon">+</span>
+          </div>
+          <div class="faq-answer">
+            If you score below 50 in any paper you have failed TEPEN
+            for this cycle — regardless of how well you performed in
+            the other papers. There is no compensation across courses.
+            <br><br>
+            Candidates with a D grade (35–49) in one or more papers
+            are eligible for a resit in the next examination cycle.
+            Only the failed papers need to be resat — passed papers
+            are carried over.
+            <br><br>
+            Candidates with an F grade (0–34) in any paper must
+            repeat all three papers in the next cycle.
+            A new payment and registration will be required for all
+            resit or repeat candidates. No certificate is issued
+            for any candidate who has not passed all 3 papers.
+          </div>
+        </div>
+
+        <!-- Technical -->
+        <div class="faq-category" id="technical">
+          🔧 Technical Support
+        </div>
+
+        <div class="faq-item" onclick="toggleFAQ(this)">
+          <div class="faq-question">
+            I forgot my username or password — what do I do?
+            <span class="faq-icon">+</span>
+          </div>
+          <div class="faq-answer">
+            Your username and password were sent to your email when
+            you completed registration. Check your inbox and spam folder
+            for an email from CUTEN Portal. If you cannot find it,
+            contact your TUNI Admin who can verify your account details.
+            For password resets, contact CUTEN support via the
+            Contact Us page with your examination number and registered email.
+          </div>
+        </div>
+
+        <div class="faq-item" onclick="toggleFAQ(this)">
+          <div class="faq-question">
+            My OTP expired before I could use it — what now?
+            <span class="faq-icon">+</span>
+          </div>
+          <div class="faq-answer">
+            OTPs expire after 30 minutes. If your OTP expires, go back
+            to the registration page, enter your token and details again,
+            and click "Send OTP" to receive a fresh code. Make sure you
+            complete the OTP verification within 30 minutes of receiving
+            the new code. If your registration token has already been
+            marked as used, contact your TUNI Admin and CUTEN support immediately.
+          </div>
+        </div>
+
+        <div class="faq-item" onclick="toggleFAQ(this)">
+          <div class="faq-question">
+            The portal is not loading — is there a server issue?
+            <span class="faq-icon">+</span>
+          </div>
+          <div class="faq-answer">
+            Try refreshing the page and clearing your browser cache.
+            The portal is optimized for Chrome, Firefox and Edge.
+            If problems persist, contact CUTEN technical support at
+            support@cutenportal.org with a description of the issue
+            and your examination number. During exam periods, priority
+            support is available 24 hours a day.
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── FOOTER ─────────────────────────────────── -->
+<footer>
+  <div class="footer-main">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-logo-col">
+          <div class="footer-logo-name">CUTEN®</div>
+          <div class="footer-logo-sub">Countries Universities Technical
+          Examination of Nations</div>
+        </div>
+        <div class="footer-col">
+          <div class="footer-col-title">Exams</div>
+          <a href="timetable.html">Timetable</a>
+          <a href="exam-format.html">Exam Format</a>
+          <a href="bulletin.html">Bulletin</a>
+        </div>
+        <div class="footer-col">
+          <div class="footer-col-title">Scores</div>
+          <a href="scoring.html">How Scoring Works</a>
+          <a href="login.html">Results Portal</a>
+        </div>
+        <div class="footer-col">
+          <div class="footer-col-title">Resources</div>
+          <a href="faq.html">Common Questions</a>
+          <a href="../contact.html">Contact</a>
+        </div>
+        <div class="footer-col">
+          <div class="footer-col-title">Partners</div>
+          <a href="#">United Nations</a>
+          <a href="#">UN-TE Registry</a>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="container">
+    <div class="footer-bottom">
+      <div class="footer-bottom-links">
+        <a href="#">Privacy</a>
+        <a href="#">Terms</a>
+      </div>
+      <div class="footer-bottom-text">
+        Copyright &copy; 2026 CUTEN. All rights reserved.
+        A United Nations Special Engineering Program Initiative.
+      </div>
+      <div class="footer-social">
+        <a href="#">f</a><a href="#">𝕏</a><a href="#">in</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+  function toggleFAQ(item) {
+    const isOpen = item.classList.contains('open');
+    // Close all
+    document.querySelectorAll('.faq-item').forEach(i => {
+      i.classList.remove('open');
+    });
+    // Open clicked if it was closed
+    if (!isOpen) item.classList.add('open');
+  }
+
+  function searchFAQ(query) {
+    const items = document.querySelectorAll('.faq-item');
+    const q = query.toLowerCase();
+    items.forEach(item => {
+      const text = item.textContent.toLowerCase();
+      item.style.display = text.includes(q) ? 'block' : 'none';
+    });
+  }
+
+  function scrollTo(id) {
+    document.getElementById(id).scrollIntoView({
+      behavior: 'smooth', block: 'start'
+    });
+  }
+</script>
+
+</body>
+</html>

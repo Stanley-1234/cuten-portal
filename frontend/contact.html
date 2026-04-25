@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact Us — CUTEN Portal</title>
+  <link rel="stylesheet" href="css/global.css">
+</head>
+<body>
+
+<!-- ── UTILITY BAR ──────────────────────────── -->
+<div class="utility-bar">
+  <div class="container">
+    <a href="updates.html">CUTEN Updates &amp; Research</a>
+    <a href="about.html">About CUTEN</a>
+    <a href="updates.html">Announcements</a>
+    <a href="contact.html">Contact Us</a>
+    <a href="pages/login.html">Candidate Login</a>
+  </div>
+</div>
+
+<!-- ── MAIN NAV ──────────────────────────────── -->
+<nav class="main-nav">
+  <div class="nav-inner">
+    <a href="index.html" class="nav-logo">
+         <img src="images/cutenlogo1.png"
+     alt="CUTEN Logo"
+     style="height:60px;width:auto;object-fit:contain;">
+      <div class="nav-logo-text">
+        <span class="nav-logo-name">
+              CUTEN<span class="reg">&reg;</span>
+        </span>
+        <span class="nav-logo-sub">Countries Universities Technical<br>
+        Examination of Nations</span>
+      </div>
+    </a>
+    <div class="nav-links">
+      <div class="nav-item">
+        <a href="index.html" class="nav-link">Step Exams</a>
+      </div>
+      <div class="nav-item">
+        <a href="about.html" class="nav-link">About</a>
+      </div>
+      <div class="nav-item">
+        <a href="updates.html" class="nav-link">Updates</a>
+      </div>
+      <div class="nav-item">
+        <a href="contact.html" class="nav-link active">Contact</a>
+      </div>
+    </div>
+    <div class="nav-right">
+      <a href="pages/login.html" class="btn btn-outline btn-sm">Login</a>
+      <a href="pages/register.html" class="nav-apply-btn">
+        Apply for Exams
+      </a>
+    </div>
+  </div>
+</nav>
+
+<!-- ── PAGE HERO ──────────────────────────────── -->
+<section class="page-hero">
+  <div class="container">
+    <div style="max-width:600px;">
+      <div style="font-size:11px;font-weight:700;letter-spacing:2px;
+                  text-transform:uppercase;
+                  color:rgba(54,152,246,0.8);margin-bottom:12px;">
+        GET IN TOUCH
+      </div>
+      <h1 class="page-hero-title">Contact Us</h1>
+      <p class="page-hero-sub">
+        Have questions about the CUTEN examination program?
+        We are here to help. Reach out to our team.
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- ── CONTACT CONTENT ────────────────────────── -->
+<section class="section" style="background:var(--white);">
+  <div class="container">
+    <div style="display:grid;grid-template-columns:1fr 1fr;
+                gap:60px;align-items:start;">
+
+      <!-- Contact Form -->
+      <div>
+        <h2 style="font-family:var(--font-display);font-size:28px;
+                   color:var(--dark);margin-bottom:8px;">
+          Send Us a Message
+        </h2>
+        <p style="color:var(--text-muted);margin-bottom:32px;font-size:15px;">
+          Fill out the form below and our team will respond
+          within 2 business days.
+        </p>
+
+        <div id="contactAlert"></div>
+
+        <div class="form-group">
+          <label class="form-label">Full Name</label>
+          <input type="text" class="form-input" id="contactName"
+                 placeholder="Your full name">
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Email Address</label>
+          <input type="email" class="form-input" id="contactEmail"
+                 placeholder="your@email.com">
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Subject</label>
+          <select class="form-select" id="contactSubject">
+            <option value="">Select a subject...</option>
+            <option>Registration & Token Issues</option>
+            <option>Exam Timetable Queries</option>
+            <option>Result & Score Enquiries</option>
+            <option>Technical Support</option>
+            <option>TUNI Administrator Support</option>
+            <option>UN-TE Certification</option>
+            <option>General Enquiry</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Examination Number (if applicable)</label>
+          <input type="text" class="form-input" id="contactExamNum"
+                 placeholder="CUTEN/STEP4/26/XXXX/XXX"
+                 style="font-family:'Courier New',monospace;">
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Message</label>
+          <textarea class="form-input" id="contactMessage"
+                    rows="5" placeholder="Describe your enquiry in detail..."
+                    style="resize:vertical;"></textarea>
+        </div>
+
+        <button onclick="submitContact()"
+                class="btn btn-primary btn-lg" style="width:100%;">
+          Send Message
+        </button>
+
+        <p style="font-size:13px;color:var(--text-muted);
+                  margin-top:12px;text-align:center;">
+          For urgent examination matters, please contact your
+          TUNI Administrator directly.
+        </p>
+      </div>
+
+      <!-- Contact Info -->
+      <div>
+        <h2 style="font-family:var(--font-display);font-size:28px;
+                   color:var(--dark);margin-bottom:32px;">
+          Contact Information
+        </h2>
+
+        <!-- Address -->
+        <div style="display:flex;gap:16px;margin-bottom:28px;">
+          <div style="width:48px;height:48px;background:var(--lighter-bg);
+                      border-radius:50%;display:flex;align-items:center;
+                      justify-content:center;font-size:20px;flex-shrink:0;
+                      border:1px solid var(--border);">
+            🏢
+          </div>
+          <div>
+            <h4 style="color:var(--dark);margin-bottom:4px;font-size:15px;">
+              UN Secretariat — CUTEN Division
+            </h4>
+            <p style="color:var(--text-muted);font-size:14px;
+                      line-height:1.7;">
+              United Nations Engineering Certification Authority<br>
+              UN Special Engineering Program Secretariat<br>
+              Abuja, Federal Capital Territory, Nigeria
+            </p>
+          </div>
+        </div>
+
+        <!-- Email -->
+        <div style="display:flex;gap:16px;margin-bottom:28px;">
+          <div style="width:48px;height:48px;background:var(--lighter-bg);
+                      border-radius:50%;display:flex;align-items:center;
+                      justify-content:center;font-size:20px;flex-shrink:0;
+                      border:1px solid var(--border);">
+            ✉️
+          </div>
+          <div>
+            <h4 style="color:var(--dark);margin-bottom:4px;font-size:15px;">
+              Official Email
+            </h4>
+            <p style="color:var(--text-muted);font-size:14px;
+                      line-height:1.7;">
+              General: <a href="mailto:info@cutenportal.org"
+                          style="color:var(--primary);">
+                info@cutenportal.org
+              </a><br>
+              Technical: <a href="mailto:support@cutenportal.org"
+                            style="color:var(--primary);">
+                support@cutenportal.org
+              </a><br>
+              Admins: <a href="mailto:admin@cutenportal.org"
+                         style="color:var(--primary);">
+                admin@cutenportal.org
+              </a>
+            </p>
+          </div>
+        </div>
+
+        <!-- Response Time -->
+        <div style="display:flex;gap:16px;margin-bottom:28px;">
+          <div style="width:48px;height:48px;background:var(--lighter-bg);
+                      border-radius:50%;display:flex;align-items:center;
+                      justify-content:center;font-size:20px;flex-shrink:0;
+                      border:1px solid var(--border);">
+            ⏰
+          </div>
+          <div>
+            <h4 style="color:var(--dark);margin-bottom:4px;font-size:15px;">
+              Response Time
+            </h4>
+            <p style="color:var(--text-muted);font-size:14px;
+                      line-height:1.7;">
+              General enquiries: 2–3 business days<br>
+              Technical support: 24–48 hours<br>
+              Urgent exam matters: Same day
+            </p>
+          </div>
+        </div>
+
+        <!-- Social -->
+        <div style="display:flex;gap:16px;margin-bottom:32px;">
+          <div style="width:48px;height:48px;background:var(--lighter-bg);
+                      border-radius:50%;display:flex;align-items:center;
+                      justify-content:center;font-size:20px;flex-shrink:0;
+                      border:1px solid var(--border);">
+            🌐
+          </div>
+          <div>
+            <h4 style="color:var(--dark);margin-bottom:8px;font-size:15px;">
+              Follow CUTEN
+            </h4>
+            <div style="display:flex;gap:10px;">
+              <a href="#" style="width:36px;height:36px;border-radius:50%;
+                                  background:var(--dark);color:white;
+                                  display:flex;align-items:center;
+                                  justify-content:center;font-size:14px;
+                                  transition:all 0.2s;">f</a>
+              <a href="#" style="width:36px;height:36px;border-radius:50%;
+                                  background:var(--dark);color:white;
+                                  display:flex;align-items:center;
+                                  justify-content:center;font-size:14px;">
+                𝕏
+              </a>
+              <a href="#" style="width:36px;height:36px;border-radius:50%;
+                                  background:var(--dark);color:white;
+                                  display:flex;align-items:center;
+                                  justify-content:center;font-size:14px;">
+                in
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- FAQ quick links -->
+        <div style="background:var(--lighter-bg);border-radius:var(--radius-lg);
+                    padding:24px;border:1px solid var(--border);">
+          <h4 style="color:var(--dark);margin-bottom:16px;font-size:15px;
+                     font-weight:700;">Common Questions</h4>
+          <div style="display:flex;flex-direction:column;gap:10px;">
+            <a href="#" style="font-size:14px;color:var(--primary);
+                               display:flex;align-items:center;gap:6px;">
+              → How do I get my registration token?
+            </a>
+            <a href="#" style="font-size:14px;color:var(--primary);
+                               display:flex;align-items:center;gap:6px;">
+              → When will results be released?
+            </a>
+            <a href="#" style="font-size:14px;color:var(--primary);
+                               display:flex;align-items:center;gap:6px;">
+              → How do I download my certificate?
+            </a>
+            <a href="#" style="font-size:14px;color:var(--primary);
+                               display:flex;align-items:center;gap:6px;">
+              → What is the pass mark for TEPEN?
+            </a>
+            <a href="#" style="font-size:14px;color:var(--primary);
+                               display:flex;align-items:center;gap:6px;">
+              → How do I contact my TUNI Admin?
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── FOOTER ─────────────────────────────────── -->
+<footer>
+  <div class="footer-main">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-logo-col">
+          <div class="footer-logo-name">CUTEN®</div>
+          <div class="footer-logo-sub">Countries Universities Technical
+          Examination of Nations</div>
+        </div>
+        <div class="footer-col">
+          <div class="footer-col-title">Exams</div>
+          <a href="#">Step I</a>
+          <a href="#">Step II</a>
+          <a href="#">Step III</a>
+          <a href="#">TEPEN</a>
+        </div>
+        <div class="footer-col">
+          <div class="footer-col-title">Scores</div>
+          <a href="pages/login.html">Results Portal</a>
+          <a href="#">Transcripts</a>
+          <a href="#">Certification</a>
+        </div>
+        <div class="footer-col">
+          <div class="footer-col-title">Resources</div>
+          <a href="updates.html">Announcements</a>
+          <a href="about.html">About CUTEN</a>
+          <a href="contact.html">Contact</a>
+        </div>
+        <div class="footer-col">
+          <div class="footer-col-title">Partners</div>
+          <a href="#">United Nations</a>
+          <a href="#">UN-TE Registry</a>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="container">
+    <div class="footer-bottom">
+      <div class="footer-bottom-links">
+        <a href="#">Privacy</a>
+        <a href="#">Terms</a>
+      </div>
+      <div class="footer-bottom-text">
+        Copyright &copy; 2026 CUTEN. All rights reserved.
+        A United Nations Special Engineering Program Initiative.
+      </div>
+      <div class="footer-social">
+        <a href="#">f</a>
+        <a href="#">𝕏</a>
+        <a href="#">in</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+  function submitContact() {
+    const name    = document.getElementById('contactName').value.trim();
+    const email   = document.getElementById('contactEmail').value.trim();
+    const subject = document.getElementById('contactSubject').value;
+    const message = document.getElementById('contactMessage').value.trim();
+    const alertEl = document.getElementById('contactAlert');
+
+    if (!name || !email || !subject || !message) {
+      alertEl.innerHTML = `<div class="alert alert-error">
+        Please fill in all required fields.</div>`;
+      return;
+    }
+
+    // Simulate submission
+    alertEl.innerHTML = `<div class="alert alert-success">
+      ✅ Message sent successfully. We will respond within
+      2 business days.</div>`;
+
+    // Clear form
+    document.getElementById('contactName').value = '';
+    document.getElementById('contactEmail').value = '';
+    document.getElementById('contactSubject').value = '';
+    document.getElementById('contactMessage').value = '';
+    document.getElementById('contactExamNum').value = '';
+  }
+</script>
+
+</body>
+</html>

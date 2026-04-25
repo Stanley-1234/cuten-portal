@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Updates & Announcements — CUTEN Portal</title>
+  <link rel="stylesheet" href="css/global.css">
+</head>
+<body>
+
+<!-- ── UTILITY BAR ──────────────────────────── -->
+<div class="utility-bar">
+  <div class="container">
+    <a href="updates.html">CUTEN Updates &amp; Research</a>
+    <a href="about.html">About CUTEN</a>
+    <a href="updates.html">Announcements</a>
+    <a href="contact.html">Contact Us</a>
+    <a href="pages/login.html">Candidate Login</a>
+  </div>
+</div>
+
+<!-- ── MAIN NAV ──────────────────────────────── -->
+<nav class="main-nav">
+  <div class="nav-inner">
+    <a href="index.html" class="nav-logo">
+    <img src="images/cutenlogo1.png"
+     alt="CUTEN Logo"
+     style="height:60px;width:auto;object-fit:contain;">
+      <div class="nav-logo-text">
+        <span class="nav-logo-name">
+              CUTEN<span class="reg">&reg;</span>
+        </span>
+        <span class="nav-logo-sub">Countries Universities Technical<br>
+        Examination of Nations</span>
+      </div>
+    </a>
+    <div class="nav-links">
+      <div class="nav-item">
+        <a href="index.html" class="nav-link">Step Exams</a>
+      </div>
+      <div class="nav-item">
+        <a href="about.html" class="nav-link">About</a>
+      </div>
+      <div class="nav-item">
+        <a href="updates.html" class="nav-link active">Updates</a>
+      </div>
+      <div class="nav-item">
+        <a href="contact.html" class="nav-link">Contact</a>
+      </div>
+    </div>
+    <div class="nav-right">
+      <a href="pages/login.html" class="btn btn-outline btn-sm">Login</a>
+      <a href="pages/register.html" class="nav-apply-btn">
+        Apply for Exams
+      </a>
+    </div>
+  </div>
+</nav>
+
+<!-- ── PAGE HERO ──────────────────────────────── -->
+<section class="page-hero">
+  <div class="container">
+    <div style="max-width:600px;">
+      <div style="font-size:11px;font-weight:700;letter-spacing:2px;
+                  text-transform:uppercase;
+                  color:rgba(54,152,246,0.8);margin-bottom:12px;">
+        LATEST NEWS
+      </div>
+      <h1 class="page-hero-title">Updates &amp; Announcements</h1>
+      <p class="page-hero-sub">
+        Stay informed with the latest CUTEN news, examination updates,
+        result releases and program announcements.
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- ── FEATURED ANNOUNCEMENT ─────────────────── -->
+<section style="background:var(--lighter-bg);padding:40px 0;
+                border-bottom:1px solid var(--border);">
+  <div class="container">
+    <div style="background:var(--white);border-radius:var(--radius-lg);
+                border:1px solid var(--border);
+                border-left:5px solid var(--primary);
+                padding:32px;display:flex;gap:24px;align-items:flex-start;
+                box-shadow:var(--shadow-sm);">
+      <div style="background:var(--primary);color:white;padding:8px 14px;
+                  border-radius:var(--radius);font-size:11px;
+                  font-weight:700;letter-spacing:1px;white-space:nowrap;
+                  flex-shrink:0;">
+        📌 PINNED
+      </div>
+      <div>
+        <div style="font-size:12px;color:var(--text-muted);
+                    margin-bottom:6px;">April 22, 2026</div>
+        <h3 style="font-family:var(--font-display);font-size:20px;
+                   color:var(--dark);margin-bottom:8px;">
+          TEPEN Stage IV 2026 — Registration Now Open for All 37 TUNIs
+        </h3>
+        <p style="color:var(--text-body);font-size:15px;line-height:1.7;">
+          TUNI Administrators may now complete payment and distribute
+          registration tokens to their 20 candidates. All candidates
+          must complete registration before the first examination date
+          of 10 May 2026. Contact your TUNI Administrator to obtain
+          your registration token.
+        </p>
+        <a href="pages/register.html"
+           class="read-more" style="margin-top:12px;display:inline-flex;">
+          REGISTER NOW →
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── ANNOUNCEMENTS GRID ─────────────────────── -->
+<section class="section" style="background:var(--white);">
+  <div class="container">
+    <div style="display:flex;justify-content:space-between;
+                align-items:center;margin-bottom:32px;">
+      <h2 style="font-family:var(--font-display);font-size:28px;
+                 color:var(--dark);">All Announcements</h2>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        <button onclick="filterAnnouncements('all')"
+                class="btn btn-primary btn-sm" id="filterAll">
+          All
+        </button>
+        <button onclick="filterAnnouncements('exam')"
+                class="btn btn-outline btn-sm" id="filterExam">
+          Exams
+        </button>
+        <button onclick="filterAnnouncements('results')"
+                class="btn btn-outline btn-sm" id="filterResults">
+          Results
+        </button>
+        <button onclick="filterAnnouncements('general')"
+                class="btn btn-outline btn-sm" id="filterGeneral">
+          General
+        </button>
+      </div>
+    </div>
+
+    <div id="announcementsGrid"
+         style="display:grid;grid-template-columns:repeat(3,1fr);
+                gap:24px;">
+
+      <!-- Card 1 -->
+      <div class="card announcement-card" data-category="exam">
+        <div style="display:flex;justify-content:space-between;
+                    align-items:flex-start;margin-bottom:12px;">
+          <span class="badge badge-active">EXAM</span>
+          <span style="font-size:12px;color:var(--text-muted);">
+            Apr 22, 2026
+          </span>
+        </div>
+        <h4 style="font-family:var(--font-display);color:var(--dark);
+                   font-size:17px;margin-bottom:10px;line-height:1.4;">
+          TEPEN Stage IV Registration Now Open for All TUNI Universities
+        </h4>
+        <p style="font-size:14px;color:var(--text-muted);
+                  line-height:1.6;margin-bottom:16px;">
+          TUNI Administrators may now complete payment and distribute
+          registration tokens to candidates for the 2026 TEPEN cycle.
+        </p>
+        <a href="#" class="read-more">READ MORE →</a>
+      </div>
+
+      <!-- Card 2 -->
+      <div class="card announcement-card" data-category="exam">
+        <div style="display:flex;justify-content:space-between;
+                    align-items:flex-start;margin-bottom:12px;">
+          <span class="badge badge-active">EXAM</span>
+          <span style="font-size:12px;color:var(--text-muted);">
+            Apr 15, 2026
+          </span>
+        </div>
+        <h4 style="font-family:var(--font-display);color:var(--dark);
+                   font-size:17px;margin-bottom:10px;line-height:1.4;">
+          UESA 601 Scheduled for 10 May 2026 — Candidates Advised to Prepare
+        </h4>
+        <p style="font-size:14px;color:var(--text-muted);
+                  line-height:1.6;margin-bottom:16px;">
+          The first TEPEN paper — Unified Engineering Systems Architecture
+          — will be held on 10 May 2026 from 9:00 AM to 12:00 PM.
+        </p>
+        <a href="#" class="read-more">READ MORE →</a>
+      </div>
+
+      <!-- Card 3 -->
+      <div class="card announcement-card" data-category="exam">
+        <div style="display:flex;justify-content:space-between;
+                    align-items:flex-start;margin-bottom:12px;">
+          <span class="badge badge-active">EXAM</span>
+          <span style="font-size:12px;color:var(--text-muted);">
+            Apr 10, 2026
+          </span>
+        </div>
+        <h4 style="font-family:var(--font-display);color:var(--dark);
+                   font-size:17px;margin-bottom:10px;line-height:1.4;">
+          Full TEPEN 2026 Timetable Released — Three Papers Across May
+        </h4>
+        <p style="font-size:14px;color:var(--text-muted);
+                  line-height:1.6;margin-bottom:16px;">
+          UESA 601 on 10 May, NIEE 602 on 13 May and ENGD 603 on 16 May.
+          All examinations start at 9:00 AM. Candidates must arrive 30
+          minutes early.
+        </p>
+        <a href="#" class="read-more">READ MORE →</a>
+      </div>
+
+      <!-- Card 4 -->
+      <div class="card announcement-card" data-category="results">
+        <div style="display:flex;justify-content:space-between;
+                    align-items:flex-start;margin-bottom:12px;">
+          <span class="badge badge-pending">RESULTS</span>
+          <span style="font-size:12px;color:var(--text-muted);">
+            Apr 5, 2026
+          </span>
+        </div>
+        <h4 style="font-family:var(--font-display);color:var(--dark);
+                   font-size:17px;margin-bottom:10px;line-height:1.4;">
+          How TEPEN Results Are Released — Two-Stage Process Explained
+        </h4>
+        <p style="font-size:14px;color:var(--text-muted);
+                  line-height:1.6;margin-bottom:16px;">
+          Results will be released in two stages. Stage 1 shows
+          PASS/FAIL status. Stage 2 — released a few days later —
+          provides full score breakdown per course.
+        </p>
+        <a href="#" class="read-more">READ MORE →</a>
+      </div>
+
+      <!-- Card 5 -->
+      <div class="card announcement-card" data-category="general">
+        <div style="display:flex;justify-content:space-between;
+                    align-items:flex-start;margin-bottom:12px;">
+          <span class="badge" style="background:#f3e8ff;color:#7c3aed;">
+            GENERAL
+          </span>
+          <span style="font-size:12px;color:var(--text-muted);">
+            Mar 28, 2026
+          </span>
+        </div>
+        <h4 style="font-family:var(--font-display);color:var(--dark);
+                   font-size:17px;margin-bottom:10px;line-height:1.4;">
+          UN Certification Standards Updated for 2026 TEPEN Cohort
+        </h4>
+        <p style="font-size:14px;color:var(--text-muted);
+                  line-height:1.6;margin-bottom:16px;">
+          The United Nations Engineering Board has ratified updated
+          standards for the UN-TE certification effective from the
+          2026 examination cycle.
+        </p>
+        <a href="#" class="read-more">READ MORE →</a>
+      </div>
+
+      <!-- Card 6 -->
+      <div class="card announcement-card" data-category="general">
+        <div style="display:flex;justify-content:space-between;
+                    align-items:flex-start;margin-bottom:12px;">
+          <span class="badge" style="background:#f3e8ff;color:#7c3aed;">
+            GENERAL
+          </span>
+          <span style="font-size:12px;color:var(--text-muted);">
+            Mar 15, 2026
+          </span>
+        </div>
+        <h4 style="font-family:var(--font-display);color:var(--dark);
+                   font-size:17px;margin-bottom:10px;line-height:1.4;">
+          CUTEN Portal Launched — National Registration System Goes Live
+        </h4>
+        <p style="font-size:14px;color:var(--text-muted);
+                  line-height:1.6;margin-bottom:16px;">
+          The official CUTEN examination portal is now live, covering
+          all 37 TUNI universities across Nigeria's 36 states and FCT.
+        </p>
+        <a href="#" class="read-more">READ MORE →</a>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ── NEWSLETTER SIGNUP ───────────────────────── -->
+<section style="background:var(--dark);padding:60px 0;">
+  <div class="container">
+    <div style="display:grid;grid-template-columns:1fr auto;
+                gap:40px;align-items:center;flex-wrap:wrap;">
+      <div>
+        <h2 style="font-family:var(--font-display);font-size:28px;
+                   color:white;margin-bottom:8px;">
+          Stay on Track with CUTEN
+        </h2>
+        <p style="color:rgba(255,255,255,0.6);font-size:15px;">
+          Get exam reminders, result notifications and program updates
+          delivered to your inbox.
+        </p>
+      </div>
+      <div style="display:flex;gap:12px;flex-wrap:wrap;">
+        <input type="email"
+               placeholder="Enter your email address"
+               style="padding:12px 20px;border-radius:var(--radius);
+                      border:1px solid rgba(255,255,255,0.2);
+                      background:rgba(255,255,255,0.1);color:white;
+                      font-size:15px;min-width:280px;outline:none;">
+        <button class="btn btn-primary">Subscribe</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── FOOTER ─────────────────────────────────── -->
+<footer>
+  <div class="footer-main">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-logo-col">
+          <div class="footer-logo-name">CUTEN®</div>
+          <div class="footer-logo-sub">Countries Universities Technical
+          Examination of Nations</div>
+        </div>
+        <div class="footer-col">
+          <div class="footer-col-title">Exams</div>
+          <a href="#">Step I</a>
+          <a href="#">Step II</a>
+          <a href="#">Step III</a>
+          <a href="#">TEPEN</a>
+        </div>
+        <div class="footer-col">
+          <div class="footer-col-title">Scores</div>
+          <a href="pages/login.html">Results Portal</a>
+          <a href="#">Transcripts</a>
+          <a href="#">Certification</a>
+        </div>
+        <div class="footer-col">
+          <div class="footer-col-title">Resources</div>
+          <a href="updates.html">Announcements</a>
+          <a href="about.html">About CUTEN</a>
+          <a href="contact.html">Contact</a>
+        </div>
+        <div class="footer-col">
+          <div class="footer-col-title">Partners</div>
+          <a href="#">United Nations</a>
+          <a href="#">UN-TE Registry</a>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="container">
+    <div class="footer-bottom">
+      <div class="footer-bottom-links">
+        <a href="#">Privacy</a>
+        <a href="#">Terms</a>
+      </div>
+      <div class="footer-bottom-text">
+        Copyright &copy; 2026 CUTEN. All rights reserved.
+        A United Nations Special Engineering Program Initiative.
+      </div>
+      <div class="footer-social">
+        <a href="#">f</a>
+        <a href="#">𝕏</a>
+        <a href="#">in</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+  function filterAnnouncements(category) {
+    const cards = document.querySelectorAll('.announcement-card');
+    const buttons = document.querySelectorAll('[id^="filter"]');
+
+    buttons.forEach(btn => {
+      btn.classList.remove('btn-primary');
+      btn.classList.add('btn-outline');
+    });
+
+    document.getElementById(`filter${category.charAt(0).toUpperCase()
+      + category.slice(1)}`).classList.remove('btn-outline');
+    document.getElementById(`filter${category.charAt(0).toUpperCase()
+      + category.slice(1)}`).classList.add('btn-primary');
+
+    cards.forEach(card => {
+      if (category === 'all' ||
+          card.dataset.category === category) {
+        card.style.display = 'block';
+      } else {
+        card.style.display = 'none';
+      }
+    });
+  }
+</script>
+
+</body>
+</html>

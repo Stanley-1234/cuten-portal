@@ -1,0 +1,623 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Register — CUTEN Portal</title>
+  <link rel="stylesheet" href="../css/global.css">
+</head>
+<body>
+
+<!-- ── LOADER ───────────────────────────────── -->
+<div class="loader-overlay" id="loader">
+  <div class="loader"></div>
+</div>
+
+<!-- ── UTILITY BAR ──────────────────────────── -->
+<div class="utility-bar">
+  <div class="container">
+    <a href="../updates.html">CUTEN Updates &amp; Research</a>
+    <a href="../about.html">About CUTEN</a>
+    <a href="../updates.html">Announcements</a>
+    <a href="../contact.html">Contact Us</a>
+    <a href="login.html">Candidate Login</a>
+  </div>
+</div>
+
+<!-- ── MAIN NAV ──────────────────────────────── -->
+<nav class="main-nav">
+  <div class="nav-inner">
+    <a href="../index.html" class="nav-logo">
+      <svg width="42" height="42" viewBox="0 0 42 42" fill="none">
+        <rect width="42" height="42" rx="8" fill="#003d73"/>
+        <path d="M21 8 L34 15 L34 27 L21 34 L8 27 L8 15 Z"
+              fill="none" stroke="#3698f6" stroke-width="2"/>
+        <circle cx="21" cy="21" r="5" fill="#3698f6"/>
+        <path d="M21 13 L21 17 M21 25 L21 29 M13 21 L17 21 M25 21 L29 21"
+              stroke="#ffffff" stroke-width="1.5" stroke-linecap="round"/>
+      </svg>
+      <div class="nav-logo-text">
+        <span class="nav-logo-name">CUTEN®</span>
+        <span class="nav-logo-sub">Countries Universities Technical<br>Examination of Nations</span>
+      </div>
+    </a>
+    <div class="nav-right">
+      <a href="login.html" class="btn btn-outline btn-sm">Candidate Login</a>
+      <a href="register.html" class="nav-apply-btn">Apply for Exams</a>
+    </div>
+  </div>
+</nav>
+
+<!-- ── SPLIT LAYOUT ───────────────────────────── -->
+<div class="split-layout">
+
+  <!-- Left — Image -->
+  <div class="split-image">
+    <img src="../images/register-side.jpg"
+         alt="Engineering students"
+         onerror="this.style.background='linear-gradient(135deg,#001f3f,#003d73)'">
+    <div class="split-image-overlay">
+      <h2>Join the Next Generation of Global Engineers</h2>
+      <p>The CUTEN TEPEN examination certifies you as a
+         UN Certified Technological Engineer — recognized across all UN member nations.</p>
+    </div>
+
+    <!-- Info badges -->
+    <div style="position:absolute;top:40px;left:40px;display:flex;
+                flex-direction:column;gap:12px;">
+      <div style="background:rgba(255,255,255,0.15);backdrop-filter:blur(10px);
+                  border:1px solid rgba(255,255,255,0.2);border-radius:8px;
+                  padding:12px 16px;color:white;">
+        <div style="font-size:11px;opacity:0.7;letter-spacing:1px;
+                    margin-bottom:2px;">EXAM</div>
+        <div style="font-size:14px;font-weight:700;">TEPEN Stage IV — 2026</div>
+      </div>
+      <div style="background:rgba(255,255,255,0.15);backdrop-filter:blur(10px);
+                  border:1px solid rgba(255,255,255,0.2);border-radius:8px;
+                  padding:12px 16px;color:white;">
+        <div style="font-size:11px;opacity:0.7;letter-spacing:1px;
+                    margin-bottom:2px;">CERTIFICATION</div>
+        <div style="font-size:14px;font-weight:700;">UN-TE Status</div>
+      </div>
+      <div style="background:rgba(255,255,255,0.15);backdrop-filter:blur(10px);
+                  border:1px solid rgba(255,255,255,0.2);border-radius:8px;
+                  padding:12px 16px;color:white;">
+        <div style="font-size:11px;opacity:0.7;letter-spacing:1px;
+                    margin-bottom:2px;">UNIVERSITIES</div>
+        <div style="font-size:14px;font-weight:700;">37 TUNIs Nationwide</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Right — Form -->
+  <div class="split-form">
+    <div class="split-form-inner" id="formContainer">
+
+      <!-- Logo -->
+      <div class="split-form-logo">
+        <svg width="32" height="32" viewBox="0 0 42 42" fill="none">
+          <rect width="42" height="42" rx="8" fill="#003d73"/>
+          <path d="M21 8 L34 15 L34 27 L21 34 L8 27 L8 15 Z"
+                fill="none" stroke="#3698f6" stroke-width="2"/>
+          <circle cx="21" cy="21" r="5" fill="#3698f6"/>
+        </svg>
+        <span style="font-family:var(--font-display);font-size:18px;
+                     font-weight:700;color:var(--dark);">CUTEN Portal</span>
+      </div>
+
+      <!-- Steps Indicator -->
+      <div class="steps-indicator" id="stepsIndicator">
+        <div class="step-indicator-item active" id="si1">
+          <div class="step-indicator-circle">1</div>
+          <div class="step-indicator-label">Token</div>
+        </div>
+        <div class="step-indicator-line" id="sl1"></div>
+        <div class="step-indicator-item" id="si2">
+          <div class="step-indicator-circle">2</div>
+          <div class="step-indicator-label">Details</div>
+        </div>
+        <div class="step-indicator-line" id="sl2"></div>
+        <div class="step-indicator-item" id="si3">
+          <div class="step-indicator-circle">3</div>
+          <div class="step-indicator-label">Verify OTP</div>
+        </div>
+        <div class="step-indicator-line" id="sl3"></div>
+        <div class="step-indicator-item" id="si4">
+          <div class="step-indicator-circle">✓</div>
+          <div class="step-indicator-label">Complete</div>
+        </div>
+      </div>
+
+      <!-- ── STEP 1: TOKEN ──────────────────── -->
+      <div id="step1">
+        <h2 class="split-form-title">Enter Your Token</h2>
+        <p class="split-form-subtitle">
+          Enter the 20-digit registration token provided by your TUNI administrator.
+        </p>
+
+        <div id="step1Alert"></div>
+
+        <div class="form-group">
+          <label class="form-label">Registration Token</label>
+          <div class="token-input-wrap">
+            <input type="text"
+                   class="form-input token-input"
+                   id="tokenInput"
+                   placeholder="A3K9X2M7P1Q8W4N6T5YR"
+                   maxlength="20"
+                   autocomplete="off">
+            <span class="token-status" id="tokenStatus"></span>
+          </div>
+          <div class="form-error" id="tokenError"></div>
+        </div>
+
+        <div id="schoolInfo" style="display:none;" class="alert alert-info">
+          <div>
+            <strong id="schoolName"></strong><br>
+            <span id="schoolState" style="font-size:13px;"></span>
+          </div>
+        </div>
+
+        <button class="btn btn-primary" style="width:100%;margin-top:8px;"
+                onclick="validateToken()">
+          Validate Token
+        </button>
+
+        <p style="text-align:center;margin-top:20px;font-size:14px;
+                  color:var(--text-muted);">
+          Already registered?
+          <a href="login.html" style="color:var(--primary);font-weight:600;">
+            Login here
+          </a>
+        </p>
+      </div>
+
+      <!-- ── STEP 2: DETAILS ────────────────── -->
+      <div id="step2" style="display:none;">
+        <h2 class="split-form-title">Your Details</h2>
+        <p class="split-form-subtitle">
+          Fill in your personal details to create your CUTEN account.
+        </p>
+
+        <div id="step2Alert"></div>
+
+        <div class="form-group">
+          <label class="form-label">Full Name <span style="color:red">*</span></label>
+          <input type="text" class="form-input" id="fullName"
+                 placeholder="First Middle Last">
+          <div class="form-error" id="fullNameError"></div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Username <span style="color:red">*</span></label>
+          <input type="text" class="form-input" id="username"
+                 placeholder="Choose a unique username"
+                 oninput="this.value=this.value.toLowerCase().replace(/\s/g,'')">
+          <div class="form-error" id="usernameError"></div>
+          <div style="font-size:12px;color:var(--text-muted);margin-top:4px;">
+            Lowercase only, no spaces. This cannot be changed later.
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Password <span style="color:red">*</span></label>
+          <div style="position:relative;">
+            <input type="password" class="form-input" id="password"
+                   placeholder="Create a strong password" id="password">
+            <button onclick="togglePassword('password')"
+                    style="position:absolute;right:12px;top:50%;
+                           transform:translateY(-50%);background:none;
+                           border:none;cursor:pointer;color:var(--text-muted);
+                           font-size:13px;">
+              Show
+            </button>
+          </div>
+          <div class="form-error" id="passwordError"></div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Email Address <span style="color:red">*</span></label>
+          <input type="email" class="form-input" id="email"
+                 placeholder="your@email.com">
+          <div class="form-error" id="emailError"></div>
+          <div style="font-size:12px;color:var(--text-muted);margin-top:4px;">
+            Your OTP verification code will be sent here.
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Phone Number</label>
+          <input type="tel" class="form-input" id="phone"
+                 placeholder="+234 800 000 0000">
+        </div>
+
+        <div style="display:flex;gap:12px;margin-top:8px;">
+          <button class="btn btn-outline" style="flex:1;"
+                  onclick="goToStep(1)">
+            ← Back
+          </button>
+          <button class="btn btn-primary" style="flex:2;"
+                  onclick="submitDetails()">
+            Send OTP →
+          </button>
+        </div>
+      </div>
+
+      <!-- ── STEP 3: OTP ─────────────────────── -->
+      <div id="step3" style="display:none;">
+        <h2 class="split-form-title">Verify Your Email</h2>
+        <p class="split-form-subtitle" id="otpSubtitle">
+          We sent a 6-digit OTP to your email. Enter it below to activate your account.
+        </p>
+
+        <div id="step3Alert"></div>
+
+        <div class="alert alert-warning" style="margin-bottom:20px;">
+          ⏱ OTP expires in <strong id="otpTimer">30:00</strong>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">OTP Code</label>
+          <input type="text" class="form-input"
+                 id="otpInput"
+                 placeholder="000000"
+                 maxlength="6"
+                 style="font-size:28px;letter-spacing:8px;
+                        text-align:center;font-family:'Courier New',monospace;">
+          <div class="form-error" id="otpError"></div>
+        </div>
+
+        <button class="btn btn-primary" style="width:100%;margin-top:8px;"
+                onclick="verifyOTP()">
+          Verify &amp; Activate Account
+        </button>
+
+        <p style="text-align:center;margin-top:16px;font-size:14px;
+                  color:var(--text-muted);">
+          Didn't receive it?
+          <a href="#" onclick="resendOTP()"
+             style="color:var(--primary);font-weight:600;">
+            Resend OTP
+          </a>
+        </p>
+
+        <button class="btn btn-outline" style="width:100%;margin-top:8px;"
+                onclick="goToStep(2)">
+          ← Change Details
+        </button>
+      </div>
+
+      <!-- ── STEP 4: SUCCESS ─────────────────── -->
+      <div id="step4" style="display:none;text-align:center;">
+
+        <div style="width:80px;height:80px;background:#f0fdf4;
+                    border-radius:50%;display:flex;align-items:center;
+                    justify-content:center;margin:0 auto 24px;
+                    border:3px solid #16a34a;">
+          <svg width="36" height="36" viewBox="0 0 24 24" fill="none"
+               stroke="#16a34a" stroke-width="2.5">
+            <polyline points="20,6 9,17 4,12"/>
+          </svg>
+        </div>
+
+        <h2 class="split-form-title" style="text-align:center;">
+          Registration Complete!
+        </h2>
+        <p style="color:var(--text-muted);margin-bottom:24px;font-size:15px;">
+          Your CUTEN account has been activated. Your examination number
+          and login credentials have been sent to your email.
+        </p>
+
+        <div style="background:var(--dark);color:white;padding:20px;
+                    border-radius:8px;margin:20px 0;">
+          <div style="font-size:11px;opacity:0.6;letter-spacing:2px;
+                      margin-bottom:8px;">YOUR EXAMINATION NUMBER</div>
+          <div style="font-family:'Courier New',monospace;font-size:18px;
+                      letter-spacing:3px;font-weight:700;" id="examNumberDisplay">
+            —
+          </div>
+        </div>
+
+        <div class="alert alert-warning">
+          📧 Check your email for your full credentials and exam timetable.
+          Keep your examination number safe and confidential.
+        </div>
+
+        <a href="login.html" class="btn btn-primary btn-lg"
+           style="width:100%;margin-top:16px;">
+          Proceed to Login →
+        </a>
+
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- ── FOOTER ─────────────────────────────────── -->
+<footer>
+  <div class="container">
+    <div class="footer-bottom">
+      <div class="footer-bottom-links">
+        <a href="#">Privacy</a>
+        <a href="#">Terms of Use</a>
+      </div>
+      <div class="footer-bottom-text">
+        Copyright &copy; 2026 CUTEN — All rights reserved.
+        A United Nations Special Engineering Program Initiative.
+      </div>
+      <div></div>
+    </div>
+  </div>
+</footer>
+
+<script>
+  const API = 'http://127.0.0.1:5000/api';
+  let currentStep = 1;
+  let validatedToken = '';
+  let registrationData = {};
+  let otpTimerInterval = null;
+
+  // ── STEP NAVIGATION ──────────────────────────
+  function goToStep(step) {
+    // Hide all steps
+    [1,2,3,4].forEach(s => {
+      document.getElementById(`step${s}`).style.display = 'none';
+    });
+    document.getElementById(`step${step}`).style.display = 'block';
+    currentStep = step;
+    updateStepIndicator(step);
+  }
+
+  function updateStepIndicator(step) {
+    [1,2,3,4].forEach(s => {
+      const el = document.getElementById(`si${s}`);
+      el.classList.remove('active','done');
+      if (s < step) el.classList.add('done');
+      if (s === step) el.classList.add('active');
+    });
+    [1,2,3].forEach(s => {
+      const line = document.getElementById(`sl${s}`);
+      if (s < step) line.classList.add('done');
+      else line.classList.remove('done');
+    });
+  }
+
+  // ── STEP 1: VALIDATE TOKEN ────────────────────
+  async function validateToken() {
+    const token = document.getElementById('tokenInput').value.trim().toUpperCase();
+    const errorEl = document.getElementById('tokenError');
+    const alertEl = document.getElementById('step1Alert');
+
+    errorEl.classList.remove('show');
+    alertEl.innerHTML = '';
+
+    if (token.length !== 20) {
+      errorEl.textContent = 'Token must be exactly 20 characters.';
+      errorEl.classList.add('show');
+      return;
+    }
+
+    showLoader(true);
+
+    try {
+      const res = await fetch(`${API}/auth/register/validate-token`, {
+        method: 'POST',
+        headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify({token})
+      });
+
+      const data = await res.json();
+      showLoader(false);
+
+      if (res.ok) {
+        validatedToken = token;
+        document.getElementById('tokenStatus').textContent = '✅';
+        document.getElementById('schoolName').textContent = data.school.name;
+        document.getElementById('schoolState').textContent =
+          `${data.school.state} State — Code: ${data.school.code}`;
+        document.getElementById('schoolInfo').style.display = 'flex';
+
+        setTimeout(() => goToStep(2), 800);
+      } else {
+        document.getElementById('tokenStatus').textContent = '❌';
+        errorEl.textContent = data.error || 'Invalid token.';
+        errorEl.classList.add('show');
+      }
+    } catch (err) {
+      showLoader(false);
+      alertEl.innerHTML = `<div class="alert alert-error">
+        Could not connect to server. Please try again.</div>`;
+    }
+  }
+
+  // ── STEP 2: SUBMIT DETAILS ────────────────────
+  async function submitDetails() {
+    const fullName = document.getElementById('fullName').value.trim();
+    const username = document.getElementById('username').value.trim();
+    const password = document.getElementById('password').value;
+    const email    = document.getElementById('email').value.trim();
+    const phone    = document.getElementById('phone').value.trim();
+    const alertEl  = document.getElementById('step2Alert');
+
+    // Clear errors
+    ['fullName','username','password','email'].forEach(f => {
+      document.getElementById(`${f}Error`).classList.remove('show');
+    });
+    alertEl.innerHTML = '';
+
+    // Validate
+    let valid = true;
+    if (!fullName || fullName.split(' ').length < 2) {
+      document.getElementById('fullNameError').textContent =
+        'Please enter your full name (at least 2 parts).';
+      document.getElementById('fullNameError').classList.add('show');
+      valid = false;
+    }
+    if (!username || username.length < 3) {
+      document.getElementById('usernameError').textContent =
+        'Username must be at least 3 characters.';
+      document.getElementById('usernameError').classList.add('show');
+      valid = false;
+    }
+    if (!password || password.length < 6) {
+      document.getElementById('passwordError').textContent =
+        'Password must be at least 6 characters.';
+      document.getElementById('passwordError').classList.add('show');
+      valid = false;
+    }
+    if (!email || !email.includes('@')) {
+      document.getElementById('emailError').textContent =
+        'Please enter a valid email address.';
+      document.getElementById('emailError').classList.add('show');
+      valid = false;
+    }
+    if (!valid) return;
+
+    showLoader(true);
+
+    try {
+      const res = await fetch(`${API}/auth/register`, {
+        method: 'POST',
+        headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify({
+          token: validatedToken,
+          full_name: fullName,
+          username,
+          password,
+          email,
+          phone
+        })
+      });
+
+      const data = await res.json();
+      showLoader(false);
+
+      if (res.ok) {
+        registrationData = {
+          token: validatedToken,
+          full_name: fullName,
+          username,
+          password,
+          email,
+          phone
+        };
+        document.getElementById('otpSubtitle').textContent =
+          `We sent a 6-digit OTP to ${email}. Enter it below to activate your account.`;
+        goToStep(3);
+        startOTPTimer(30 * 60);
+      } else {
+        alertEl.innerHTML = `<div class="alert alert-error">
+          ${data.error || 'Something went wrong. Please try again.'}</div>`;
+      }
+    } catch (err) {
+      showLoader(false);
+      alertEl.innerHTML = `<div class="alert alert-error">
+        Could not connect to server. Please try again.</div>`;
+    }
+  }
+
+  // ── STEP 3: VERIFY OTP ────────────────────────
+  async function verifyOTP() {
+    const otp = document.getElementById('otpInput').value.trim();
+    const alertEl = document.getElementById('step3Alert');
+    alertEl.innerHTML = '';
+
+    if (otp.length !== 6) {
+      document.getElementById('otpError').textContent =
+        'Please enter the 6-digit OTP.';
+      document.getElementById('otpError').classList.add('show');
+      return;
+    }
+
+    showLoader(true);
+
+    try {
+      const res = await fetch(`${API}/auth/verify-otp`, {
+        method: 'POST',
+        headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify({
+          ...registrationData,
+          otp_code: otp
+        })
+      });
+
+      const data = await res.json();
+      showLoader(false);
+
+      if (res.ok) {
+        clearInterval(otpTimerInterval);
+        document.getElementById('examNumberDisplay').textContent =
+          data.exam_number || 'Check your email';
+        goToStep(4);
+      } else {
+        alertEl.innerHTML = `<div class="alert alert-error">
+          ${data.error || 'Invalid OTP. Please try again.'}</div>`;
+      }
+    } catch (err) {
+      showLoader(false);
+      alertEl.innerHTML = `<div class="alert alert-error">
+        Could not connect to server. Please try again.</div>`;
+    }
+  }
+
+  // ── RESEND OTP ────────────────────────────────
+  async function resendOTP() {
+    showLoader(true);
+    try {
+      await fetch(`${API}/auth/register`, {
+        method: 'POST',
+        headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify(registrationData)
+      });
+      showLoader(false);
+      clearInterval(otpTimerInterval);
+      startOTPTimer(30 * 60);
+      document.getElementById('step3Alert').innerHTML =
+        `<div class="alert alert-success">OTP resent successfully.</div>`;
+    } catch (err) {
+      showLoader(false);
+    }
+  }
+
+  // ── OTP TIMER ─────────────────────────────────
+  function startOTPTimer(seconds) {
+    let remaining = seconds;
+    otpTimerInterval = setInterval(() => {
+      remaining--;
+      const m = Math.floor(remaining / 60).toString().padStart(2,'0');
+      const s = (remaining % 60).toString().padStart(2,'0');
+      const el = document.getElementById('otpTimer');
+      if (el) el.textContent = `${m}:${s}`;
+      if (remaining <= 0) {
+        clearInterval(otpTimerInterval);
+        if (el) el.textContent = 'EXPIRED';
+      }
+    }, 1000);
+  }
+
+  // ── HELPERS ───────────────────────────────────
+  function showLoader(show) {
+    document.getElementById('loader').classList.toggle('show', show);
+  }
+
+  function togglePassword(id) {
+    const input = document.getElementById(id);
+    input.type = input.type === 'password' ? 'text' : 'password';
+  }
+
+  // Token input — auto uppercase
+  document.getElementById('tokenInput').addEventListener('input', function() {
+    this.value = this.value.toUpperCase().replace(/[^A-Z0-9]/g,'');
+    document.getElementById('tokenStatus').textContent = '';
+    document.getElementById('schoolInfo').style.display = 'none';
+  });
+
+  // OTP — numbers only
+  document.getElementById('otpInput').addEventListener('input', function() {
+    this.value = this.value.replace(/[^0-9]/g,'');
+  });
+</script>
+
+</body>
+</html>

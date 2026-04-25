@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Candidate Login — CUTEN Portal</title>
+  <link rel="stylesheet" href="../css/global.css">
+</head>
+<body>
+
+<!-- ── LOADER ───────────────────────────────── -->
+<div class="loader-overlay" id="loader">
+  <div class="loader"></div>
+</div>
+
+<!-- ── UTILITY BAR ──────────────────────────── -->
+<div class="utility-bar">
+  <div class="container">
+    <a href="../updates.html">CUTEN Updates &amp; Research</a>
+    <a href="../about.html">About CUTEN</a>
+    <a href="../updates.html">Announcements</a>
+    <a href="../contact.html">Contact Us</a>
+    <a href="login.html">Candidate Login</a>
+  </div>
+</div>
+
+<!-- ── MAIN NAV ──────────────────────────────── -->
+<nav class="main-nav">
+  <div class="nav-inner">
+    <a href="../index.html" class="nav-logo">
+       <img src="../images/cutenlogo1.png"
+     alt="CUTEN Logo"
+     style="height:60px;width:auto;object-fit:contain;">
+      <div class="nav-logo-text">
+        <span class="nav-logo-name">
+              CUTEN<span class="reg">&reg;</span>
+        </span>
+        <span class="nav-logo-sub">Countries Universities Technical<br>
+        Examination of Nations</span>
+      </div>
+    </a>
+    <div class="nav-right">
+      <a href="register.html" class="btn btn-outline btn-sm">Register</a>
+      <a href="admin-login.html" class="nav-apply-btn">Admin Login</a>
+    </div>
+  </div>
+</nav>
+
+<!-- ── SPLIT LAYOUT ───────────────────────────── -->
+<div class="split-layout">
+
+  <!-- Left — Image -->
+  <div class="split-image">
+    <img src="../images/engstu.png"
+         alt="Engineering student"
+         onerror="this.style.background='linear-gradient(135deg,#001f3f,#003d73)'">
+    <div class="split-image-overlay">
+      <h2>Welcome Back, Engineer</h2>
+      <p>Access your CUTEN dashboard to view your timetable,
+         track your results and download your UN-TE certification.</p>
+    </div>
+
+    <!-- Exam info cards -->
+    <div style="position:absolute;top:40px;left:40px;
+                display:flex;flex-direction:column;gap:12px;">
+      <div style="background:rgba(255,255,255,0.15);backdrop-filter:blur(10px);
+                  border:1px solid rgba(255,255,255,0.2);border-radius:8px;
+                  padding:12px 16px;color:white;">
+        <div style="font-size:11px;opacity:0.7;letter-spacing:1px;
+                    margin-bottom:4px;">NEXT EXAM</div>
+        <div style="font-size:14px;font-weight:700;">
+          UESA 601 — 10 May 2026
+        </div>
+      </div>
+      <div style="background:rgba(255,255,255,0.15);backdrop-filter:blur(10px);
+                  border:1px solid rgba(255,255,255,0.2);border-radius:8px;
+                  padding:12px 16px;color:white;">
+        <div style="font-size:11px;opacity:0.7;letter-spacing:1px;
+                    margin-bottom:4px;">PROGRAM</div>
+        <div style="font-size:14px;font-weight:700;">
+          TEPEN Stage IV — 600 Level
+        </div>
+      </div>
+      <div style="background:rgba(54,152,246,0.3);backdrop-filter:blur(10px);
+                  border:1px solid rgba(54,152,246,0.4);border-radius:8px;
+                  padding:12px 16px;color:white;">
+        <div style="font-size:11px;opacity:0.7;letter-spacing:1px;
+                    margin-bottom:4px;">CERTIFICATION</div>
+        <div style="font-size:14px;font-weight:700;">
+          UN Certified Technological Engineer
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Right — Login Form -->
+  <div class="split-form">
+    <div class="split-form-inner">
+
+      <!-- Logo -->
+      <div class="split-form-logo">
+        <svg width="32" height="32" viewBox="0 0 42 42" fill="none">
+          <rect width="42" height="42" rx="8" fill="#003d73"/>
+          <path d="M21 8 L34 15 L34 27 L21 34 L8 27 L8 15 Z"
+                fill="none" stroke="#3698f6" stroke-width="2"/>
+          <circle cx="21" cy="21" r="5" fill="#3698f6"/>
+        </svg>
+        <span style="font-family:var(--font-display);font-size:18px;
+                     font-weight:700;color:var(--dark);">CUTEN Portal</span>
+      </div>
+
+      <h2 class="split-form-title">Candidate Login</h2>
+      <p class="split-form-subtitle">
+        Enter your username and password to access your examination dashboard.
+      </p>
+
+      <!-- Alert -->
+      <div id="loginAlert"></div>
+
+      <!-- Form -->
+      <div class="form-group">
+        <label class="form-label">Username</label>
+        <input type="text"
+               class="form-input"
+               id="username"
+               placeholder="Enter your username"
+               autocomplete="username"
+               oninput="this.value=this.value.toLowerCase().replace(/\s/g,'')">
+        <div class="form-error" id="usernameError"></div>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">Password</label>
+        <div style="position:relative;">
+          <input type="password"
+                 class="form-input"
+                 id="password"
+                 placeholder="Enter your password"
+                 autocomplete="current-password"
+                 onkeydown="if(event.key==='Enter') login()">
+          <button onclick="togglePassword()"
+                  style="position:absolute;right:12px;top:50%;
+                         transform:translateY(-50%);background:none;
+                         border:none;cursor:pointer;color:var(--text-muted);
+                         font-size:13px;font-weight:600;">
+            Show
+          </button>
+        </div>
+        <div class="form-error" id="passwordError"></div>
+      </div>
+
+      <!-- Remember me -->
+      <div style="display:flex;align-items:center;justify-content:space-between;
+                  margin-bottom:24px;">
+        <label style="display:flex;align-items:center;gap:8px;
+                      font-size:14px;color:var(--text-muted);cursor:pointer;">
+          <input type="checkbox" id="rememberMe"
+                 style="width:16px;height:16px;accent-color:var(--primary);">
+          Remember me
+        </label>
+        <a href="#" style="font-size:14px;color:var(--primary);font-weight:600;">
+          Forgot password?
+        </a>
+      </div>
+
+      <!-- Login Button -->
+      <button class="btn btn-primary"
+              style="width:100%;padding:14px;"
+              onclick="login()">
+        Login to Dashboard
+      </button>
+
+      <!-- Divider -->
+      <div style="display:flex;align-items:center;gap:12px;margin:24px 0;">
+        <div style="flex:1;height:1px;background:var(--border);"></div>
+        <span style="font-size:13px;color:var(--text-muted);">OR</span>
+        <div style="flex:1;height:1px;background:var(--border);"></div>
+      </div>
+
+      <!-- Register link -->
+      <div style="text-align:center;">
+        <p style="font-size:14px;color:var(--text-muted);margin-bottom:12px;">
+          Have a registration token?
+        </p>
+        <a href="register.html"
+           class="btn btn-outline"
+           style="width:100%;">
+          Register with Token
+        </a>
+      </div>
+
+      <!-- Admin login note -->
+      <div style="margin-top:24px;padding:16px;background:var(--lighter-bg);
+                  border-radius:var(--radius);border:1px solid var(--border);">
+        <p style="font-size:13px;color:var(--text-muted);text-align:center;">
+          Are you a TUNI Administrator or Super Admin?
+          <a href="admin-login.html"
+             style="color:var(--primary);font-weight:600;display:block;
+                    margin-top:4px;">
+            Go to Admin Login →
+          </a>
+        </p>
+      </div>
+
+      <!-- Exam number lookup -->
+      <div style="margin-top:16px;text-align:center;">
+        <p style="font-size:13px;color:var(--text-muted);">
+          Want to check your result without logging in?
+          <a href="results-checker.html"
+             style="color:var(--primary);font-weight:600;">
+            Results Checker →
+          </a>
+        </p>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- ── FOOTER ─────────────────────────────────── -->
+<footer>
+  <div class="container">
+    <div class="footer-bottom">
+      <div class="footer-bottom-links">
+        <a href="#">Privacy</a>
+        <a href="#">Terms of Use</a>
+        <a href="#">Cookie Preferences</a>
+      </div>
+      <div class="footer-bottom-text">
+        Copyright &copy; 2026 CUTEN — All rights reserved.
+        A United Nations Special Engineering Program Initiative.
+      </div>
+      <div></div>
+    </div>
+  </div>
+</footer>
+
+<script>
+  const API = 'http://127.0.0.1:5000/api';
+
+  async function login() {
+    const username  = document.getElementById('username').value.trim();
+    const password  = document.getElementById('password').value;
+    const alertEl   = document.getElementById('loginAlert');
+
+    // Clear errors
+    document.getElementById('usernameError').classList.remove('show');
+    document.getElementById('passwordError').classList.remove('show');
+    alertEl.innerHTML = '';
+
+    // Validate
+    if (!username) {
+      document.getElementById('usernameError').textContent =
+        'Username is required.';
+      document.getElementById('usernameError').classList.add('show');
+      return;
+    }
+    if (!password) {
+      document.getElementById('passwordError').textContent =
+        'Password is required.';
+      document.getElementById('passwordError').classList.add('show');
+      return;
+    }
+
+    showLoader(true);
+
+    try {
+      const res = await fetch(`${API}/auth/candidate/login`, {
+        method: 'POST',
+        headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify({username, password})
+      });
+
+      const data = await res.json();
+      showLoader(false);
+
+      if (res.ok) {
+        // Store token and candidate info
+        localStorage.setItem('cuten_token', data.access_token);
+        localStorage.setItem('cuten_candidate', JSON.stringify(data.candidate));
+
+        // Remember me
+        if (document.getElementById('rememberMe').checked) {
+          localStorage.setItem('cuten_username', username);
+        }
+
+        // Show success briefly then redirect
+        alertEl.innerHTML = `<div class="alert alert-success">
+          ✅ Login successful. Redirecting to your dashboard...</div>`;
+
+        setTimeout(() => {
+          window.location.href = 'candidate-dashboard.html';
+        }, 800);
+
+      } else {
+        alertEl.innerHTML = `<div class="alert alert-error">
+          ❌ ${data.error || 'Invalid username or password.'}</div>`;
+      }
+
+    } catch (err) {
+      showLoader(false);
+      alertEl.innerHTML = `<div class="alert alert-error">
+        Could not connect to server. Make sure the CUTEN server is running.</div>`;
+    }
+  }
+
+  function togglePassword() {
+    const input = document.getElementById('password');
+    const btn = event.target;
+    if (input.type === 'password') {
+      input.type = 'text';
+      btn.textContent = 'Hide';
+    } else {
+      input.type = 'password';
+      btn.textContent = 'Show';
+    }
+  }
+
+  function showLoader(show) {
+    document.getElementById('loader').classList.toggle('show', show);
+  }
+
+  // Pre-fill remembered username
+  window.addEventListener('load', () => {
+    const saved = localStorage.getItem('cuten_username');
+    if (saved) {
+      document.getElementById('username').value = saved;
+      document.getElementById('rememberMe').checked = true;
+    }
+
+    // If already logged in redirect to dashboard
+    const token = localStorage.getItem('cuten_token');
+    if (token) {
+      window.location.href = 'candidate-dashboard.html';
+    }
+  });
+</script>
+
+</body>
+</html>

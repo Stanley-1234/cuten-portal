@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Results Checker — CUTEN Portal</title>
+  <link rel="stylesheet" href="../css/global.css">
+</head>
+<body>
+
+<!-- ── UTILITY BAR ──────────────────────────── -->
+<div class="utility-bar">
+  <div class="container">
+    <a href="../updates.html">CUTEN Updates &amp; Research</a>
+    <a href="../about.html">About CUTEN</a>
+    <a href="../updates.html">Announcements</a>
+    <a href="../contact.html">Contact Us</a>
+    <a href="login.html">Candidate Login</a>
+  </div>
+</div>
+
+<!-- ── MAIN NAV ──────────────────────────────── -->
+<nav class="main-nav">
+  <div class="nav-inner">
+    <a href="../index.html" class="nav-logo">
+      <svg width="42" height="42" viewBox="0 0 42 42" fill="none">
+        <rect width="42" height="42" rx="8" fill="#003d73"/>
+        <path d="M21 8 L34 15 L34 27 L21 34 L8 27 L8 15 Z"
+              fill="none" stroke="#3698f6" stroke-width="2"/>
+        <circle cx="21" cy="21" r="5" fill="#3698f6"/>
+        <path d="M21 13 L21 17 M21 25 L21 29 M13 21 L17 21 M25 21 L29 21"
+              stroke="#ffffff" stroke-width="1.5" stroke-linecap="round"/>
+      </svg>
+      <div class="nav-logo-text">
+        <span class="nav-logo-name">CUTEN®</span>
+        <span class="nav-logo-sub">Countries Universities Technical<br>
+        Examination of Nations</span>
+      </div>
+    </a>
+    <div class="nav-right">
+      <a href="login.html" class="btn btn-outline btn-sm">Login</a>
+      <a href="register.html" class="nav-apply-btn">Apply for Exams</a>
+    </div>
+  </div>
+</nav>
+
+<!-- ── RESULTS CHECKER ────────────────────────── -->
+<section style="min-height:calc(100vh - 200px);background:var(--light-bg);
+                display:flex;align-items:center;padding:60px 0;">
+  <div class="container">
+    <div style="max-width:600px;margin:0 auto;">
+
+      <!-- Header -->
+      <div style="text-align:center;margin-bottom:40px;">
+        <div style="width:80px;height:80px;background:var(--dark);
+                    border-radius:50%;display:flex;align-items:center;
+                    justify-content:center;margin:0 auto 20px;font-size:32px;">
+          🔍
+        </div>
+        <h1 style="font-family:var(--font-display);font-size:32px;
+                   color:var(--dark);margin-bottom:8px;">
+          Results Checker
+        </h1>
+        <p style="color:var(--text-muted);font-size:16px;">
+          Enter your examination number to check your TEPEN result status.
+          No login required.
+        </p>
+      </div>
+
+      <!-- Search Card -->
+      <div class="card" style="margin-bottom:24px;">
+        <div class="form-group" style="margin-bottom:16px;">
+          <label class="form-label">Examination Number</label>
+          <input type="text"
+                 class="form-input token-input"
+                 id="examNumInput"
+                 placeholder="CUTEN/STEP4/26/XXXX/XXX"
+                 style="font-size:16px;letter-spacing:2px;"
+                 onkeydown="if(event.key==='Enter') checkResult()">
+          <div style="font-size:12px;color:var(--text-muted);margin-top:6px;">
+            Format: CUTEN/STEP4/26/[school code]/[candidate number]
+          </div>
+        </div>
+
+        <button onclick="checkResult()"
+                class="btn btn-primary" style="width:100%;padding:14px;">
+          Check Result
+        </button>
+      </div>
+
+      <!-- Result Display -->
+      <div id="resultDisplay" style="display:none;">
+      </div>
+
+      <!-- Info Note -->
+      <div class="alert alert-info">
+        ℹ️ Results are only visible after the CUTEN Super Admin
+        officially releases them. For full score breakdown, results
+        are released in two stages. Login to your candidate dashboard
+        for complete details and PDF download.
+      </div>
+
+      <!-- Login prompt -->
+      <div style="text-align:center;margin-top:24px;">
+        <p style="color:var(--text-muted);font-size:14px;margin-bottom:12px;">
+          Want full access to your dashboard, timetable and certificate?
+        </p>
+        <a href="login.html" class="btn btn-outline">
+          Login to Candidate Dashboard →
+        </a>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ── FOOTER ─────────────────────────────────── -->
+<footer>
+  <div class="container">
+    <div class="footer-bottom">
+      <div class="footer-bottom-links">
+        <a href="#">Privacy</a>
+        <a href="#">Terms</a>
+      </div>
+      <div class="footer-bottom-text">
+        Copyright &copy; 2026 CUTEN — All rights reserved.
+        A United Nations Special Engineering Program Initiative.
+      </div>
+      <div></div>
+    </div>
+  </div>
+</footer>
+
+<script>
+  async function checkResult() {
+  const examNum = document.getElementById('examNumInput')
+    .value.trim().toUpperCase();
+  const display = document.getElementById('resultDisplay');
+
+  if (!examNum) {
+    display.style.display = 'block';
+    display.innerHTML = `<div class="alert alert-error">
+      Please enter your examination number.</div>`;
+    return;
+  }
+
+  display.style.display = 'block';
+  display.innerHTML = `
+    <div style="text-align:center;padding:32px;background:white;
+                border-radius:var(--radius-lg);
+                border:1px solid var(--border);margin-bottom:16px;">
+      <div class="loader" style="margin:0 auto 16px;"></div>
+      <p style="color:var(--text-muted);">Checking result...</p>
+    </div>`;
+
+  try {
+    const res = await fetch(
+      `http://127.0.0.1:5000/api/candidate/public/check/${examNum}`
+    );
+    const data = await res.json();
+
+    if (!res.ok) {
+      display.innerHTML = `<div class="alert alert-error">
+        ❌ ${data.error || 'Examination number not found.'}</div>`;
+      return;
+    }
+
+    let resultHtml = '';
+
+    if (data.stage === 0) {
+      resultHtml = `
+        <div style="text-align:center;padding:32px;">
+          <div style="font-size:48px;margin-bottom:12px;">⏳</div>
+          <h3 style="color:var(--dark);font-family:var(--font-display);
+                     margin-bottom:8px;">Results Pending</h3>
+          <p style="color:var(--text-muted);">${data.message}</p>
+        </div>`;
+
+    } else if (data.stage === 1) {
+      const isPass = data.overall_status === 'PASS';
+      resultHtml = `
+        <div style="text-align:center;padding:32px;">
+          <div style="font-size:56px;margin-bottom:12px;">
+            ${isPass ? '🎉' : '😔'}
+          </div>
+          <div style="font-family:var(--font-display);font-size:40px;
+                      font-weight:700;color:${isPass
+                        ? '#16a34a' : '#dc2626'};">
+            ${data.overall_status}
+          </div>
+          <p style="color:var(--text-muted);margin-top:12px;">
+            ${data.message}
+          </p>
+        </div>`;
+
+    } else if (data.stage === 2) {
+      const isPass = data.overall_status === 'PASS';
+      const rows = data.results.map(r => `
+        <tr>
+          <td><strong>${r.course_code}</strong></td>
+          <td style="font-size:13px;color:var(--text-muted);">
+            ${r.course_name}
+          </td>
+          <td style="text-align:center;font-weight:700;font-size:18px;">
+            ${r.final_score.toFixed(1)}
+          </td>
+          <td style="text-align:center;">
+            <span class="badge badge-${r.status === 'PASS'
+              ? 'pass' : 'fail'}">${r.grade}</span>
+          </td>
+          <td style="text-align:center;">
+            <span class="badge badge-${r.status === 'PASS'
+              ? 'pass' : 'fail'}">${r.status}</span>
+          </td>
+        </tr>`).join('');
+
+      resultHtml = `
+        <div style="text-align:center;padding:24px 24px 16px;">
+          <div style="font-size:48px;margin-bottom:8px;">
+            ${isPass ? '🎉' : '😔'}
+          </div>
+          <div style="font-family:var(--font-display);font-size:36px;
+                      font-weight:700;color:${isPass
+                        ? '#16a34a' : '#dc2626'};">
+            ${data.overall_status}
+          </div>
+          <div style="font-size:20px;font-weight:700;color:var(--dark);
+                      margin-top:4px;">
+            Average: ${data.overall_average}%
+          </div>
+        </div>
+        <table class="data-table" style="margin:0 16px 16px;width:calc(100% - 32px);">
+          <thead>
+            <tr>
+              <th>Code</th>
+              <th>Course</th>
+              <th style="text-align:center;">Score</th>
+              <th style="text-align:center;">Grade</th>
+              <th style="text-align:center;">Status</th>
+            </tr>
+          </thead>
+          <tbody>${rows}</tbody>
+        </table>
+        <div style="padding:0 16px 16px;text-align:center;">
+          <a href="login.html" class="btn btn-primary">
+            Login to Download Result PDF →
+          </a>
+        </div>`;
+    }
+
+    display.innerHTML = `
+      <div style="background:white;border-radius:var(--radius-lg);
+                  border:1px solid var(--border);overflow:hidden;
+                  margin-bottom:16px;box-shadow:var(--shadow-sm);">
+        <div style="background:var(--dark);padding:16px 24px;">
+          <div style="font-size:10px;color:rgba(255,255,255,0.5);
+                      letter-spacing:1px;margin-bottom:4px;">
+            EXAMINATION NUMBER
+          </div>
+          <div style="font-family:'Courier New',monospace;font-size:16px;
+                      font-weight:700;color:white;letter-spacing:2px;">
+            ${data.exam_number}
+          </div>
+        </div>
+        ${resultHtml}
+      </div>`;
+
+  } catch (err) {
+    display.innerHTML = `<div class="alert alert-error">
+      Could not connect to server. Please try again.</div>`;
+  }
+}
+</script>
+
+</body>
+</html>

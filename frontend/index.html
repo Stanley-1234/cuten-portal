@@ -1,0 +1,924 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CUTEN Portal — Countries Universities Technical Examination of Nations</title>
+  <link rel="stylesheet" href="css/global.css">
+  <style>
+    /* Page-specific overrides */
+    .hero { min-height: 520px; padding: 60px 40px 60px 80px; }
+    .hero-image-wrap { right: -40px; top: -20px; }
+  .hero { min-height: 520px; padding: 60px 40px 60px 80px; }
+   /* Slide dots */
+  .slide-dot {
+    width: 28px;
+    height: 6px;
+    border-radius: 3px;
+    background: var(--border);
+    cursor: pointer;
+    transition: all 0.3s ease;
+  }
+  .slide-dot.active {
+    background: var(--primary);
+    width: 40px;
+  }
+
+  /* Hero slides */
+  .hero-slide {
+    transition: opacity 0.8s ease;
+  }
+  .hero-slide.active {
+    opacity: 1 !important;
+    z-index: 1;
+  }
+  .hero-slide:not(.active) {
+    opacity: 0 !important;
+    z-index: 0;
+  }
+
+  /* Slide text content fade */
+  .hero-title, .hero-body {
+    transition: opacity 0.4s ease;
+  }
+  </style>
+</head>
+<body>
+
+<!-- ── LOADER ───────────────────────────────── -->
+<div class="loader-overlay" id="loader">
+  <div class="loader"></div>
+</div>
+
+<!-- ── UTILITY BAR ──────────────────────────── -->
+<div class="utility-bar">
+  <div class="container">
+    <a href="updates.html">CUTEN Updates &amp; Research</a>
+    <a href="about.html">About CUTEN</a>
+    <a href="updates.html">Announcements</a>
+    <a href="contact.html">Contact Us</a>
+    <a href="pages/login.html">Candidate Login</a>
+  </div>
+</div>
+
+<!-- ── MAIN NAV ──────────────────────────────── -->
+<nav class="main-nav">
+  <div class="nav-inner">
+
+  
+<!-- Logo -->
+<a href="index.html" class="nav-logo">
+  <img src="images/cutnlogo.png"
+       alt="CUTEN Logo"
+       style="height:60px;width:auto;object-fit:contain;">
+  <div class="nav-logo-text">
+    <span class="nav-logo-sub" style="font-size:9px;color:var(--text-muted);
+          letter-spacing:0.5px;line-height:1.2;max-width:160px;">
+      Countries Universities Technical<br>Examination of Nations
+    </span>
+  </div>
+</a>
+
+ <!-- Nav Links -->
+    <div class="nav-links">
+
+      <!-- Step Exams -->
+      <div class="nav-item">
+        <div class="nav-link active">
+          Step Exams
+          <svg viewBox="0 0 12 12" fill="currentColor">
+            <path d="M2 4l4 4 4-4"/>
+          </svg>
+        </div>
+        <div class="dropdown">
+          <div class="dropdown-grid">
+            <div class="dropdown-col">
+              <div class="dropdown-col-title">Early Steps</div>
+              <a href="#" class="dropdown-link">
+                <span class="dropdown-link-icon">📋</span>
+                <span class="dropdown-link-text">
+                  <strong>Step I Exam</strong>
+                  <span>300 Level — Foundation Engineering</span>
+                </span>
+              </a>
+              <a href="#" class="dropdown-link">
+                <span class="dropdown-link-icon">📋</span>
+                <span class="dropdown-link-text">
+                  <strong>Step II Exam</strong>
+                  <span>400 Level — Applied Systems</span>
+                </span>
+              </a>
+            </div>
+            <div class="dropdown-col">
+              <div class="dropdown-col-title">Advanced Steps</div>
+              <a href="#" class="dropdown-link">
+                <span class="dropdown-link-icon">📋</span>
+                <span class="dropdown-link-text">
+                  <strong>Step III Exam</strong>
+                  <span>500 Level — Integration & Design</span>
+                </span>
+              </a>
+              <a href="pages/timetable.html" class="dropdown-link">
+                <span class="dropdown-link-icon">🏆</span>
+                <span class="dropdown-link-text">
+                  <strong>Step IV — TEPEN</strong>
+                  <span>600 Level — Final Licensing Exam</span>
+                </span>
+              </a>
+            </div>
+            <div class="dropdown-col">
+              <div class="dropdown-col-title">Resources</div>
+              <a href="pages/exam-format.html" class="dropdown-link">
+                <span class="dropdown-link-icon">📖</span>
+                <span class="dropdown-link-text">
+                  <strong>Exam Overview</strong>
+                  <span>Structure and format</span>
+                </span>
+              </a>
+              <a href="pages/timetable.html" class="dropdown-link">
+                <span class="dropdown-link-icon">📅</span>
+                <span class="dropdown-link-text">
+                  <strong>Exam Timetable</strong>
+                  <span>Dates and schedules</span>
+                </span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- What to Know -->
+      <div class="nav-item">
+        <div class="nav-link">
+          What to Know
+          <svg viewBox="0 0 12 12" fill="none" stroke="currentColor">
+            <path d="M2 4l4 4 4-4"/>
+          </svg>
+        </div>
+        <div class="dropdown">
+          <div class="dropdown-grid">
+            <div class="dropdown-col">
+              <div class="dropdown-col-title">Exam Day</div>
+              <a href="pages/exam-format.html" class="dropdown-link">
+                <span class="dropdown-link-icon">📅</span>
+                <span class="dropdown-link-text">
+                  <strong>Exam Day Information</strong>
+                  <span>What to expect on exam day</span>
+                </span>
+              </a>
+              <a href="pages/bulletin.html#section5" class="dropdown-link">
+                <span class="dropdown-link-icon">🎒</span>
+                <span class="dropdown-link-text">
+                  <strong>Personal Belongings</strong>
+                  <span>What you can and cannot bring</span>
+                </span>
+              </a>
+              <a href="#" class="dropdown-link">
+                <span class="dropdown-link-icon">🪪</span>
+                <span class="dropdown-link-text">
+                  <strong>Admission to the Test</strong>
+                  <span>ID and entry requirements</span>
+                </span>
+              </a>
+            </div>
+            <div class="dropdown-col">
+              <div class="dropdown-col-title">Security</div>
+              <a href="pages/bulletin.html#section5" class="dropdown-link">
+                <span class="dropdown-link-icon">🛡️</span>
+                <span class="dropdown-link-text">
+                  <strong>Exam Security &amp; Fairness</strong>
+                  <span>Our commitment to integrity</span>
+                </span>
+              </a>
+              <a href="pages/bulletin.html#section5" class="dropdown-link">
+                <span class="dropdown-link-icon">⚠️</span>
+                <span class="dropdown-link-text">
+                  <strong>Security Violations</strong>
+                  <span>Examples and consequences</span>
+                </span>
+              </a>
+            </div>
+            <div class="dropdown-col">
+              <div class="dropdown-col-title">Information</div>
+              <a href="pages/bulletin.html" class="dropdown-link">
+                <span class="dropdown-link-icon">📄</span>
+                <span class="dropdown-link-text">
+                  <strong>Bulletin of Information</strong>
+                  <span>Official candidate handbook</span>
+                </span>
+              </a>
+              <a href="pages/faq.html" class="dropdown-link">
+                <span class="dropdown-link-icon">❓</span>
+                <span class="dropdown-link-text">
+                  <strong>Common Questions</strong>
+                  <span>Frequently asked questions</span>
+                </span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Scores & Transcripts -->
+      <div class="nav-item">
+        <div class="nav-link">
+          Scores &amp; Transcripts
+          <svg viewBox="0 0 12 12" fill="none" stroke="currentColor">
+            <path d="M2 4l4 4 4-4"/>
+          </svg>
+        </div>
+        <div class="dropdown">
+          <div class="dropdown-grid">
+            <div class="dropdown-col">
+              <div class="dropdown-col-title">Results</div>
+              <a href="pages/scoring.html" class="dropdown-link">
+                <span class="dropdown-link-icon">⭐</span>
+                <span class="dropdown-link-text">
+                  <strong>Exam Results &amp; Scoring</strong>
+                  <span>How results are scored and reported</span>
+                </span>
+              </a>
+              <a href="pages/scoring.html" class="dropdown-link">
+                <span class="dropdown-link-icon">🔄</span>
+                <span class="dropdown-link-text">
+                  <strong>Score Release Timeline</strong>
+                  <span>When to expect your results</span>
+                </span>
+              </a>
+            </div>
+            <div class="dropdown-col">
+              <div class="dropdown-col-title">Documents</div>
+              <a href="pages/scoring.html" class="dropdown-link">
+                <span class="dropdown-link-icon">📑</span>
+                <span class="dropdown-link-text">
+                  <strong>Transcripts</strong>
+                  <span>Request official transcripts</span>
+                </span>
+              </a>
+              <a href="pages/scoring.html" class="dropdown-link">
+                <span class="dropdown-link-icon">🏅</span>
+                <span class="dropdown-link-text">
+                  <strong>UN Certification</strong>
+                  <span>Verify your UN-TE status</span>
+                </span>
+              </a>
+            </div>
+            <div class="dropdown-col">
+              <div class="dropdown-col-title">Quick Access</div>
+              <a href="pages/login.html" class="dropdown-link">
+                <span class="dropdown-link-icon">🔐</span>
+                <span class="dropdown-link-text">
+                  <strong>Candidate Portal Login</strong>
+                  <span>Access your dashboard</span>
+                </span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Resources -->
+      <div class="nav-item">
+        <div class="nav-link">
+          Resources
+          <svg viewBox="0 0 12 12" fill="none" stroke="currentColor">
+            <path d="M2 4l4 4 4-4"/>
+          </svg>
+        </div>
+        <div class="dropdown">
+          <div class="dropdown-grid">
+            <div class="dropdown-col">
+              <div class="dropdown-col-title">Study</div>
+              <a href="pages/bulletin.html" class="dropdown-link">
+                <span class="dropdown-link-icon">📚</span>
+                <span class="dropdown-link-text">
+                  <strong>Exam Resources</strong>
+                  <span>Preparation materials</span>
+                </span>
+              </a>
+              <a href="pages/bulletin.html" class="dropdown-link">
+                <span class="dropdown-link-icon">🌍</span>
+                <span class="dropdown-link-text">
+                  <strong>Program Overview</strong>
+                  <span>About the UN Engineering Program</span>
+                </span>
+              </a>
+            </div>
+            <div class="dropdown-col">
+              <div class="dropdown-col-title">Updates</div>
+              <a href="updates.html" class="dropdown-link">
+                <span class="dropdown-link-icon">📢</span>
+                <span class="dropdown-link-text">
+                  <strong>Announcements</strong>
+                  <span>Latest news and updates</span>
+                </span>
+              </a>
+              <a href="about.html" class="dropdown-link">
+                <span class="dropdown-link-icon">ℹ️</span>
+                <span class="dropdown-link-text">
+                  <strong>About CUTEN</strong>
+                  <span>Mission and structure</span>
+                </span>
+              </a>
+            </div>
+            <div class="dropdown-col">
+              <div class="dropdown-col-title">Support</div>
+              <a href="contact.html" class="dropdown-link">
+                <span class="dropdown-link-icon">✉️</span>
+                <span class="dropdown-link-text">
+                  <strong>Contact Us</strong>
+                  <span>Get in touch with CUTEN</span>
+                </span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div><!-- end nav-links -->
+
+    <!-- Nav Right -->
+    <div class="nav-right">
+      <button class="nav-search-btn" onclick="toggleSearch()">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none"
+             stroke="currentColor" stroke-width="2">
+          <circle cx="11" cy="11" r="8"/>
+          <path d="M21 21l-4.35-4.35"/>
+        </svg>
+      </button>
+      <a href="pages/register.html" class="nav-apply-btn">Apply for Exams</a>
+    </div>
+
+  </div>
+</nav>
+
+<!-- ── HERO ───────────────────────────────────── -->
+<!-- ── HERO ───────────────────────────────────── -->
+<section class="hero" style="min-height:520px;padding:60px 40px 60px 80px;
+                              overflow:hidden;position:relative;">
+
+  <!-- Decorative arc left -->
+  <div style="position:absolute;left:-100px;top:50%;
+              transform:translateY(-50%);width:220px;height:220px;
+              border-radius:50%;border:50px solid rgba(54,152,246,0.1);
+              pointer-events:none;"></div>
+
+  <!-- Hero Content -->
+  <div class="hero-content" style="position:relative;z-index:2;">
+
+    <!-- Slideshow dots — top left of content -->
+    <div style="display:flex;align-items:center;gap:8px;margin-bottom:24px;">
+      <button style="background:none;border:none;cursor:pointer;
+                     padding:4px;color:var(--text-muted);font-size:18px;"
+              onclick="pauseSlideshow()" id="pauseBtn">⏸</button>
+      <div style="display:flex;gap:6px;" id="slideDots">
+        <div class="slide-dot active" onclick="goToSlide(0)"></div>
+        <div class="slide-dot" onclick="goToSlide(1)"></div>
+        <div class="slide-dot" onclick="goToSlide(2)"></div>
+        <div class="slide-dot" onclick="goToSlide(3)"></div>
+      </div>
+      <button style="background:none;border:none;cursor:pointer;
+                     padding:4px;color:var(--text-muted);font-size:14px;"
+              onclick="nextSlide()">›</button>
+    </div>
+
+    <div class="hero-eyebrow">UN Special Engineering Program — 2026</div>
+    <h1 class="hero-title" id="heroTitle">
+      CUTEN STEP IV —<br>TEPEN Final<br>Certification Exam
+    </h1>
+    <p class="hero-body" id="heroBody">
+      The CUTEN TEPEN Examination is the final qualifying assessment
+      for candidates in the six-year UN-accredited engineering program.
+      Successful candidates earn the prestigious
+      <strong>UN Certified Technological Engineer (UN-TE)</strong> status.
+    </p>
+    <div class="hero-actions">
+      <a href="pages/register.html" class="btn btn-primary btn-lg">
+        Apply for Exams
+      </a>
+      <a href="about.html" class="btn btn-outline btn-lg">
+        Learn More
+      </a>
+    </div>
+    <p class="hero-signup-note">
+      <a href="updates.html">Sign up</a>
+      to stay on track with our upcoming events
+    </p>
+  </div>
+
+  <!-- Hero Dual-Ring Slideshow -->
+  <div id="heroImageWrap" style="position:absolute;right:-80px;top:-60px;
+                                  width:600px;height:600px;pointer-events:none;">
+
+    <!-- Outer ring — light blue -->
+    <div style="position:absolute;inset:0;border-radius:50%;
+                border:45px solid #3698f6;z-index:2;
+                pointer-events:none;"></div>
+
+    <!-- Inner ring — dark navy -->
+    <div style="position:absolute;inset:45px;border-radius:50%;
+                border:20px solid #003d73;z-index:2;
+                pointer-events:none;"></div>
+
+    <!-- Image container -->
+    <div style="position:absolute;inset:65px;border-radius:50%;
+                overflow:hidden;z-index:1;background:#003d73;">
+
+      <!-- Slide 1 -->
+      <div class="hero-slide active" style="position:absolute;inset:0;
+           background:linear-gradient(135deg,#003d73,#3698f6);
+           display:flex;align-items:center;justify-content:center;">
+        <img src="images/hero1.jpg" alt="Engineering students"
+             style="width:100%;height:100%;object-fit:cover;"
+             onerror="this.style.display='none'">
+        <div style="position:absolute;display:flex;flex-direction:column;
+                    align-items:center;justify-content:center;color:white;
+                    text-align:center;padding:20px;">
+          <div style="font-size:48px;margin-bottom:8px;">⚙️</div>
+          <div style="font-size:14px;font-weight:700;letter-spacing:1px;">
+            SYSTEMS ENGINEERING
+          </div>
+        </div>
+      </div>
+
+      <!-- Slide 2 -->
+      <div class="hero-slide" style="position:absolute;inset:0;
+           background:linear-gradient(135deg,#1a3a6b,#2d7dd2);
+           display:flex;align-items:center;justify-content:center;
+           opacity:0;">
+        <img src="images/hero2.webp" alt="AI and technology"
+             style="width:100%;height:100%;object-fit:cover;"
+             onerror="this.style.display='none'">
+        <div style="position:absolute;display:flex;flex-direction:column;
+                    align-items:center;justify-content:center;color:white;
+                    text-align:center;padding:20px;">
+          <div style="font-size:48px;margin-bottom:8px;">🤖</div>
+          <div style="font-size:14px;font-weight:700;letter-spacing:1px;">
+            AI & MACHINE LEARNING
+          </div>
+        </div>
+      </div>
+
+      <!-- Slide 3 -->
+      <div class="hero-slide" style="position:absolute;inset:0;
+           background:linear-gradient(135deg,#0d2d4a,#1a6b8a);
+           display:flex;align-items:center;justify-content:center;
+           opacity:0;">
+        <img src="images/hero3.jpg" alt="Civil engineering"
+             style="width:100%;height:100%;object-fit:cover;"
+             onerror="this.style.display='none'">
+        <div style="position:absolute;display:flex;flex-direction:column;
+                    align-items:center;justify-content:center;color:white;
+                    text-align:center;padding:20px;">
+          <div style="font-size:48px;margin-bottom:8px;">🏗️</div>
+          <div style="font-size:14px;font-weight:700;letter-spacing:1px;">
+            CIVIL INFRASTRUCTURE
+          </div>
+        </div>
+      </div>
+
+      <!-- Slide 4 -->
+      <div class="hero-slide" style="position:absolute;inset:0;
+           background:linear-gradient(135deg,#1a2a5e,#3d1a6b);
+           display:flex;align-items:center;justify-content:center;
+           opacity:0;">
+        <img src="images/hero4.jpg" alt="Cybersecurity"
+             style="width:100%;height:100%;object-fit:cover;"
+             onerror="this.style.display='none'">
+        <div style="position:absolute;display:flex;flex-direction:column;
+                    align-items:center;justify-content:center;color:white;
+                    text-align:center;padding:20px;">
+          <div style="font-size:48px;margin-bottom:8px;">🔐</div>
+          <div style="font-size:14px;font-weight:700;letter-spacing:1px;">
+            CYBERSECURITY
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+</section>
+<!-- ── LATEST NEWS ────────────────────────────── -->
+<section class="news-section">
+  <div class="container">
+    <div class="section-label">THE LATEST FROM CUTEN</div>
+    <div class="news-grid">
+      <div class="news-item">
+        <h3>TEPEN Stage IV Registration Now Open for All TUNI Universities</h3>
+        <a href="updates.html" class="read-more">READ MORE →</a>
+      </div>
+      <div class="news-item">
+        <h3>UESA 601 Exam Scheduled for 10 May 2026 — Candidates Advised to Prepare</h3>
+        <a href="updates.html" class="read-more">READ MORE →</a>
+      </div>
+      <div class="news-item">
+        <h3>UN Certification Standards Updated for 2026 TEPEN Cohort — New Passing Criteria</h3>
+        <a href="updates.html" class="read-more">READ MORE →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── STEPS SECTION ──────────────────────────── -->
+<section class="steps-section">
+
+  <!-- Decorative arc -->
+  <div style="position:absolute;left:-80px;top:40px;width:220px;height:220px;
+              border-radius:50%;border:50px solid #f0f4f8;"></div>
+
+  <div class="container">
+    <h2 class="section-title">Your Steps to Success</h2>
+    <p class="section-subtitle">
+      The CUTEN program assesses a candidate's ability to integrate
+      multi-disciplinary engineering knowledge and deploy real-world solutions
+      at national and global scale.
+    </p>
+
+    <div class="steps-grid">
+      <div class="step-card">
+        <div class="step-badge">300 Level</div>
+        <h3>Step I Exam</h3>
+        <p>Assesses foundational engineering knowledge across Chemical, Civil,
+           AI/ML, Data Analysis and Cybersecurity disciplines.</p>
+        <div class="step-card-actions">
+          <a href="#" class="btn btn-primary btn-sm">Learn More</a>
+          <a href="pages/register.html" class="read-more">APPLY NOW →</a>
+        </div>
+      </div>
+
+      <div class="step-card">
+        <div class="step-badge">400 Level</div>
+        <h3>Step II Exam</h3>
+        <p>Evaluates applied engineering skills and the candidate's ability
+           to integrate multiple disciplines in structured problem-solving.</p>
+        <div class="step-card-actions">
+          <a href="#" class="btn btn-primary btn-sm">Learn More</a>
+          <a href="pages/register.html" class="read-more">APPLY NOW →</a>
+        </div>
+      </div>
+
+      <div class="step-card">
+        <div class="step-badge">500 Level</div>
+        <h3>Step III Exam</h3>
+        <p>Tests advanced systems integration and enterprise-scale design
+           competency in preparation for final certification.</p>
+        <div class="step-card-actions">
+          <a href="#" class="btn btn-primary btn-sm">Learn More</a>
+          <a href="pages/register.html" class="read-more">APPLY NOW →</a>
+        </div>
+      </div>
+
+      <div class="step-card active">
+        <div class="step-badge" style="background:#003d73;color:#fff;">
+          600 Level — ACTIVE
+        </div>
+        <h3>Step IV — TEPEN</h3>
+        <p>The final licensing exam. Three integrated courses testing
+           real-world national engineering impact. UN-TE certification awarded on pass.</p>
+        <div class="step-card-actions">
+          <a href="about.html" class="btn btn-primary btn-sm">Learn More</a>
+          <a href="pages/register.html" class="read-more">APPLY NOW →</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── QUICK LINKS ────────────────────────────── -->
+<section class="quicklinks-section">
+  <div class="container">
+    <div class="section-label">QUICK LINKS</div>
+    <h2 style="font-family:var(--font-display);font-size:36px;
+               color:var(--dark);margin-bottom:8px;">
+      Getting Started with CUTEN
+    </h2>
+    <p style="color:var(--text-muted);margin-bottom:32px;font-size:16px;">
+      No matter where you are in your Step exam journey, we can help.
+    </p>
+
+    <div class="quicklinks-inner">
+      <div class="quicklinks-cards">
+        <div class="quicklink-card">
+          <h4>Exam Resources</h4>
+          <p>Access preparation materials and guidelines to help
+             you prepare for your next Step exam.</p>
+          <a href="#" class="read-more">LEARN MORE →</a>
+        </div>
+        <div class="quicklink-card">
+          <h4>Common Questions</h4>
+          <p>Find answers to frequently asked questions about
+             the CUTEN examination program.</p>
+          <a href="#" class="read-more">LEARN MORE →</a>
+        </div>
+        <div class="quicklink-card">
+          <h4>Exam Day Information</h4>
+          <p>Everything you need to know before, during and
+             after your examination day.</p>
+          <a href="#" class="read-more">LEARN MORE →</a>
+        </div>
+        <div class="quicklink-card">
+          <h4>Scores &amp; Results</h4>
+          <p>Understand how your exam results are scored,
+             reported and released in two stages.</p>
+          <a href="pages/login.html" class="read-more">LEARN MORE →</a>
+        </div>
+      </div>
+
+      <!-- Right decorative column with image ring -->
+      <div style="position:relative;display:flex;
+                  align-items:center;justify-content:center;">
+        <div style="width:280px;height:280px;position:relative;">
+          <div style="position:absolute;inset:0;border-radius:50%;
+                      border:30px solid #3698f6;opacity:0.2;"></div>
+          <div style="position:absolute;inset:20px;border-radius:50%;
+                      overflow:hidden;background:linear-gradient(135deg,#003d73,#3698f6);
+                      display:flex;align-items:center;justify-content:center;">
+            <img src="images/quicklinks.jpg" alt="Engineers"
+                 style="width:100%;height:100%;object-fit:cover;"
+                 onerror="this.style.display='none'">
+            <svg width="80" height="80" viewBox="0 0 80 80" fill="none"
+                 style="position:absolute;">
+              <circle cx="40" cy="40" r="30" stroke="white"
+                      stroke-width="2" opacity="0.3"/>
+              <path d="M25 40 L35 50 L55 30" stroke="white"
+                    stroke-width="3" stroke-linecap="round"
+                    stroke-linejoin="round"/>
+            </svg>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── TEPEN COURSES ───────────────────────────── -->
+<section class="section" style="background:var(--white);">
+  <div class="container">
+    <div class="section-label">TEPEN STAGE IV</div>
+    <h2 class="section-title">Three Courses. One Certification.</h2>
+    <p class="section-subtitle">
+      All TEPEN candidates sit three integrated papers designed to test
+      real-world engineering competence at national and global scale.
+    </p>
+
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:24px;
+                margin-top:40px;">
+      <div class="card" style="border-top:4px solid #3698f6;">
+        <div style="font-size:12px;font-weight:700;letter-spacing:1.5px;
+                    color:var(--primary);margin-bottom:12px;">UESA 601</div>
+        <h3 style="font-family:var(--font-display);font-size:20px;
+                   color:var(--dark);margin-bottom:12px;line-height:1.3;">
+          Unified Engineering Systems Architecture
+        </h3>
+        <p style="font-size:14px;color:var(--text-muted);
+                  line-height:1.7;margin-bottom:16px;">
+          Integration of multi-domain systems — software, hardware, AI,
+          networks, and infrastructure. Smart systems, IoT, and
+          cross-disciplinary design.
+        </p>
+        <div style="font-size:13px;color:var(--text-muted);">
+          ⏱ 3 hours &nbsp;|&nbsp; 100 marks
+        </div>
+      </div>
+
+      <div class="card" style="border-top:4px solid #003d73;">
+        <div style="font-size:12px;font-weight:700;letter-spacing:1.5px;
+                    color:var(--dark);margin-bottom:12px;">NIEE 602</div>
+        <h3 style="font-family:var(--font-display);font-size:20px;
+                   color:var(--dark);margin-bottom:12px;line-height:1.3;">
+          National Infrastructure &amp; Enterprise Engineering
+        </h3>
+        <p style="font-size:14px;color:var(--text-muted);
+                  line-height:1.7;margin-bottom:16px;">
+          Large-scale enterprise system design, cloud architecture,
+          DevSecOps, distributed databases, and critical national
+          infrastructure engineering.
+        </p>
+        <div style="font-size:13px;color:var(--text-muted);">
+          ⏱ 3.5 hours &nbsp;|&nbsp; 100 marks
+        </div>
+      </div>
+
+      <div class="card" style="border-top:4px solid #e67e22;">
+        <div style="font-size:12px;font-weight:700;letter-spacing:1.5px;
+                    color:#e67e22;margin-bottom:12px;">ENGD 603</div>
+        <h3 style="font-family:var(--font-display);font-size:20px;
+                   color:var(--dark);margin-bottom:12px;line-height:1.3;">
+          Engineering for National &amp; Global Development
+        </h3>
+        <p style="font-size:14px;color:var(--text-muted);
+                  line-height:1.7;margin-bottom:16px;">
+          Capstone project. Solve a real national problem integrating
+          minimum 3 disciplines. Smart cities, energy, fintech,
+          sustainability and policy-aware engineering.
+        </p>
+        <div style="font-size:13px;color:var(--text-muted);">
+          ⏱ 4 hours &nbsp;|&nbsp; 100 marks
+          &nbsp;|&nbsp; <strong>Highest Weight</strong>
+        </div>
+      </div>
+    </div>
+
+    <div style="text-align:center;margin-top:32px;">
+      <p style="font-size:15px;color:var(--text-muted);margin-bottom:16px;">
+        Minimum 50% average across all 3 courses required for UN-TE certification
+      </p>
+      <a href="pages/register.html" class="btn btn-primary btn-lg">
+        Register for TEPEN
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ── NEWSLETTER ─────────────────────────────── -->
+<section class="newsletter-section">
+  <div class="container">
+    <div class="newsletter-inner">
+      <div class="newsletter-content">
+        <h2>Stay Updated with CUTEN</h2>
+        <a href="updates.html" class="btn btn-primary btn-lg">
+          View Announcements
+        </a>
+      </div>
+      <div class="newsletter-decoration">
+        <div class="newsletter-arcs">
+          <div class="arc-shape arc-shape-1"></div>
+          <div class="arc-shape arc-shape-2"></div>
+          <div class="arc-shape arc-shape-3"></div>
+          <div class="arc-shape arc-shape-4"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── FOOTER ─────────────────────────────────── -->
+<footer>
+  <div class="footer-main">
+    <div class="container">
+      <div class="footer-grid">
+
+        <div class="footer-logo-col">
+          <div class="footer-logo-name">CUTEN®</div>
+          <div class="footer-logo-sub">
+            Countries Universities Technical Examination of Nations
+          </div>
+        </div>
+
+        <div class="footer-col">
+          <div class="footer-col-title">Exams &amp; Exam Day</div>
+          <a href="#">Step I Exam</a>
+          <a href="#">Step II Exam</a>
+          <a href="#">Step III Exam</a>
+          <a href="#">Step IV — TEPEN</a>
+          <a href="#">Exam Day Overview</a>
+          <a href="#">Security and Fairness</a>
+        </div>
+
+        <div class="footer-col">
+          <div class="footer-col-title">Scores &amp; Transcripts</div>
+          <a href="pages/login.html">Exam Results &amp; Scoring</a>
+          <a href="#">Score Release Timeline</a>
+          <a href="#">Transcripts</a>
+          <a href="#">UN Certification</a>
+        </div>
+
+        <div class="footer-col">
+          <div class="footer-col-title">Resources</div>
+          <a href="#">Exam Resources</a>
+          <a href="#">Common Questions</a>
+          <a href="#">Bulletin of Information</a>
+          <a href="updates.html">Announcements</a>
+          <a href="#">Performance Data</a>
+        </div>
+
+        <div class="footer-col">
+          <div class="footer-col-title">Partners</div>
+          <a href="#">United Nations</a>
+          <a href="#">UN-TE Registry</a>
+          <a href="about.html">About CUTEN</a>
+          <a href="contact.html">Contact Us</a>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <div class="container">
+    <div class="footer-bottom">
+      <div class="footer-bottom-links">
+        <a href="#">Privacy</a>
+        <a href="#">Terms of Use</a>
+        <a href="#">Cookie Preferences</a>
+      </div>
+      <div class="footer-bottom-text">
+        Copyright &copy; 2026 CUTEN — Countries Universities Technical
+        Examination of Nations. All rights reserved. A United Nations
+        Special Engineering Program Initiative.
+      </div>
+      <div class="footer-social">
+        <a href="#" title="Facebook">f</a>
+        <a href="#" title="Twitter/X">𝕏</a>
+        <a href="#" title="LinkedIn">in</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+  function toggleSearch() {
+    alert('Search coming soon');
+  }
+
+  // Hide loader on page load
+  window.addEventListener('load', () => {
+    document.getElementById('loader').classList.remove('show');
+  });
+  // ── HERO SLIDESHOW ─────────────────────────────
+  const slides = document.querySelectorAll('.hero-slide');
+  const dots = document.querySelectorAll('.slide-dot');
+
+  const slideContent = [
+    {
+      title: 'CUTEN STEP IV —<br>TEPEN Final<br>Certification Exam',
+      body: 'The CUTEN TEPEN Examination is the final qualifying assessment for candidates in the six-year UN-accredited engineering program. Successful candidates earn the prestigious <strong>UN Certified Technological Engineer (UN-TE)</strong> status.'
+    },
+    {
+      title: 'Artificial Intelligence<br>&amp; Machine Learning<br>Engineering',
+      body: 'CUTEN engineers master AI and ML systems, neural network deployment, predictive modeling and data-driven decision making for national and global impact.'
+    },
+    {
+      title: 'Civil &amp; Chemical<br>Infrastructure<br>Engineering',
+      body: 'From smart cities to chemical process automation, CUTEN engineers design and build the physical and industrial backbone of modern nations.'
+    },
+    {
+      title: 'Cybersecurity &amp;<br>Data Engineering<br>at National Scale',
+      body: 'CUTEN engineers secure critical national infrastructure, build resilient data systems and protect digital assets across government and enterprise.'
+    }
+  ];
+
+  let currentSlide = 0;
+  let slideshowInterval = null;
+  let isPaused = false;
+
+  function goToSlide(index) {
+    // Remove active from current
+    slides[currentSlide].classList.remove('active');
+    dots[currentSlide].classList.remove('active');
+
+    // Set new
+    currentSlide = index;
+    slides[currentSlide].classList.add('active');
+    dots[currentSlide].classList.add('active');
+
+    // Update hero text
+    const titleEl = document.getElementById('heroTitle');
+    const bodyEl = document.getElementById('heroBody');
+
+    titleEl.style.opacity = '0';
+    bodyEl.style.opacity = '0';
+
+    setTimeout(() => {
+      titleEl.innerHTML = slideContent[currentSlide].title;
+      bodyEl.innerHTML = slideContent[currentSlide].body;
+      titleEl.style.opacity = '1';
+      bodyEl.style.opacity = '1';
+    }, 300);
+  }
+
+  function nextSlide() {
+    goToSlide((currentSlide + 1) % slides.length);
+  }
+
+  function pauseSlideshow() {
+    const btn = document.getElementById('pauseBtn');
+    if (isPaused) {
+      startSlideshow();
+      btn.textContent = '⏸';
+      isPaused = false;
+    } else {
+      clearInterval(slideshowInterval);
+      btn.textContent = '▶';
+      isPaused = true;
+    }
+  }
+
+  function startSlideshow() {
+    clearInterval(slideshowInterval);
+    slideshowInterval = setInterval(nextSlide, 4000);
+  }
+
+  // Start on load
+  window.addEventListener('load', () => {
+    document.getElementById('loader').classList.remove('show');
+    startSlideshow();
+  });
+
+  function toggleSearch() {
+    alert('Search coming soon');
+  }
+</script>
+
+</body>
+</html>

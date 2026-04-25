@@ -1,0 +1,749 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TUNI Admin Dashboard — CUTEN Portal</title>
+  <link rel="stylesheet" href="../css/global.css">
+</head>
+<body>
+
+<!-- ── LOADER ───────────────────────────────── -->
+<div class="loader-overlay" id="loader">
+  <div class="loader"></div>
+</div>
+
+<!-- ── UTILITY BAR ──────────────────────────── -->
+<div class="utility-bar">
+  <div class="container">
+    <a href="../updates.html">CUTEN Updates &amp; Research</a>
+    <a href="../about.html">About CUTEN</a>
+    <a href="../updates.html">Announcements</a>
+    <a href="../contact.html">Contact Us</a>
+    <a href="#" onclick="logout()">Logout</a>
+  </div>
+</div>
+
+<!-- ── MAIN NAV ──────────────────────────────── -->
+<nav class="main-nav">
+  <div class="nav-inner">
+    <a href="../index.html" class="nav-logo">
+      <svg width="42" height="42" viewBox="0 0 42 42" fill="none">
+        <rect width="42" height="42" rx="8" fill="#003d73"/>
+        <path d="M21 8 L34 15 L34 27 L21 34 L8 27 L8 15 Z"
+              fill="none" stroke="#3698f6" stroke-width="2"/>
+        <circle cx="21" cy="21" r="5" fill="#3698f6"/>
+        <path d="M21 13 L21 17 M21 25 L21 29 M13 21 L17 21 M25 21 L29 21"
+              stroke="#ffffff" stroke-width="1.5" stroke-linecap="round"/>
+      </svg>
+      <div class="nav-logo-text">
+        <span class="nav-logo-name">CUTEN®</span>
+        <span class="nav-logo-sub">Admin Portal — TUNI Dashboard</span>
+      </div>
+    </a>
+    <div class="nav-right">
+      <span style="font-size:14px;color:var(--text-muted);"
+            id="navAdminName">Loading...</span>
+      <button onclick="logout()" class="btn btn-outline btn-sm">
+        Logout
+      </button>
+    </div>
+  </div>
+</nav>
+
+<!-- ── DASHBOARD LAYOUT ───────────────────────── -->
+<div class="dashboard-layout">
+
+  <!-- ── SIDEBAR ──────────────────────────────── -->
+  <div class="dashboard-sidebar">
+    <div class="sidebar-user">
+      <div class="sidebar-avatar">🏫</div>
+      <div class="sidebar-name" id="sidebarSchoolName">Loading...</div>
+      <div class="sidebar-role">TUNI Administrator</div>
+    </div>
+
+    <nav class="sidebar-nav">
+      <div class="sidebar-nav-item active"
+           onclick="showSection('overview')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+             stroke-width="2">
+          <rect x="3" y="3" width="7" height="7"/>
+          <rect x="14" y="3" width="7" height="7"/>
+          <rect x="3" y="14" width="7" height="7"/>
+          <rect x="14" y="14" width="7" height="7"/>
+        </svg>
+        Overview
+      </div>
+      <div class="sidebar-nav-item" onclick="showSection('payment')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+             stroke-width="2">
+          <rect x="1" y="4" width="22" height="16" rx="2"/>
+          <line x1="1" y1="10" x2="23" y2="10"/>
+        </svg>
+        Payment
+      </div>
+      <div class="sidebar-nav-item" onclick="showSection('tokens')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+             stroke-width="2">
+          <path d="M21 2l-2 2m-7.61 7.61a5.5 5.5 0 1 1-7.778
+                   7.778 5.5 5.5 0 0 1 7.777-7.777zm0 0L15.5
+                   7.5m0 0l3 3L22 7l-3-3m-3.5 3.5L19 4"/>
+        </svg>
+        Tokens
+      </div>
+      <div class="sidebar-nav-item"
+           onclick="showSection('candidates')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+             stroke-width="2">
+          <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+          <circle cx="9" cy="7" r="4"/>
+          <path d="M23 21v-2a4 4 0 0 0-3-3.87"/>
+          <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+        </svg>
+        Candidates
+      </div>
+      <div class="sidebar-nav-item" onclick="showSection('results')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+             stroke-width="2">
+          <polyline points="22,12 18,12 15,21 9,3 6,12 2,12"/>
+        </svg>
+        Results
+      </div>
+    </nav>
+
+    <div style="padding:24px;position:absolute;bottom:0;width:100%;">
+      <button onclick="logout()"
+              style="width:100%;padding:10px;
+                     background:rgba(255,255,255,0.1);
+                     border:1px solid rgba(255,255,255,0.2);
+                     border-radius:6px;color:rgba(255,255,255,0.7);
+                     font-size:14px;cursor:pointer;">
+        ← Logout
+      </button>
+    </div>
+  </div>
+
+  <!-- ── MAIN CONTENT ──────────────────────────── -->
+  <div class="dashboard-main">
+
+    <!-- ══ OVERVIEW ══════════════════════════════ -->
+    <div id="section-overview">
+      <div class="dashboard-header">
+        <h1 class="dashboard-title" id="overviewTitle">
+          TUNI Admin Dashboard
+        </h1>
+        <p class="dashboard-subtitle" id="overviewSub">
+          Loading school information...
+        </p>
+      </div>
+
+      <div class="stats-grid" id="overviewStats">
+        <div class="stat-card">
+          <div class="stat-label">School Code</div>
+          <div class="stat-value" id="statCode">—</div>
+          <div class="stat-sub">Unique identifier</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Candidates</div>
+          <div class="stat-value" id="statCandidates">—</div>
+          <div class="stat-sub">of 20 maximum</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Tokens Used</div>
+          <div class="stat-value" id="statTokensUsed">—</div>
+          <div class="stat-sub" id="statTokensSub">of 20 tokens</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Payment</div>
+          <div class="stat-value" id="statPayment"
+               style="font-size:16px;">—</div>
+          <div class="stat-sub" id="statPaymentSub">—</div>
+        </div>
+      </div>
+
+      <!-- School Info Card -->
+      <div class="card" style="margin-top:24px;">
+        <h3 style="font-family:var(--font-display);font-size:20px;
+                   color:var(--dark);margin-bottom:20px;">
+          School Information
+        </h3>
+        <div id="schoolInfoCard">
+          <div style="text-align:center;color:var(--text-muted);
+                      padding:20px;">Loading...</div>
+        </div>
+      </div>
+
+      <!-- Quick Actions -->
+      <div class="card" style="margin-top:24px;">
+        <h3 style="font-family:var(--font-display);font-size:20px;
+                   color:var(--dark);margin-bottom:20px;">
+          Quick Actions
+        </h3>
+        <div style="display:flex;gap:12px;flex-wrap:wrap;">
+          <button onclick="showSection('payment')"
+                  class="btn btn-primary">
+            💳 Make Payment
+          </button>
+          <button onclick="showSection('tokens')"
+                  class="btn btn-outline">
+            🔑 View Tokens
+          </button>
+          <button onclick="showSection('candidates')"
+                  class="btn btn-outline">
+            👥 View Candidates
+          </button>
+          <button onclick="downloadResults()"
+                  class="btn btn-outline">
+            📊 Download Results
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ══ PAYMENT ════════════════════════════════ -->
+    <div id="section-payment" style="display:none;">
+      <div class="dashboard-header">
+        <h1 class="dashboard-title">Registration Payment</h1>
+        <p class="dashboard-subtitle">
+          Pay the bulk registration fee to activate candidate registration
+        </p>
+      </div>
+
+      <div id="paymentContent">
+        <div style="text-align:center;padding:40px;
+                    color:var(--text-muted);">
+          Loading payment status...
+        </div>
+      </div>
+    </div>
+
+    <!-- ══ TOKENS ═════════════════════════════════ -->
+    <div id="section-tokens" style="display:none;">
+      <div class="dashboard-header">
+        <h1 class="dashboard-title">Registration Tokens</h1>
+        <p class="dashboard-subtitle">
+          20 unique tokens — distribute one per candidate
+        </p>
+      </div>
+
+      <div class="alert alert-warning" style="margin-bottom:24px;">
+        ⚠️ Keep these tokens confidential. Each token is single-use
+        and can only be used once to register one candidate.
+      </div>
+
+      <div id="tokensContent">
+        <div style="text-align:center;padding:40px;
+                    color:var(--text-muted);">
+          Loading tokens...
+        </div>
+      </div>
+    </div>
+
+    <!-- ══ CANDIDATES ═════════════════════════════ -->
+    <div id="section-candidates" style="display:none;">
+      <div class="dashboard-header">
+        <h1 class="dashboard-title">Registered Candidates</h1>
+        <p class="dashboard-subtitle">
+          Candidates who have completed registration for your school
+        </p>
+      </div>
+
+      <div id="candidatesContent">
+        <div style="text-align:center;padding:40px;
+                    color:var(--text-muted);">
+          Loading candidates...
+        </div>
+      </div>
+    </div>
+
+    <!-- ══ RESULTS ════════════════════════════════ -->
+    <div id="section-results" style="display:none;">
+      <div class="dashboard-header">
+        <h1 class="dashboard-title">School Results</h1>
+        <p class="dashboard-subtitle">
+          TEPEN Stage IV results for your school
+        </p>
+      </div>
+
+      <div id="resultsContent">
+        <div style="text-align:center;padding:40px;
+                    color:var(--text-muted);">
+          Loading results...
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<script>
+  const API = 'http://127.0.0.1:5000/api';
+  let token = '';
+  let admin = {};
+  let schoolData = {};
+
+  // ── INIT ──────────────────────────────────────
+  window.addEventListener('load', async () => {
+    token = localStorage.getItem('cuten_admin_token');
+    admin = JSON.parse(
+      localStorage.getItem('cuten_admin') || '{}'
+    );
+
+    if (!token || admin.role !== 'tuni_admin') {
+      window.location.href = 'admin-login.html';
+      return;
+    }
+
+    document.getElementById('navAdminName').textContent =
+      admin.username || '—';
+
+    await loadSchool();
+    await loadTokens();
+    await loadCandidates();
+  });
+
+  // ── LOAD SCHOOL ───────────────────────────────
+  async function loadSchool() {
+    try {
+      const res = await fetch(`${API}/admin/school`, {
+        headers: {'Authorization': `Bearer ${token}`}
+      });
+      if (res.status === 401) { logout(); return; }
+      const data = await res.json();
+      schoolData = data;
+
+      const school = data.school;
+
+      document.getElementById('sidebarSchoolName').textContent =
+        school.short_name;
+      document.getElementById('overviewTitle').textContent =
+        `${school.name}`;
+      document.getElementById('overviewSub').textContent =
+        `${school.state} State — Code: ${school.code} — TEPEN 2026`;
+
+      document.getElementById('statCode').textContent = school.code;
+      document.getElementById('statCandidates').textContent =
+        data.candidate_count;
+      document.getElementById('statTokensUsed').textContent =
+        data.tokens_used;
+      document.getElementById('statTokensSub').textContent =
+        `${20 - data.tokens_used} remaining`;
+
+      const payStatus = data.payment_status;
+      const statPayEl = document.getElementById('statPayment');
+      statPayEl.textContent = payStatus.toUpperCase();
+      statPayEl.style.color = payStatus === 'success'
+        ? '#16a34a' : payStatus === 'pending'
+        ? '#f59e0b' : '#dc2626';
+      document.getElementById('statPaymentSub').textContent =
+        payStatus === 'success' ? '$4,000 paid'
+        : payStatus === 'pending' ? 'Awaiting confirmation'
+        : 'Not paid';
+
+      // School info card
+      document.getElementById('schoolInfoCard').innerHTML = `
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
+          ${infoRow('University Name', school.name)}
+          ${infoRow('Short Name', school.short_name)}
+          ${infoRow('State', school.state)}
+          ${infoRow('School Code', school.code)}
+          ${infoRow('Exam Stage', 'TEPEN — Step IV')}
+          ${infoRow('Year', '2026')}
+        </div>`;
+
+      // Payment section
+      renderPaymentSection(payStatus);
+
+    } catch (err) {
+      console.error('School load error:', err);
+    }
+  }
+
+  function infoRow(label, value) {
+    return `
+      <div style="background:var(--lighter-bg);padding:14px;
+                  border-radius:var(--radius);border:1px solid var(--border);">
+        <div style="font-size:11px;font-weight:700;letter-spacing:1px;
+                    color:var(--text-muted);text-transform:uppercase;
+                    margin-bottom:4px;">${label}</div>
+        <div style="font-size:15px;font-weight:600;color:var(--dark);">
+          ${value}
+        </div>
+      </div>`;
+  }
+
+  // ── PAYMENT SECTION ───────────────────────────
+  function renderPaymentSection(status) {
+    const container = document.getElementById('paymentContent');
+
+    if (status === 'success') {
+      container.innerHTML = `
+        <div class="alert alert-success" style="margin-bottom:24px;">
+          ✅ Payment of <strong>$4,000</strong> has been confirmed.
+          Your 20 registration tokens have been generated and emailed
+          to your registered address.
+        </div>
+        <div class="card">
+          <div style="text-align:center;padding:32px;">
+            <div style="font-size:64px;margin-bottom:16px;">✅</div>
+            <h2 style="font-family:var(--font-display);color:var(--dark);
+                       margin-bottom:8px;">Payment Complete</h2>
+            <p style="color:var(--text-muted);margin-bottom:24px;">
+              Registration is active. Candidates can now register
+              using their tokens.
+            </p>
+            <div style="display:flex;gap:12px;justify-content:center;">
+              <button onclick="showSection('tokens')"
+                      class="btn btn-primary">
+                🔑 View Tokens
+              </button>
+              <button onclick="showSection('candidates')"
+                      class="btn btn-outline">
+                👥 View Candidates
+              </button>
+            </div>
+          </div>
+        </div>`;
+    } else {
+      container.innerHTML = `
+        <div class="card" style="margin-bottom:24px;">
+          <h3 style="font-family:var(--font-display);font-size:22px;
+                     color:var(--dark);margin-bottom:16px;">
+            Registration Payment
+          </h3>
+
+          <div style="display:grid;grid-template-columns:1fr 1fr;
+                      gap:20px;margin-bottom:24px;">
+            <div style="background:var(--lighter-bg);padding:20px;
+                        border-radius:var(--radius);
+                        border:1px solid var(--border);">
+              <div style="font-size:12px;color:var(--text-muted);
+                          font-weight:700;letter-spacing:1px;
+                          margin-bottom:8px;">AMOUNT</div>
+              <div style="font-size:36px;font-weight:700;
+                          color:var(--dark);font-family:var(--font-display);">
+                $4,000
+              </div>
+              <div style="font-size:13px;color:var(--text-muted);">
+                Bulk registration for 20 candidates
+              </div>
+            </div>
+            <div style="background:var(--lighter-bg);padding:20px;
+                        border-radius:var(--radius);
+                        border:1px solid var(--border);">
+              <div style="font-size:12px;color:var(--text-muted);
+                          font-weight:700;letter-spacing:1px;
+                          margin-bottom:8px;">YOU GET</div>
+              <div style="font-size:36px;font-weight:700;
+                          color:var(--primary);
+                          font-family:var(--font-display);">
+                20
+              </div>
+              <div style="font-size:13px;color:var(--text-muted);">
+                Unique registration tokens
+              </div>
+            </div>
+          </div>
+
+          <div class="alert alert-info" style="margin-bottom:24px;">
+            ℹ️ After payment, 20 unique 20-digit tokens will be
+            emailed to your registered address immediately.
+            Distribute one token per candidate.
+          </div>
+
+          <div id="paymentAlert"></div>
+
+          <button onclick="initiatePayment()"
+                  class="btn btn-primary btn-lg"
+                  style="width:100%;">
+            💳 Pay $4,000 via Paystack
+          </button>
+
+          <p style="font-size:13px;color:var(--text-muted);
+                    text-align:center;margin-top:12px;">
+            Secured by Paystack. Payment processed in NGN equivalent.
+          </p>
+        </div>`;
+    }
+  }
+
+  async function initiatePayment() {
+    const alertEl = document.getElementById('paymentAlert');
+    showLoader(true);
+
+    try {
+      const res = await fetch(`${API}/admin/payment/initiate`, {
+        method: 'POST',
+        headers: {'Authorization': `Bearer ${token}`}
+      });
+      const data = await res.json();
+      showLoader(false);
+
+      if (res.ok && data.payment_url) {
+        window.location.href = data.payment_url;
+      } else {
+        alertEl.innerHTML = `<div class="alert alert-error">
+          ${data.error || 'Payment initiation failed.'}</div>`;
+      }
+    } catch (err) {
+      showLoader(false);
+      alertEl.innerHTML = `<div class="alert alert-error">
+        Could not connect to server.</div>`;
+    }
+  }
+
+  // ── LOAD TOKENS ───────────────────────────────
+  async function loadTokens() {
+    try {
+      const res = await fetch(`${API}/admin/tokens`, {
+        headers: {'Authorization': `Bearer ${token}`}
+      });
+      const data = await res.json();
+      renderTokens(data);
+    } catch (err) {
+      console.error('Tokens error:', err);
+    }
+  }
+
+  function renderTokens(data) {
+    const container = document.getElementById('tokensContent');
+
+    if (!data.tokens || data.tokens.length === 0) {
+      container.innerHTML = `
+        <div class="card" style="text-align:center;padding:48px;">
+          <div style="font-size:48px;margin-bottom:16px;">🔒</div>
+          <h3 style="color:var(--dark);margin-bottom:8px;">
+            No Tokens Yet
+          </h3>
+          <p style="color:var(--text-muted);margin-bottom:24px;">
+            Complete payment to receive your 20 registration tokens.
+          </p>
+          <button onclick="showSection('payment')"
+                  class="btn btn-primary">
+            💳 Make Payment
+          </button>
+        </div>`;
+      return;
+    }
+
+    const summary = `
+      <div style="display:flex;gap:16px;margin-bottom:20px;">
+        <div class="stat-card" style="flex:1;">
+          <div class="stat-label">Total</div>
+          <div class="stat-value">${data.total}</div>
+        </div>
+        <div class="stat-card" style="flex:1;">
+          <div class="stat-label">Used</div>
+          <div class="stat-value" style="color:#16a34a;">
+            ${data.used}
+          </div>
+        </div>
+        <div class="stat-card" style="flex:1;">
+          <div class="stat-label">Available</div>
+          <div class="stat-value" style="color:var(--primary);">
+            ${data.available}
+          </div>
+        </div>
+      </div>`;
+
+    const rows = data.tokens.map((t, i) => `
+      <tr>
+        <td>${i + 1}</td>
+        <td>
+          <span style="font-family:'Courier New',monospace;
+                       font-size:14px;letter-spacing:2px;
+                       color:var(--dark);">${t.token}</span>
+        </td>
+        <td>
+          <span class="badge ${t.is_used ? 'badge-used' : 'badge-active'}">
+            ${t.is_used ? 'USED' : 'AVAILABLE'}
+          </span>
+        </td>
+        <td style="font-size:13px;color:var(--text-muted);">
+          ${t.is_used ? '✅ Registered' : '—'}
+        </td>
+      </tr>`).join('');
+
+    container.innerHTML = summary + `
+      <div class="card">
+        <div style="display:flex;justify-content:space-between;
+                    align-items:center;margin-bottom:16px;">
+          <h3 style="font-family:var(--font-display);color:var(--dark);">
+            All Tokens
+          </h3>
+          <button onclick="copyAllTokens()"
+                  class="btn btn-outline btn-sm">
+            📋 Copy All Available
+          </button>
+        </div>
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Token</th>
+              <th>Status</th>
+              <th>Note</th>
+            </tr>
+          </thead>
+          <tbody>${rows}</tbody>
+        </table>
+      </div>`;
+  }
+
+  function copyAllTokens() {
+    const rows = document.querySelectorAll('.data-table tbody tr');
+    const available = [];
+    rows.forEach((row, i) => {
+      const status = row.querySelector('.badge').textContent.trim();
+      if (status === 'AVAILABLE') {
+        const tok = row.querySelectorAll('td')[1]
+          .textContent.trim();
+        available.push(`${available.length + 1}. ${tok}`);
+      }
+    });
+    if (available.length > 0) {
+      navigator.clipboard.writeText(available.join('\n'));
+      alert(`Copied ${available.length} available tokens.`);
+    } else {
+      alert('No available tokens to copy.');
+    }
+  }
+
+  // ── LOAD CANDIDATES ───────────────────────────
+  async function loadCandidates() {
+    try {
+      const res = await fetch(`${API}/admin/candidates`, {
+        headers: {'Authorization': `Bearer ${token}`}
+      });
+      const data = await res.json();
+      renderCandidates(data);
+    } catch (err) {
+      console.error('Candidates error:', err);
+    }
+  }
+
+  function renderCandidates(data) {
+    const container = document.getElementById('candidatesContent');
+
+    if (!data.candidates || data.candidates.length === 0) {
+      container.innerHTML = `
+        <div class="card" style="text-align:center;padding:48px;">
+          <div style="font-size:48px;margin-bottom:16px;">👥</div>
+          <h3 style="color:var(--dark);margin-bottom:8px;">
+            No Candidates Yet
+          </h3>
+          <p style="color:var(--text-muted);">
+            Candidates will appear here once they register
+            using their tokens.
+          </p>
+        </div>`;
+      return;
+    }
+
+    const rows = data.candidates.map((c, i) => `
+      <tr>
+        <td>${i + 1}</td>
+        <td style="font-weight:600;color:var(--dark);">
+          ${c.full_name}
+        </td>
+        <td>
+          <span style="font-family:'Courier New',monospace;
+                       font-size:12px;letter-spacing:1px;">
+            ${c.exam_number}
+          </span>
+        </td>
+        <td>${c.username}</td>
+        <td>${c.email}</td>
+        <td>
+          <span class="badge ${c.is_verified
+            ? 'badge-pass' : 'badge-pending'}">
+            ${c.is_verified ? 'VERIFIED' : 'PENDING'}
+          </span>
+        </td>
+      </tr>`).join('');
+
+    container.innerHTML = `
+      <div style="display:flex;justify-content:space-between;
+                  align-items:center;margin-bottom:16px;">
+        <p style="color:var(--text-muted);font-size:14px;">
+          ${data.total} candidate(s) registered
+        </p>
+      </div>
+      <div class="card">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Full Name</th>
+              <th>Exam Number</th>
+              <th>Username</th>
+              <th>Email</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody>${rows}</tbody>
+        </table>
+      </div>`;
+  }
+
+  // ── DOWNLOAD RESULTS ──────────────────────────
+  async function downloadResults() {
+    try {
+      showLoader(true);
+      const res = await fetch(`${API}/admin/results/download`, {
+        headers: {'Authorization': `Bearer ${token}`}
+      });
+      showLoader(false);
+
+      if (res.ok) {
+        const blob = await res.blob();
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `CUTEN_${schoolData.school
+          ? schoolData.school.short_name : 'School'}_Results_2026.xlsx`;
+        a.click();
+        URL.revokeObjectURL(url);
+      } else {
+        alert('Results not yet available for download.');
+      }
+    } catch (err) {
+      showLoader(false);
+      alert('Download failed. Please try again.');
+    }
+  }
+
+  // ── SECTION NAVIGATION ────────────────────────
+  function showSection(name) {
+    ['overview','payment','tokens','candidates','results']
+      .forEach(s => {
+        document.getElementById(`section-${s}`).style.display =
+          s === name ? 'block' : 'none';
+      });
+
+    document.querySelectorAll('.sidebar-nav-item').forEach(el => {
+      el.classList.remove('active');
+    });
+
+    const map = {
+      overview:0, payment:1, tokens:2,
+      candidates:3, results:4
+    };
+    const items = document.querySelectorAll('.sidebar-nav-item');
+    if (items[map[name]]) items[map[name]].classList.add('active');
+  }
+
+  // ── HELPERS ───────────────────────────────────
+  function showLoader(show) {
+    document.getElementById('loader').classList.toggle('show', show);
+  }
+
+  function logout() {
+    localStorage.removeItem('cuten_admin_token');
+    localStorage.removeItem('cuten_admin');
+    window.location.href = 'admin-login.html';
+  }
+</script>
+
+</body>
+</html>

@@ -1,0 +1,808 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Exam Format — CUTEN Portal</title>
+  <link rel="stylesheet" href="../css/global.css">
+  <style>
+    .format-card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 36px;
+      box-shadow: var(--shadow-sm);
+      transition: var(--transition);
+      position: relative;
+      overflow: hidden;
+    }
+    .format-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 4px;
+    }
+    .format-card.cbt::before { background: var(--primary); }
+    .format-card.theory::before { background: #7c3aed; }
+    .format-card.defense::before { background: #e67e22; }
+
+    .format-icon {
+      width: 64px; height: 64px;
+      border-radius: var(--radius-lg);
+      display: flex; align-items: center;
+      justify-content: center;
+      font-size: 28px;
+      margin-bottom: 20px;
+    }
+    .format-icon.cbt { background: #eff6ff; }
+    .format-icon.theory { background: #f5f3ff; }
+    .format-icon.defense { background: #fff7ed; }
+
+    .process-step {
+      display: flex;
+      gap: 20px;
+      align-items: flex-start;
+      margin-bottom: 28px;
+    }
+    .process-num {
+      width: 40px; height: 40px;
+      border-radius: 50%;
+      background: var(--dark);
+      color: white;
+      display: flex; align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 16px;
+      flex-shrink: 0;
+    }
+    .process-line {
+      width: 2px;
+      background: var(--border);
+      flex: 1;
+      margin: 40px auto 0;
+      min-height: 40px;
+    }
+    .tag {
+      display: inline-block;
+      padding: 4px 12px;
+      border-radius: 20px;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      margin: 3px;
+    }
+    .tag-blue { background: #eff6ff; color: var(--primary); }
+    .tag-purple { background: #f5f3ff; color: #7c3aed; }
+    .tag-orange { background: #fff7ed; color: #e67e22; }
+    .tag-green { background: #f0fdf4; color: #16a34a; }
+    .tag-red { background: #fef2f2; color: #dc2626; }
+
+    .examiner-card {
+      background: var(--dark);
+      color: white;
+      border-radius: var(--radius-lg);
+      padding: 32px;
+      position: relative;
+      overflow: hidden;
+    }
+    .examiner-card::before {
+      content: '';
+      position: absolute;
+      right: -60px; top: -60px;
+      width: 200px; height: 200px;
+      border-radius: 50%;
+      border: 40px solid rgba(54,152,246,0.15);
+    }
+
+    .grading-bar {
+      height: 8px;
+      border-radius: 4px;
+      background: var(--border);
+      margin: 8px 0 16px;
+      overflow: hidden;
+    }
+    .grading-fill {
+      height: 100%;
+      border-radius: 4px;
+      transition: width 1s ease;
+    }
+  </style>
+</head>
+<body>
+
+<!-- ── UTILITY BAR ──────────────────────────── -->
+<div class="utility-bar">
+  <div class="container">
+    <a href="../updates.html">CUTEN Updates &amp; Research</a>
+    <a href="../about.html">About CUTEN</a>
+    <a href="../updates.html">Announcements</a>
+    <a href="../contact.html">Contact Us</a>
+    <a href="login.html">Candidate Login</a>
+  </div>
+</div>
+
+<!-- ── MAIN NAV ──────────────────────────────── -->
+<nav class="main-nav">
+  <div class="nav-inner">
+    <a href="../index.html" class="nav-logo">
+      <img src="../images/cutenlogo.jpg" alt="CUTEN Logo"
+           style="height:44px;width:auto;object-fit:contain;">
+      <div class="nav-logo-text">
+        <span class="nav-logo-sub">Countries Universities Technical<br>
+        Examination of Nations</span>
+      </div>
+    </a>
+    <div class="nav-links">
+      <div class="nav-item">
+        <a href="../index.html" class="nav-link active">Step Exams</a>
+      </div>
+      <div class="nav-item">
+        <a href="../about.html" class="nav-link">About</a>
+      </div>
+      <div class="nav-item">
+        <a href="../updates.html" class="nav-link">Updates</a>
+      </div>
+      <div class="nav-item">
+        <a href="../contact.html" class="nav-link">Contact</a>
+      </div>
+    </div>
+    <div class="nav-right">
+      <a href="login.html" class="btn btn-outline btn-sm">Login</a>
+      <a href="register.html" class="nav-apply-btn">Apply for Exams</a>
+    </div>
+  </div>
+</nav>
+
+<!-- ── PAGE HERO ──────────────────────────────── -->
+<section class="page-hero">
+  <div class="container">
+    <div style="max-width:700px;">
+      <div style="font-size:11px;font-weight:700;letter-spacing:2px;
+                  text-transform:uppercase;color:rgba(54,152,246,0.8);
+                  margin-bottom:12px;">EXAM DAY INFORMATION</div>
+      <h1 class="page-hero-title">TEPEN Examination Format</h1>
+      <p class="page-hero-sub">
+        The CUTEN TEPEN examination uses a hybrid three-mode format —
+        Computer Based Testing, Digital Pen Theory, and Virtual Defense —
+        each assessed by both AI systems and certified human examiners.
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- ── QUICK OVERVIEW ─────────────────────────── -->
+<section style="background:var(--lighter-bg);padding:40px 0;
+                border-bottom:1px solid var(--border);">
+  <div class="container">
+    <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:20px;">
+      <div style="text-align:center;padding:20px;">
+        <div style="font-size:36px;margin-bottom:8px;">💻</div>
+        <div style="font-weight:700;color:var(--dark);margin-bottom:4px;">
+          CBT
+        </div>
+        <div style="font-size:13px;color:var(--text-muted);">
+          Computer Based Testing for MCQs
+        </div>
+      </div>
+      <div style="text-align:center;padding:20px;">
+        <div style="font-size:36px;margin-bottom:8px;">✍️</div>
+        <div style="font-weight:700;color:var(--dark);margin-bottom:4px;">
+          Digital Pen
+        </div>
+        <div style="font-size:13px;color:var(--text-muted);">
+          Theory written on pad, live on screen
+        </div>
+      </div>
+      <div style="text-align:center;padding:20px;">
+        <div style="font-size:36px;margin-bottom:8px;">🌐</div>
+        <div style="font-weight:700;color:var(--dark);margin-bottom:4px;">
+          Virtual Defense
+        </div>
+        <div style="font-size:13px;color:var(--text-muted);">
+          Project submission and live defense
+        </div>
+      </div>
+      <div style="text-align:center;padding:20px;">
+        <div style="font-size:36px;margin-bottom:8px;">🤖</div>
+        <div style="font-weight:700;color:var(--dark);margin-bottom:4px;">
+          AI + Human
+        </div>
+        <div style="font-size:13px;color:var(--text-muted);">
+          Dual grading for all components
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── THREE FORMAT CARDS ─────────────────────── -->
+<section class="section" style="background:var(--white);">
+  <div class="container">
+    <div class="section-label">EXAMINATION MODES</div>
+    <h2 class="section-title">Three Modes. One Final Score.</h2>
+    <p class="section-subtitle">
+      Every TEPEN paper uses all three examination modes.
+      Your final score is a composite of all components,
+      weighted and averaged across 10 iterations.
+    </p>
+
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);
+                gap:24px;margin-top:48px;">
+
+      <!-- CBT -->
+      <div class="format-card cbt">
+        <div class="format-icon cbt">💻</div>
+        <h3 style="font-family:var(--font-display);font-size:22px;
+                   color:var(--dark);margin-bottom:8px;">
+          Mode 1 — CBT
+        </h3>
+        <div style="font-size:12px;font-weight:700;letter-spacing:1px;
+                    color:var(--primary);margin-bottom:16px;">
+          COMPUTER BASED TESTING
+        </div>
+        <p style="font-size:14px;color:var(--text-muted);
+                  line-height:1.8;margin-bottom:20px;">
+          Multiple Choice Questions delivered via secure computer
+          terminals at each TUNI examination centre. Each candidate
+          has an individual workstation. Questions are randomized
+          per candidate — no two candidates see the same sequence.
+        </p>
+
+        <div style="border-top:1px solid var(--border);padding-top:16px;">
+          <div style="font-size:12px;font-weight:700;color:var(--dark);
+                      margin-bottom:10px;">DETAILS</div>
+          <div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:16px;">
+            <span class="tag tag-blue">Randomized questions</span>
+            <span class="tag tag-blue">Individual terminals</span>
+            <span class="tag tag-blue">Auto-submitted</span>
+            <span class="tag tag-blue">No paper allowed</span>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:8px;">
+            <div style="display:flex;justify-content:space-between;
+                        font-size:13px;">
+              <span style="color:var(--text-muted);">UESA 601</span>
+              <strong>40 MCQs — 40 marks</strong>
+            </div>
+            <div style="display:flex;justify-content:space-between;
+                        font-size:13px;">
+              <span style="color:var(--text-muted);">NIEE 602</span>
+              <strong>30 MCQs — 30 marks</strong>
+            </div>
+            <div style="display:flex;justify-content:space-between;
+                        font-size:13px;">
+              <span style="color:var(--text-muted);">ENGD 603</span>
+              <strong>20 MCQs — 20 marks</strong>
+            </div>
+          </div>
+        </div>
+
+        <div style="margin-top:16px;padding:12px;background:#eff6ff;
+                    border-radius:var(--radius);font-size:13px;
+                    color:var(--primary);">
+          🤖 Graded: <strong>Automated AI instantly on submission</strong>
+        </div>
+      </div>
+
+      <!-- Digital Pen Theory -->
+      <div class="format-card theory">
+        <div class="format-icon theory">✍️</div>
+        <h3 style="font-family:var(--font-display);font-size:22px;
+                   color:var(--dark);margin-bottom:8px;">
+          Mode 2 — Digital Pen
+        </h3>
+        <div style="font-size:12px;font-weight:700;letter-spacing:1px;
+                    color:#7c3aed;margin-bottom:16px;">
+          THEORY & STRUCTURED PROBLEMS
+        </div>
+        <p style="font-size:14px;color:var(--text-muted);
+                  line-height:1.8;margin-bottom:20px;">
+          Each candidate is provided a CUTEN digital writing pad and
+          stylus. Everything written on the pad appears live on the
+          candidate's monitor and is simultaneously transmitted to
+          the CUTEN grading system in real time.
+        </p>
+
+        <div style="border-top:1px solid var(--border);padding-top:16px;">
+          <div style="font-size:12px;font-weight:700;color:var(--dark);
+                      margin-bottom:10px;">DETAILS</div>
+          <div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:16px;">
+            <span class="tag tag-purple">Digital writing pad</span>
+            <span class="tag tag-purple">Live transmission</span>
+            <span class="tag tag-purple">Appears on monitor</span>
+            <span class="tag tag-purple">Auto-saved</span>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:8px;">
+            <div style="display:flex;justify-content:space-between;
+                        font-size:13px;">
+              <span style="color:var(--text-muted);">UESA 601</span>
+              <strong>4 problems — 40 marks</strong>
+            </div>
+            <div style="display:flex;justify-content:space-between;
+                        font-size:13px;">
+              <span style="color:var(--text-muted);">NIEE 602</span>
+              <strong>3 case studies — 45 marks</strong>
+            </div>
+            <div style="display:flex;justify-content:space-between;
+                        font-size:13px;">
+              <span style="color:var(--text-muted);">ENGD 603</span>
+              <strong>2 essays — 30 marks</strong>
+            </div>
+          </div>
+        </div>
+
+        <div style="margin-top:16px;padding:12px;background:#f5f3ff;
+                    border-radius:var(--radius);font-size:13px;
+                    color:#7c3aed;">
+          🤖👨‍⚖️ Graded: <strong>AI analysis + Human examiner review</strong>
+        </div>
+      </div>
+
+      <!-- Virtual Defense -->
+      <div class="format-card defense">
+        <div class="format-icon defense">🌐</div>
+        <h3 style="font-family:var(--font-display);font-size:22px;
+                   color:var(--dark);margin-bottom:8px;">
+          Mode 3 — Virtual Defense
+        </h3>
+        <div style="font-size:12px;font-weight:700;letter-spacing:1px;
+                    color:#e67e22;margin-bottom:16px;">
+          PROJECT SUBMISSION & DEFENSE
+        </div>
+        <p style="font-size:14px;color:var(--text-muted);
+                  line-height:1.8;margin-bottom:20px;">
+          Exclusive to ENGD 603. Candidates submit a national
+          development project and defend it virtually before a
+          panel of CUTEN examiners and UN observers. The defense
+          is conducted live via secure video conferencing.
+        </p>
+
+        <div style="border-top:1px solid var(--border);padding-top:16px;">
+          <div style="font-size:12px;font-weight:700;color:var(--dark);
+                      margin-bottom:10px;">DETAILS</div>
+          <div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:16px;">
+            <span class="tag tag-orange">ENGD 603 only</span>
+            <span class="tag tag-orange">Virtual platform</span>
+            <span class="tag tag-orange">Live panel</span>
+            <span class="tag tag-orange">UN observers</span>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:8px;">
+            <div style="display:flex;justify-content:space-between;
+                        font-size:13px;">
+              <span style="color:var(--text-muted);">Project submission</span>
+              <strong>Pre-exam</strong>
+            </div>
+            <div style="display:flex;justify-content:space-between;
+                        font-size:13px;">
+              <span style="color:var(--text-muted);">Defense duration</span>
+              <strong>30–45 minutes</strong>
+            </div>
+            <div style="display:flex;justify-content:space-between;
+                        font-size:13px;">
+              <span style="color:var(--text-muted);">ENGD 603 capstone</span>
+              <strong>50 marks</strong>
+            </div>
+          </div>
+        </div>
+
+        <div style="margin-top:16px;padding:12px;background:#fff7ed;
+                    border-radius:var(--radius);font-size:13px;
+                    color:#e67e22;">
+          🤖👨‍⚖️ Graded: <strong>AI scoring + UN examiner panel</strong>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ── GRADING BREAKDOWN ───────────────────────── -->
+<section class="section section-light">
+  <div class="container">
+    <div class="section-label">GRADING SYSTEM</div>
+    <h2 class="section-title">AI + Human Dual Grading</h2>
+    <p class="section-subtitle">
+      Every component is assessed by both AI systems and certified
+      CUTEN human examiners. The final score is a weighted composite
+      averaged across 10 scoring iterations.
+    </p>
+
+    <div style="display:grid;grid-template-columns:1fr 1fr;
+                gap:40px;margin-top:48px;align-items:start;">
+
+      <div>
+        <h3 style="font-family:var(--font-display);color:var(--dark);
+                   margin-bottom:24px;">Score Composition per Paper</h3>
+
+        <div style="margin-bottom:20px;">
+          <div style="display:flex;justify-content:space-between;
+                      margin-bottom:6px;">
+            <span style="font-size:14px;font-weight:700;color:var(--dark);">
+              MCQ (CBT)
+            </span>
+            <span style="font-size:14px;color:var(--primary);
+                         font-weight:700;">Automated</span>
+          </div>
+          <div class="grading-bar">
+            <div class="grading-fill"
+                 style="width:40%;background:var(--primary);"></div>
+          </div>
+          <div style="font-size:12px;color:var(--text-muted);">
+            Instant AI grading — no human review needed
+          </div>
+        </div>
+
+        <div style="margin-bottom:20px;">
+          <div style="display:flex;justify-content:space-between;
+                      margin-bottom:6px;">
+            <span style="font-size:14px;font-weight:700;color:var(--dark);">
+              Theory / Structured Problems
+            </span>
+            <span style="font-size:14px;color:#7c3aed;font-weight:700;">
+              AI + Human
+            </span>
+          </div>
+          <div class="grading-bar">
+            <div class="grading-fill"
+                 style="width:45%;background:#7c3aed;"></div>
+          </div>
+          <div style="font-size:12px;color:var(--text-muted);">
+            AI scores first, human examiner reviews and confirms
+          </div>
+        </div>
+
+        <div style="margin-bottom:20px;">
+          <div style="display:flex;justify-content:space-between;
+                      margin-bottom:6px;">
+            <span style="font-size:14px;font-weight:700;color:var(--dark);">
+              Capstone Defense (ENGD 603)
+            </span>
+            <span style="font-size:14px;color:#e67e22;font-weight:700;">
+              Panel + AI
+            </span>
+          </div>
+          <div class="grading-bar">
+            <div class="grading-fill"
+                 style="width:50%;background:#e67e22;"></div>
+          </div>
+          <div style="font-size:12px;color:var(--text-muted);">
+            UN examiner panel primary, AI assists with consistency
+          </div>
+        </div>
+
+        <div style="background:var(--white);border:1px solid var(--border);
+                    border-radius:var(--radius-lg);padding:20px;
+                    margin-top:24px;">
+          <div style="font-size:13px;font-weight:700;color:var(--dark);
+                      margin-bottom:12px;">10-Iteration Scoring Engine</div>
+          <p style="font-size:13px;color:var(--text-muted);line-height:1.7;">
+            Every score passes through 10 weighted iterations —
+            each representing a different component of the exam.
+            The iterations are averaged to produce one final score.
+            No candidate sees the individual iteration scores.
+            Only the final number per course is released.
+          </p>
+        </div>
+      </div>
+
+      <div>
+        <h3 style="font-family:var(--font-display);color:var(--dark);
+                   margin-bottom:24px;">Grading Timeline</h3>
+
+        <div class="process-step">
+          <div>
+            <div class="process-num">1</div>
+          </div>
+          <div>
+            <div style="font-weight:700;color:var(--dark);margin-bottom:4px;">
+              Exam Closes
+            </div>
+            <p style="font-size:14px;color:var(--text-muted);line-height:1.6;">
+              CBT system auto-submits all candidate answers at
+              end of exam time. Digital pen submissions are
+              finalized and locked.
+            </p>
+          </div>
+        </div>
+
+        <div class="process-step">
+          <div>
+            <div class="process-num">2</div>
+          </div>
+          <div>
+            <div style="font-weight:700;color:var(--dark);margin-bottom:4px;">
+              AI Scoring Runs
+            </div>
+            <p style="font-size:14px;color:var(--text-muted);line-height:1.6;">
+              AI system scores all MCQs instantly. Theory and
+              essay components are analyzed for content,
+              accuracy and engineering precision.
+            </p>
+          </div>
+        </div>
+
+        <div class="process-step">
+          <div>
+            <div class="process-num">3</div>
+          </div>
+          <div>
+            <div style="font-weight:700;color:var(--dark);margin-bottom:4px;">
+              Human Examiner Review
+            </div>
+            <p style="font-size:14px;color:var(--text-muted);line-height:1.6;">
+              CUTEN-posted examiners at each centre review
+              AI scores for theory components. Disputes are
+              escalated to the national board.
+            </p>
+          </div>
+        </div>
+
+        <div class="process-step">
+          <div>
+            <div class="process-num">4</div>
+          </div>
+          <div>
+            <div style="font-weight:700;color:var(--dark);margin-bottom:4px;">
+              10 Iterations — Final Score
+            </div>
+            <p style="font-size:14px;color:var(--text-muted);line-height:1.6;">
+              All components feed into the 10-iteration scoring
+              engine. Average computed. Grade assigned.
+              Result stored — locked until Super Admin releases.
+            </p>
+          </div>
+        </div>
+
+        <div class="process-step">
+          <div>
+            <div class="process-num">5</div>
+          </div>
+          <div>
+            <div style="font-weight:700;color:var(--dark);margin-bottom:4px;">
+              Results Released
+            </div>
+            <p style="font-size:14px;color:var(--text-muted);line-height:1.6;">
+              Super Admin releases Stage 1 (PASS/FAIL) a few
+              days after the last paper. Stage 2 (full breakdown)
+              follows shortly after.
+            </p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── CUTEN EXAMINERS ────────────────────────── -->
+<section class="section" style="background:var(--white);">
+  <div class="container">
+    <div class="section-label">EXAMINATION CENTRES</div>
+    <h2 class="section-title">CUTEN Examiners at All 37 Centres</h2>
+    <p class="section-subtitle">
+      Certified CUTEN examiners are posted to every TUNI university
+      to administer, supervise and grade the TEPEN examination.
+    </p>
+
+    <div class="examiner-card" style="margin-top:40px;">
+      <div style="display:grid;grid-template-columns:1fr 1fr 1fr;
+                  gap:32px;position:relative;z-index:1;">
+        <div>
+          <div style="font-size:32px;margin-bottom:12px;">👨‍⚖️</div>
+          <h4 style="color:white;font-family:var(--font-display);
+                     margin-bottom:8px;font-size:18px;">
+            Posted Examiners
+          </h4>
+          <p style="color:rgba(255,255,255,0.7);font-size:14px;
+                    line-height:1.7;">
+            At least 3 certified CUTEN examiners posted to each
+            of the 37 TUNI examination centres. Examiners are
+            rotated — never posted to their own state university.
+          </p>
+        </div>
+        <div>
+          <div style="font-size:32px;margin-bottom:12px;">🔐</div>
+          <h4 style="color:white;font-family:var(--font-display);
+                     margin-bottom:8px;font-size:18px;">
+            Secure Administration
+          </h4>
+          <p style="color:rgba(255,255,255,0.7);font-size:14px;
+                    line-height:1.7;">
+            Examiners hold sealed question materials until
+            exactly 9:00 AM on exam day. All materials are
+            encrypted and released via secure CUTEN admin portal.
+          </p>
+        </div>
+        <div>
+          <div style="font-size:32px;margin-bottom:12px;">📡</div>
+          <h4 style="color:white;font-family:var(--font-display);
+                     margin-bottom:8px;font-size:18px;">
+            Live National Oversight
+          </h4>
+          <p style="color:rgba(255,255,255,0.7);font-size:14px;
+                    line-height:1.7;">
+            The CUTEN Super Admin monitors all 37 centres
+            simultaneously via the national dashboard.
+            Any irregularity triggers immediate escalation.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Exam Day Rules -->
+    <div style="margin-top:40px;">
+      <h3 style="font-family:var(--font-display);color:var(--dark);
+                 margin-bottom:24px;">Exam Day Rules</h3>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;">
+        <div style="display:flex;gap:12px;align-items:flex-start;
+                    padding:16px;background:var(--lighter-bg);
+                    border-radius:var(--radius);
+                    border:1px solid var(--border);">
+          <span style="color:#16a34a;font-size:18px;flex-shrink:0;">✅</span>
+          <div>
+            <div style="font-weight:700;color:var(--dark);
+                        font-size:14px;margin-bottom:2px;">
+              Arrive 30 minutes early
+            </div>
+            <div style="font-size:13px;color:var(--text-muted);">
+              Candidates must be seated and verified before 9:00 AM
+            </div>
+          </div>
+        </div>
+        <div style="display:flex;gap:12px;align-items:flex-start;
+                    padding:16px;background:var(--lighter-bg);
+                    border-radius:var(--radius);
+                    border:1px solid var(--border);">
+          <span style="color:#16a34a;font-size:18px;flex-shrink:0;">✅</span>
+          <div>
+            <div style="font-weight:700;color:var(--dark);
+                        font-size:14px;margin-bottom:2px;">
+              Bring valid ID + Exam Number
+            </div>
+            <div style="font-size:13px;color:var(--text-muted);">
+              National ID or international passport required
+            </div>
+          </div>
+        </div>
+        <div style="display:flex;gap:12px;align-items:flex-start;
+                    padding:16px;background:var(--lighter-bg);
+                    border-radius:var(--radius);
+                    border:1px solid var(--border);">
+          <span style="color:#dc2626;font-size:18px;flex-shrink:0;">❌</span>
+          <div>
+            <div style="font-weight:700;color:var(--dark);
+                        font-size:14px;margin-bottom:2px;">
+              No personal devices
+            </div>
+            <div style="font-size:13px;color:var(--text-muted);">
+              Phones, tablets, smartwatches strictly prohibited
+            </div>
+          </div>
+        </div>
+        <div style="display:flex;gap:12px;align-items:flex-start;
+                    padding:16px;background:var(--lighter-bg);
+                    border-radius:var(--radius);
+                    border:1px solid var(--border);">
+          <span style="color:#dc2626;font-size:18px;flex-shrink:0;">❌</span>
+          <div>
+            <div style="font-weight:700;color:var(--dark);
+                        font-size:14px;margin-bottom:2px;">
+              No paper or notes
+            </div>
+            <div style="font-size:13px;color:var(--text-muted);">
+              All writing is done on CUTEN-provided digital pad only
+            </div>
+          </div>
+        </div>
+        <div style="display:flex;gap:12px;align-items:flex-start;
+                    padding:16px;background:var(--lighter-bg);
+                    border-radius:var(--radius);
+                    border:1px solid var(--border);">
+          <span style="color:#dc2626;font-size:18px;flex-shrink:0;">❌</span>
+          <div>
+            <div style="font-weight:700;color:var(--dark);
+                        font-size:14px;margin-bottom:2px;">
+              No late entry after 9:30 AM
+            </div>
+            <div style="font-size:13px;color:var(--text-muted);">
+              Candidates arriving after 9:30 AM are denied entry
+            </div>
+          </div>
+        </div>
+        <div style="display:flex;gap:12px;align-items:flex-start;
+                    padding:16px;background:var(--lighter-bg);
+                    border-radius:var(--radius);
+                    border:1px solid var(--border);">
+          <span style="color:#16a34a;font-size:18px;flex-shrink:0;">✅</span>
+          <div>
+            <div style="font-weight:700;color:var(--dark);
+                        font-size:14px;margin-bottom:2px;">
+              CUTEN digital pen provided
+            </div>
+            <div style="font-size:13px;color:var(--text-muted);">
+              All writing equipment supplied by CUTEN — nothing personal
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── CTA ───────────────────────────────────── -->
+<section style="background:var(--primary);padding:60px 0;">
+  <div class="container" style="text-align:center;">
+    <h2 style="font-family:var(--font-display);font-size:32px;
+               color:white;margin-bottom:12px;">
+      Ready to Register for TEPEN?
+    </h2>
+    <p style="color:rgba(255,255,255,0.8);margin-bottom:28px;">
+      Contact your TUNI Administrator for your registration token.
+    </p>
+    <div style="display:flex;gap:16px;justify-content:center;flex-wrap:wrap;">
+      <a href="register.html"
+         class="btn btn-lg"
+         style="background:white;color:var(--primary);">
+        Register with Token
+      </a>
+      <a href="timetable.html"
+         class="btn btn-lg btn-outline"
+         style="border-color:white;color:white;">
+        View Full Timetable
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ── FOOTER ─────────────────────────────────── -->
+<footer>
+  <div class="footer-main">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-logo-col">
+          <div class="footer-logo-name">CUTEN®</div>
+          <div class="footer-logo-sub">Countries Universities Technical
+          Examination of Nations</div>
+        </div>
+        <div class="footer-col">
+          <div class="footer-col-title">Exams</div>
+          <a href="timetable.html">Timetable</a>
+          <a href="exam-format.html">Exam Format</a>
+          <a href="bulletin.html">Bulletin</a>
+        </div>
+        <div class="footer-col">
+          <div class="footer-col-title">Scores</div>
+          <a href="scoring.html">How Scoring Works</a>
+          <a href="login.html">Results Portal</a>
+        </div>
+        <div class="footer-col">
+          <div class="footer-col-title">Resources</div>
+          <a href="faq.html">Common Questions</a>
+          <a href="../contact.html">Contact</a>
+        </div>
+        <div class="footer-col">
+          <div class="footer-col-title">Partners</div>
+          <a href="#">United Nations</a>
+          <a href="#">UN-TE Registry</a>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="container">
+    <div class="footer-bottom">
+      <div class="footer-bottom-links">
+        <a href="#">Privacy</a>
+        <a href="#">Terms</a>
+      </div>
+      <div class="footer-bottom-text">
+        Copyright &copy; 2026 CUTEN. All rights reserved.
+        A United Nations Special Engineering Program Initiative.
+      </div>
+      <div class="footer-social">
+        <a href="#">f</a><a href="#">𝕏</a><a href="#">in</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
