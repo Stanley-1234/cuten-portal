@@ -30,4 +30,4 @@ Thumbs.db
 *.log
 
 # Alembic
-alembic/versions/
+alembic/versions/.env

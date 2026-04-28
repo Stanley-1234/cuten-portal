@@ -414,6 +414,7 @@
 
         // Store credentials
         localStorage.setItem('cuten_admin_token', data.access_token);
+        localStorage.setItem('cuten_admin_pass', password);
         localStorage.setItem('cuten_admin', JSON.stringify(data.admin));
 
         alertEl.innerHTML = `<div class="alert alert-success">

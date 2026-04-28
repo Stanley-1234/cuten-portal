@@ -2,6 +2,7 @@ import sys
 import os
 sys.path.insert(0, os.path.abspath(os.path.dirname(__file__)))
 
+from backend.models.payment import Payment
 from backend.app import create_app, db
 from backend.models.school import School
 from backend.models.admin import Admin
@@ -11,6 +12,7 @@ from backend.models.timetable import Timetable
 import random
 import string
 from datetime import date, time
+from datetime import datetime
 
 app = create_app()
 
@@ -223,14 +225,38 @@ def seed():
             existing_usernames.add(admin_username)
 
             # Skip seeding candidates for TUNIPORT (live school)
+           # TUNIPORT — live school, no seeding
             if school_data["is_live"]:
                 print(f"   🔴 {school_data['short_name']} — LIVE school, skipping candidate seed")
                 continue
 
-            # Generate 20 candidates for seeded schools
-            slots = random.sample(range(1, 21), 20)
+            # ── Seeded schools — mark as paid + generate tokens ──
+            payment = Payment(
+                school_id=school.id,
+                paystack_reference=f"SEEDED_REF_{school_data['code']}",
+                amount=400000,
+                status='success',
+                paid_at=datetime.utcnow()
+            )
+            db.session.add(payment)
+            db.session.flush()
 
-            for slot in slots:
+            # Generate 20 tokens (pre-used)
+            token_list = []
+            for _ in range(20):
+                tok_str = generate_token()
+                tok = Token(
+                    token=tok_str,
+                    school_id=school.id,
+                    is_used=True
+                )
+                db.session.add(tok)
+                db.session.flush()
+                token_list.append(tok)
+
+            # Generate 20 candidates
+            slots = random.sample(range(1, 21), 20)
+            for i, slot in enumerate(slots):
                 full_name = generate_unique_name()
                 username = generate_username(full_name, existing_usernames)
                 exam_number = generate_exam_number(school_data["code"], slot)
@@ -243,14 +269,16 @@ def seed():
                     phone=None,
                     exam_number=exam_number,
                     school_id=school.id,
-                    token_id=None,
+                    token_id=token_list[i].id,
                     slot=slot,
                     is_verified=True,
                     is_seeded=True
                 )
                 db.session.add(candidate)
+                db.session.flush()
+                token_list[i].used_by = candidate.id
 
-            print(f"   ✅ {school_data['short_name']} ({school_data['state']}) — 20 candidates seeded")
+            print(f"   ✅ {school_data['short_name']} ({school_data['state']}) — 20 candidates + PAID")
 
         # ── TIMETABLE ─────────────────────────────────
         print("\n📅 Creating exam timetable...")

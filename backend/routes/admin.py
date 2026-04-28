@@ -1,5 +1,6 @@
 from flask import Blueprint, jsonify, request, send_file
 from flask_jwt_extended import jwt_required, get_jwt_identity, get_jwt
+from flask_cors import cross_origin
 from backend.app import db
 from backend.models.admin import Admin
 from backend.models.school import School
@@ -60,6 +61,7 @@ def get_school():
 # ── INITIATE PAYMENT ──────────────────────────────────────────
 @admin_bp.route('/payment/initiate', methods=['POST'])
 @jwt_required()
+@cross_origin()
 @require_tuni_admin
 def initiate_payment():
     claims = get_jwt()
@@ -69,24 +71,34 @@ def initiate_payment():
     school = School.query.get(school_id)
     admin = Admin.query.get(admin_id)
 
-    if not school or not school.is_live:
-        return jsonify({'error': 'Payment only available for live schools'}), 400
+    #if not school or not school.is_live:
+        #return jsonify({'error': 'Payment only available for live schools'}), 400
 
-    # Check if already paid
+    # Check if already successfully paid
     existing = Payment.query.filter_by(
         school_id=school_id, status='success'
     ).first()
     if existing:
         return jsonify({'error': 'Payment already completed for this school'}), 400
 
-    # Initiate Paystack payment
+    # Delete any old pending payments to start fresh
+    old_pending = Payment.query.filter_by(
+        school_id=school_id, status='pending'
+    ).all()
+    for old in old_pending:
+        db.session.delete(old)
+    db.session.commit()
+
     paystack_secret = os.getenv('PAYSTACK_SECRET_KEY')
-    amount = 40000000  # NGN in kobo (400,000 NGN = $4,000 equivalent)
+    amount = 40000000  # kobo
 
     headers = {
         'Authorization': f'Bearer {paystack_secret}',
         'Content-Type': 'application/json'
     }
+
+    callback_url = "http://127.0.0.1:5500/frontend/payment-success.html"
+
     payload = {
         'email': admin.email,
         'amount': amount,
@@ -96,21 +108,25 @@ def initiate_payment():
             'school_name': school.name,
             'admin_id': admin_id
         },
-        'callback_url': f"{os.getenv('BASE_URL')}/api/webhook/paystack"
+        'callback_url': callback_url
     }
 
     try:
         response = http_requests.post(
-            'https://api.paystack.co/transaction/initialize',
-            json=payload, headers=headers
-        )
+        'https://api.paystack.co/transaction/initialize',
+        json=payload,
+        headers=headers,
+        timeout=15  # ← add this
+    )
         data = response.json()
 
         if data.get('status'):
-            # Save pending payment
+            reference = data['data']['reference']
+
+            # Save new pending payment
             payment = Payment(
                 school_id=school_id,
-                paystack_reference=data['data']['reference'],
+                paystack_reference=reference,
                 amount=400000,
                 status='pending'
             )
@@ -119,15 +135,130 @@ def initiate_payment():
 
             return jsonify({
                 'payment_url': data['data']['authorization_url'],
-                'reference': data['data']['reference']
+                'reference': reference
             }), 200
         else:
-            return jsonify({'error': 'Payment initialization failed'}), 500
+            return jsonify({
+                'error': f"Paystack error: {data.get('message', 'Unknown error')}"
+            }), 500
+
+    except http_requests.exceptions.Timeout:
+        return jsonify({'error': 'Paystack request timed out. Check your internet connection.'}), 500
+    except Exception as e:
+        return jsonify({'error': str(e)}), 500
+# ── VERIFY PAYMENT MANUALLY ───────────────────────────────────
+@admin_bp.route('/payment/verify/<reference>', methods=['GET'])
+@jwt_required()
+@require_tuni_admin
+def verify_payment(reference):
+    import requests as http_requests
+    paystack_secret = os.getenv('PAYSTACK_SECRET_KEY')
+
+    headers = {'Authorization': f'Bearer {paystack_secret}'}
+
+    try:
+        res = http_requests.get(
+            f'https://api.paystack.co/transaction/verify/{reference}',
+            headers=headers
+        )
+        data = res.json()
+
+        if data.get('status') and data['data']['status'] == 'success':
+            claims = get_jwt()
+            school_id = claims.get('school_id')
+
+            # Update payment
+            payment = Payment.query.filter_by(
+                paystack_reference=reference
+            ).first()
+
+            if payment and payment.status != 'success':
+                payment.status = 'success'
+                payment.paid_at = datetime.utcnow()
+                db.session.commit()
+
+            # Generate tokens if not already done
+            existing = Token.query.filter_by(
+                school_id=school_id
+            ).count()
+
+            if existing == 0:
+                from backend.utils.token_utils import generate_registration_token
+                tokens = []
+                generated = set()
+
+                for _ in range(20):
+                    tok = generate_registration_token()
+                    while tok in generated:
+                        tok = generate_registration_token()
+                    generated.add(tok)
+
+                    token = Token(
+                        token=tok,
+                        school_id=school_id,
+                        is_used=False
+                    )
+                    db.session.add(token)
+                    tokens.append(tok)
+
+                db.session.commit()
+
+                # Email tokens to admin
+                try:
+                    from backend.app import mail
+                    from flask_mail import Message
+                    from backend.models.admin import Admin
+                    from backend.models.school import School
+
+                    admin_id = get_jwt_identity()
+                    admin = Admin.query.get(admin_id)
+                    school = School.query.get(school_id)
+
+                    msg = Message(
+                        subject="CUTEN Portal — Your 20 Registration Tokens",
+                        recipients=[admin.email]
+                    )
+                    msg.html = f"""
+                    <div style="font-family:Arial,sans-serif;max-width:600px;margin:0 auto;">
+                        <div style="background:#003d73;padding:30px;text-align:center;">
+                            <h1 style="color:white;margin:0;">CUTEN Portal</h1>
+                        </div>
+                        <div style="padding:30px;">
+                            <h2 style="color:#003d73;">Payment Confirmed — Registration Tokens</h2>
+                            <p>Payment of <strong>$4,000</strong> confirmed for
+                            <strong>{school.name}</strong>.</p>
+                            <p>Here are your 20 candidate registration tokens.
+                            Distribute one token per candidate.</p>
+                            <div style="background:#f2f4f8;padding:20px;
+                                        border-radius:8px;font-family:monospace;
+                                        font-size:14px;line-height:2.2;">
+                                {"<br>".join([f"{i+1}. {t}" for i, t in enumerate(tokens)])}
+                            </div>
+                            <p style="color:#e74c3c;margin-top:20px;">
+                                <strong>⚠️ Keep these tokens confidential.
+                                Each token is single-use.</strong>
+                            </p>
+                        </div>
+                    </div>
+                    """
+                    mail.send(msg)
+                except Exception as e:
+                    print(f"Token email error: {e}")
+
+            return jsonify({
+                'message': 'Payment verified successfully.',
+                'status': 'success',
+                'tokens_generated': existing == 0
+            }), 200
+
+        else:
+            return jsonify({
+                'error': 'Payment not confirmed by Paystack.',
+                'status': data.get('data', {}).get('status', 'unknown')
+            }), 400
 
     except Exception as e:
         return jsonify({'error': str(e)}), 500
-
-
 # ── VIEW TOKENS ───────────────────────────────────────────────
 @admin_bp.route('/tokens', methods=['GET'])
 @jwt_required()

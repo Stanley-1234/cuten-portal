@@ -53,7 +53,7 @@
 
   <!-- Left — Image -->
   <div class="split-image">
-    <img src="../images/register-side.jpg"
+    <img src="../images/engstu.png"
          alt="Engineering students"
          onerror="this.style.background='linear-gradient(135deg,#001f3f,#003d73)'">
     <div class="split-image-overlay">
@@ -158,8 +158,8 @@
           </div>
         </div>
 
-        <button class="btn btn-primary" style="width:100%;margin-top:8px;"
-                onclick="validateToken()">
+        <button type="button" class="btn btn-primary" style="width:100%;margin-top:8px;"
+                onclick="validateToken(event)">
           Validate Token
         </button>
 
@@ -204,7 +204,7 @@
           <div style="position:relative;">
             <input type="password" class="form-input" id="password"
                    placeholder="Create a strong password" id="password">
-            <button onclick="togglePassword('password')"
+            <button type="button" onclick="togglePassword('password')"
                     style="position:absolute;right:12px;top:50%;
                            transform:translateY(-50%);background:none;
                            border:none;cursor:pointer;color:var(--text-muted);
@@ -232,14 +232,14 @@
         </div>
 
         <div style="display:flex;gap:12px;margin-top:8px;">
-          <button class="btn btn-outline" style="flex:1;"
+          <button type="button" class="btn btn-outline" style="flex:1;"
                   onclick="goToStep(1)">
             ← Back
           </button>
-          <button class="btn btn-primary" style="flex:2;"
-                  onclick="submitDetails()">
-            Send OTP →
-          </button>
+          <button type="button" class="btn btn-primary" style="flex:2;"
+            onclick="submitDetails(event)">
+          Send OTP →
+        </button>
         </div>
       </div>
 
@@ -267,15 +267,15 @@
           <div class="form-error" id="otpError"></div>
         </div>
 
-        <button class="btn btn-primary" style="width:100%;margin-top:8px;"
-                onclick="verifyOTP()">
+        <button type="button" class="btn btn-primary" style="width:100%;margin-top:8px;"
+                onclick="verifyOTP(event)">
           Verify &amp; Activate Account
         </button>
 
         <p style="text-align:center;margin-top:16px;font-size:14px;
                   color:var(--text-muted);">
           Didn't receive it?
-          <a href="#" onclick="resendOTP()"
+         <a href="javascript:void(0)" onclick="resendOTP()"
              style="color:var(--primary);font-weight:600;">
             Resend OTP
           </a>
@@ -384,7 +384,8 @@
   }
 
   // ── STEP 1: VALIDATE TOKEN ────────────────────
-  async function validateToken() {
+  async function validateToken(e) {
+  if (e) { e.preventDefault(); e.stopPropagation(); }
     const token = document.getElementById('tokenInput').value.trim().toUpperCase();
     const errorEl = document.getElementById('tokenError');
     const alertEl = document.getElementById('step1Alert');
@@ -432,7 +433,8 @@
   }
 
   // ── STEP 2: SUBMIT DETAILS ────────────────────
-  async function submitDetails() {
+ async function submitDetails(e) {
+  if (e) { e.preventDefault(); e.stopPropagation(); }
     const fullName = document.getElementById('fullName').value.trim();
     const username = document.getElementById('username').value.trim();
     const password = document.getElementById('password').value;
@@ -442,7 +444,8 @@
 
     // Clear errors
     ['fullName','username','password','email'].forEach(f => {
-      document.getElementById(`${f}Error`).classList.remove('show');
+      const el = document.getElementById(`${f}Error`);
+      if (el) el.classList.remove('show');
     });
     alertEl.innerHTML = '';
 
@@ -494,6 +497,7 @@
       showLoader(false);
 
       if (res.ok) {
+        // Save registration data for OTP step
         registrationData = {
           token: validatedToken,
           full_name: fullName,
@@ -502,23 +506,39 @@
           email,
           phone
         };
-        document.getElementById('otpSubtitle').textContent =
-          `We sent a 6-digit OTP to ${email}. Enter it below to activate your account.`;
+
+        // Update OTP subtitle safely
+        const otpSub = document.getElementById('otpSubtitle');
+        if (otpSub) {
+          otpSub.textContent =
+            `We sent a 6-digit OTP to ${email}. ` +
+            `Enter it below to activate your account.`;
+        }
+
+        // Move to step 3
         goToStep(3);
+
+        // Start timer
         startOTPTimer(30 * 60);
-      } else {
-        alertEl.innerHTML = `<div class="alert alert-error">
-          ${data.error || 'Something went wrong. Please try again.'}</div>`;
-      }
+
+     } else {
+  alertEl.innerHTML = `<div class="alert alert-error">
+    ${data.error || 'Something went wrong. Please try again.'}
+  </div>`;
+    console.error('Step 2 failed:', res.status, data);
+  }
     } catch (err) {
       showLoader(false);
+      console.error('Submit error:', err);
       alertEl.innerHTML = `<div class="alert alert-error">
-        Could not connect to server. Please try again.</div>`;
+        Network error: ${err.message}. Is Flask running?
+      </div>`;
     }
   }
 
   // ── STEP 3: VERIFY OTP ────────────────────────
-  async function verifyOTP() {
+  async function verifyOTP(e) {
+  if (e) { e.preventDefault(); e.stopPropagation(); }
     const otp = document.getElementById('otpInput').value.trim();
     const alertEl = document.getElementById('step3Alert');
     alertEl.innerHTML = '';
@@ -614,9 +634,12 @@
   });
 
   // OTP — numbers only
-  document.getElementById('otpInput').addEventListener('input', function() {
+  const otpInputEl = document.getElementById('otpInput');
+if (otpInputEl) {
+  otpInputEl.addEventListener('input', function() {
     this.value = this.value.replace(/[^0-9]/g,'');
   });
+}
 </script>
 
 </body>
